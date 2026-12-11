@@ -4,7 +4,7 @@ import { fermentaryFormAction, fermentarySignupUrl } from "../src/config/site-da
 
 describe("the native Fermentary signup", () => {
   it("keeps visitors on our site until they submit the existing form", async () => {
-    expect(fermentarySignupUrl).toBe("/fermentary/details");
+    expect(fermentarySignupUrl).toBe("/fermentary/brochure");
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ status: "success" })));
     await postFermentarySignup(" reader@example.com ", fetcher);
     const [url, options] = fetcher.mock.calls[0];

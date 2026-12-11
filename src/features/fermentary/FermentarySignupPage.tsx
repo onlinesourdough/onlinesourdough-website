@@ -1,65 +1,78 @@
-import { ArrowIcon } from "../../family/ArrowIcon";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Chevron } from "../../bakery/BakeryIcons";
+import { BrochureForm } from "../../bakery/BrochureForm";
+import { FermentaryBayCanvas } from "../../bakery/FermentaryBayCanvas";
+import { useBakeryTheme } from "../../bakery/ThemeContext";
 import { fermentaryBrochureUrl } from "../../config/site-data";
-import { localReview, previewSubmission } from "../../family/preview";
-import { postFermentarySignup } from "./subscribe";
-import "./signup.css";
 
 export function FermentarySignupPage() {
-  const [pending, setPending] = useState(false);
+  const { theme } = useBakeryTheme();
   const [done, setDone] = useState(false);
-  const [error, setError] = useState("");
-  const submitting = useRef(false);
-  const confirmation = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => {
-    if (!done) return;
-    confirmation.current?.focus();
-    if (localReview) return;
-    const timer = window.setTimeout(() => window.location.assign(fermentaryBrochureUrl), 3500);
-    return () => window.clearTimeout(timer);
-  }, [done]);
+  return (
+    <div className="split wrap">
+      {!done ? (
+        <section id="ask" aria-labelledby="h1">
+          <Link className="back" to="/fermentary">
+            <Chevron />
+            <span>Read the full Fermentary overview</span>
+          </Link>
+          <h1 id="h1">Get the Fermentary brochure</h1>
+          <p className="lede">
+            Ongoing 1:1 sessions to build your AI Operating Model. Get the brochure with our approach, session levels,
+            pricing and terms.
+          </p>
+          <BrochureForm idPrefix="brochure" variant="split" onDone={() => setDone(true)} />
+        </section>
+      ) : (
+        <section className="thanks" id="done" aria-labelledby="done-h">
+          <Link className="back" to="/fermentary">
+            <Chevron />
+            <span>Read the full Fermentary overview</span>
+          </Link>
+          <h1 id="done-h" tabIndex={-1}>
+            Thank you. Your brochure is ready.
+          </h1>
+          <p className="lede" role="status">
+            Taking you to the brochure in Notion. Check your inbox for the welcome email and a link back.
+          </p>
+          <a className="btn" href={fermentaryBrochureUrl} target="_blank" rel="noopener noreferrer">
+            <span>Open the brochure in Notion</span>
+            <Chevron />
+            <span className="vh"> (opens in a new tab)</span>
+          </a>
+        </section>
+      )}
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (submitting.current) return;
-    submitting.current = true;
-    setPending(true);
-    setError("");
-    const email = String(new FormData(event.currentTarget).get("email") ?? "");
-    try {
-      if (localReview) await previewSubmission();
-      else await postFermentarySignup(email);
-      setDone(true);
-    } catch {
-      submitting.current = false;
-      setPending(false);
-      setError("Your signup could not be completed. Your email is still here — please try again.");
-    }
-  }
-
-  return <section className="fermentary-signup" aria-labelledby="details-title">
-    <a className="fermentary-signup-back" href="/fermentary"><ArrowIcon direction="left" /> The Fermentary</a>
-    {done ? <>
-      <h1 id="details-title" ref={confirmation} tabIndex={-1}>Thank you.<br />Your details are ready.</h1>
-      <p role="status">{localReview
-        ? "Preview complete. No email was sent."
-        : "Taking you to the programme details in Notion. Check your inbox for the confirmation email and a link back."}</p>
-      <a className="family-button" href={fermentaryBrochureUrl}>Open the details in Notion <span aria-hidden="true"><ArrowIcon direction="right" /></span></a>
-    </> : <>
-      <img className="fermentary-signup-art" src="/assets/inner-circle-lofi-v3-transparent.png" alt="" width="180" height="140" />
-      <h1 id="details-title">More info,<br />terms &amp; pricing</h1>
-      <p>The approach, how we work together and the pricing and terms — in one place.</p>
-      <form className="family-signup" onSubmit={submit} aria-busy={pending}>
-        <label htmlFor="fermentary-email">Email address</label>
-        <input id="fermentary-email" name="email" type="email" required autoComplete="email" maxLength={254}
-          placeholder="you@example.com" readOnly={pending} aria-describedby="fermentary-consent fermentary-status" />
-        <p id="fermentary-consent">{localReview
-          ? "This preview simulates the signup."
-          : "Sign up for Gustav’s newsletter and receive the Fermentary details in Notion. Unsubscribe anytime."}</p>
-        <button className="family-button" type="submit" disabled={pending}>{pending ? "Sending…" : "Send me the details"} <span aria-hidden="true"><ArrowIcon direction="right" /></span></button>
-        <p id="fermentary-status" role="status">{error}</p>
-      </form>
-    </>}
-  </section>;
+      <aside className="brochure" aria-labelledby="inside-h">
+        <FermentaryBayCanvas theme={theme} />
+        <div className="bay">
+          <h2 className="label" id="inside-h">
+            The Fermentary
+          </h2>
+          <div className="card">
+            <p className="card-meta">
+              <b>03</b>
+              <span>What is inside</span>
+            </p>
+            <ol className="inside">
+              <li>
+                <h3>The approach</h3>
+                <p>Map, build and keep it useful.</p>
+              </li>
+              <li>
+                <h3>How we work together</h3>
+                <p>1:1 sessions and written feedback.</p>
+              </li>
+              <li>
+                <h3>Pricing and terms</h3>
+                <p>Session levels and current pricing.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
 }

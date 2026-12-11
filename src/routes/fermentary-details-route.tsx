@@ -1,7 +1,7 @@
 import { createRoute } from "@tanstack/react-router";
-import { rootRoute } from "./root-route";
 import { FermentarySignupPage } from "../features/fermentary/FermentarySignupPage";
 import { usePageMetadata } from "../hooks/use-page-metadata";
+import { rootRoute } from "./root-route";
 
 export const fermentaryDetailsRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -11,10 +11,16 @@ export const fermentaryDetailsRoute = createRoute({
 
 function FermentaryDetailsRoute() {
   usePageMetadata({
-    title: "The Fermentary — info, terms & pricing | onlinesourdough",
-    description: "Get the Fermentary programme details, terms and pricing, and join Gustav’s newsletter.",
-    url: "https://onlinesourdough.com/fermentary/details/",
+    title: "Get the Fermentary brochure | onlinesourdough",
+    description:
+      "Ongoing 1:1 sessions to build your AI Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
+    url: "https://onlinesourdough.com/fermentary/brochure/",
     themeColor: "#f8f2e8",
   });
-  return <main id="top" className="family-newsletter-main"><FermentarySignupPage /></main>;
+
+  return (
+    <main id="main" className="sub-main">
+      <FermentarySignupPage />
+    </main>
+  );
 }

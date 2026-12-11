@@ -6,6 +6,7 @@ const expectedFiles = [
   "index.html",
   "about/index.html",
   "fermentary/index.html",
+  "fermentary/brochure/index.html",
   "fermentary/details/index.html",
   "newsletter/index.html",
   "newsletter/thank-you/index.html",
@@ -14,18 +15,20 @@ const expectedFiles = [
   "CNAME",
   "favicon.ico",
   "assets/onlinesourdough-mark-large-pixel-v3.svg",
-  "assets/fermentary-mark-v2.svg",
-  "assets/fermentary-table-icon-v4.png",
-  "assets/fermentary-table-icon-dark-v4.png",
-  "assets/fermentary-table-minimal-v5.svg",
-  "assets/fermentary-table-minimal-v5-light.svg",
-  "assets/fermentary-table-minimal-v5-dark.svg",
-  "assets/fermentary-cover-v3.png",
-  "assets/gustav-linkedin-portrait.jpg",
-  "assets/content-lofi-v3-transparent.png",
-  "assets/resources-lofi-v3-transparent.png",
-  "assets/inner-circle-lofi-v3-transparent.png",
-  "assets/complete-bake-lofi-v3-transparent.png",
+  "assets/gustav-orange-2x.webp",
+  "assets/brand/gustav-g.svg",
+  "assets/brand/gustav-g-dark.svg",
+  "assets/bakery/codex.json",
+  "assets/bakery/table-vignette-light.png",
+  "assets/bakery/table-vignette-dark.png",
+  "assets/bakery/step-01-light.png",
+  "assets/bakery/step-01-dark.png",
+  "assets/bakery/step-02-light.png",
+  "assets/bakery/step-02-dark.png",
+  "assets/bakery/step-03-light.png",
+  "assets/bakery/step-03-dark.png",
+  "assets/fermentary-notion-icon.png",
+  "assets/fermentary-notion-cover.png",
   "assets/fonts/geist-sans-variable.woff2",
   "assets/fonts/geist-mono-variable.woff2",
   "assets/fonts/geist-pixel-square.woff2",
@@ -44,7 +47,7 @@ const [indexHtml, aboutHtml, sitemap, cname] = await Promise.all([
 assertIncludes(indexHtml, '<link rel="canonical" href="https://onlinesourdough.com/"');
 assertIncludes(indexHtml, 'href="/assets/onlinesourdough-mark-large-pixel-v3.svg"');
 assertIncludes(aboutHtml, '<link rel="canonical" href="https://onlinesourdough.com/about/"');
-assertIncludes(aboutHtml, "<title>Useful foundations for working with data and AI | onlinesourdough</title>");
+assertIncludes(aboutHtml, "<title>The Onlinesourdough Method | onlinesourdough</title>");
 assertExcludes(sitemap, "https://onlinesourdough.com/agent-work-review/");
 assertExcludes(sitemap, "https://onlinesourdough.com/agent-work-review.md");
 for (const path of ["agent-work-review/index.html", "agent-work-review.md"]) {
@@ -62,8 +65,8 @@ if (cname.trim() !== "onlinesourdough.com") {
 
 const fermentaryHtml = await readFile(new URL("fermentary/index.html", distUrl), "utf8");
 assertIncludes(fermentaryHtml, '<link rel="canonical" href="https://onlinesourdough.com/fermentary/"');
-assertIncludes(fermentaryHtml, '<title>The Fermentary | onlinesourdough</title>');
-assertExcludes(fermentaryHtml, 'noindex');
+assertIncludes(fermentaryHtml, "<title>The Fermentary | onlinesourdough</title>");
+assertExcludes(fermentaryHtml, "noindex");
 
 console.log(`Verified ${expectedFiles.length} GitHub Pages build artifacts.`);
 

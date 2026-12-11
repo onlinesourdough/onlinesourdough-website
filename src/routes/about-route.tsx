@@ -1,5 +1,4 @@
 import { createRoute } from "@tanstack/react-router";
-import { siteData } from "../config/site-data";
 import { AboutPage } from "../features/landing/components/AboutPage";
 import { usePageMetadata } from "../hooks/use-page-metadata";
 import { rootRoute } from "./root-route";
@@ -11,19 +10,19 @@ export const aboutRoute = createRoute({
 });
 
 function AboutRoute() {
-  const { seo } = siteData;
-
   usePageMetadata({
-    title: seo.aboutTitle,
-    description: seo.aboutDescription,
-    url: `${seo.siteUrl}/about/`,
-    themeColor: seo.themeColor,
-    ogTitle: seo.aboutTitle,
-    ogDescription: seo.aboutDescription,
+    title: "The Onlinesourdough Method | onlinesourdough",
+    description:
+      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
+    url: "https://onlinesourdough.com/about/",
+    themeColor: "#f8f2e8",
+    ogTitle: "The Onlinesourdough Method | onlinesourdough",
+    ogDescription:
+      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
   });
 
   return (
-    <main id="top" className="about-page">
+    <main id="main" className="sub-main">
       <AboutPage />
     </main>
   );

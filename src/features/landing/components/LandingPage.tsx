@@ -1,60 +1,74 @@
-import { ArrowIcon } from "../../../family/ArrowIcon";
 import { Link } from "@tanstack/react-router";
-import { heroVariations, siteData } from "../../../config/site-data";
-import { localReview } from "../../../family/preview";
-import { OfferCard } from "./OfferCard";
-import { LivingMark } from "./LivingMark";
-import { SourdoughScene } from "./SourdoughScene";
-import { BreadTilePreview } from "./BreadTilePreview";
-import { BreadSourcePreview } from "./BreadSourcePreview";
-import { parseBreadContext } from "./bread-context";
+import { Chevron } from "../../../bakery/BakeryIcons";
+import { useBakeryTheme } from "../../../bakery/ThemeContext";
+import { WalkInCounter } from "../../../bakery/WalkInCounter";
 
 export function LandingPage() {
-  const breadPreview = import.meta.env.DEV;
-  const query = new URLSearchParams(window.location.search);
-  if (breadPreview && query.get("bread") === "compare") return <BreadTilePreview />;
-  if (breadPreview && query.get("bread") === "sources") return <BreadSourcePreview />;
-  const sourceVariant = breadPreview ? parseBreadContext(query.get("breadSource")) : "records";
-  const requestedSize = breadPreview ? Number(query.get("breadSize")) : 2;
-  const tilesPerBlock = requestedSize === 1 || requestedSize === 3 ? requestedSize : 2;
-  const { page, offers } = siteData;
-  const variation = localReview
-    ? Number(new URLSearchParams(window.location.search).get("copy"))
-    : 0;
-  const hero = heroVariations[variation - 1] ?? page.hero;
+  const { theme } = useBakeryTheme();
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">{hero.title}</h1>
-        <div className="hero-copy">
-          <p>{hero.description}</p>
-        </div>
+      <section className="hero wrap" aria-labelledby="h1">
+        <h1 id="h1">
+          Build what your business needs <em>for AI</em>
+        </h1>
+        <p className="lede" id="lede">
+          For founders and small teams.
+          <br className="ph" /> Put your data and context in one place you own,{" "}
+          <span className="nb">ready to put to work.</span>
+        </p>
       </section>
 
-      <section className="menu-grid" id="menu" aria-label={page.menu.ariaLabel}>
-        {offers.map((offer) => (
-          <OfferCard key={offer.number} offer={offer} />
-        ))}
-      </section>
+      <WalkInCounter theme={theme} />
 
-      <section
-        className="manifesto"
-        id="about"
-        aria-labelledby="manifesto-title"
-      >
-        <div className="manifesto-heading">
-          <h2 id="manifesto-title">{page.manifesto.title}</h2>
-          {breadPreview && query.has("breadSize") ? <LivingMark tilesPerBlock={tilesPerBlock} /> : <SourdoughScene sourceVariant={sourceVariant} />}
-          {breadPreview && query.has("breadSize") && <a className="bread-preview-back" href="/?bread=compare">Sammenlign tile-størrelser <ArrowIcon /></a>}
-        </div>
-        <div className="manifesto-copy">
-          {page.manifesto.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <Link className="manifesto-link" to="/about">
-            {page.manifesto.cta} <span aria-hidden="true"><ArrowIcon direction="right" /></span>
+      <section className="invite wrap" aria-labelledby="invite-h">
+        <div className="invite-card">
+          <div className="invite-copy">
+            <h2 id="invite-h">Stop starting from zero. Own the starter.</h2>
+            <p>
+              <strong>The old way:</strong> scattered tools and one-off chats where nothing compounds.{" "}
+              <strong>The new way:</strong> one shared data and context architecture you own, built for you, your team
+              and your agents.
+            </p>
+            <p className="invite-sub">
+              <strong>The Onlinesourdough Method</strong> is how you build your AI Operating Model and{" "}
+              <span className="nb">avoid context rot.</span>
+            </p>
+          </div>
+          <Link className="btn" to="/fermentary">
+            <span>Build it with me</span>
+            <Chevron />
           </Link>
+        </div>
+      </section>
+
+      <section className="about wrap" id="about" aria-labelledby="about-h">
+        <div className="about-inner">
+          <span className="about-frame">
+            <img
+              className="about-photo"
+              src="/assets/gustav-orange-2x.webp"
+              alt="Gustav, smiling, in a grey-brown quarter-zip against a warm orange wall"
+              width={168}
+              height={210}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <div>
+            <h2 id="about-h">Small on purpose.</h2>
+            <p>
+              I have been building online since 2022, with AI in my hands from the start. Along the way a different way
+              of working took shape: staying small, building the right data and context architecture once, and running
+              the whole business from it rather than adding layers. I share what works in my newsletter. If a simpler
+              setup does the job, <span className="nb">I say so.</span>
+            </p>
+            <a className="link" href="https://gustavonline.com" target="_blank" rel="noopener noreferrer">
+              <span>More on gustavonline</span>
+              <Chevron />
+              <span className="vh"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
     </>

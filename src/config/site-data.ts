@@ -1,7 +1,7 @@
 import { familyHref } from "../family/preview";
 
 export const fermentaryBrochureUrl = "https://app.notion.com/p/3be6d2e17f5680d9958bcf322dcef181";
-export const fermentarySignupUrl = "/fermentary/details";
+export const fermentarySignupUrl = "/fermentary/brochure";
 export const fermentaryFormAction = "https://app.kit.com/forms/10082012/subscriptions";
 const fermentaryContactBody = [
   "Hi Gustav,", "",
@@ -156,9 +156,9 @@ export const heroVariations = [
 ];
 
 const homeHero = {
-  title: "Build what your business needs with AI",
+  title: "Build what your business needs for AI",
   description:
-    "For founders and small teams. Turn what you know about your business into tools and workflows you can keep improving.",
+    "For founders and small teams. Put your data and context in one place you own, ready to put to work.",
 };
 
 export const siteData = {
@@ -172,9 +172,9 @@ export const siteData = {
     themeColor: "#f8f2e8",
     title: `${homeHero.title} | onlinesourdough`,
     description: homeHero.description,
-    aboutTitle: "Useful foundations for working with data and AI | onlinesourdough",
+    aboutTitle: "The Onlinesourdough Method | onlinesourdough",
     aboutDescription:
-      "The thinking behind onlinesourdough: business context, practical AI and ongoing collaboration for founders and small teams.",
+      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
     ogTitle: `${homeHero.title} | onlinesourdough`,
     ogDescription: homeHero.description,
   },
@@ -568,8 +568,8 @@ export const siteData = {
     {
       number: "01",
       title: "Content",
-      description: "Find an idea worth trying. See how I use data and AI in my own business and pick something you can adapt to yours.",
-      cta: "Watch on YouTube",
+      description: "Find an idea worth trying. See how I run my own business this way, and adapt what fits yours.",
+      cta: "Explore Content",
       status: "Follow along",
       href: "https://www.youtube.com/@gustavonline",
       image: {
@@ -581,7 +581,7 @@ export const siteData = {
       number: "02",
       title: "Resources",
       description:
-        "Try AI on a real task yourself. Use guides, methods and tools to organise what it needs to know about your business.",
+        "Start on a real task yourself. Guides, methods and templates show you what to structure first.",
       cta: "Explore Resources",
       status: "Do it yourself",
       href: "https://resources.onlinesourdough.com",
@@ -594,7 +594,7 @@ export const siteData = {
       number: "03",
       title: "The Fermentary",
       description:
-        "Build a setup you can keep improving. In ongoing 1:1 sessions, we organise your data and business context and put it to work together.",
+        "Build your starter with me. In ongoing 1:1 sessions we structure your data and context.",
       cta: "Explore The Fermentary",
       status: "Done with you",
       href: fermentaryHref,
@@ -605,12 +605,12 @@ export const siteData = {
     },
     {
       number: "04",
-      title: "Complete Bake",
+      title: "Complete Bakes",
       description:
-        "Put a working solution into use. Bring the problem you want solved, and Arc’IT AI takes care of the agreed project from scoping to rollout.",
-      cta: "Explore custom projects",
+        "Hand over a problem you want solved. We agree on the result, and I take it from scoping to rollout.",
+      cta: "Explore Complete Bakes",
       status: "Done for you",
-      href: familyHref("arcitai"),
+      href: "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105",
       image: {
         src: "/assets/complete-bake-lofi-v3-transparent.png",
         alt: "Workshop with a warm oven, Codex on the computer and Claude Code working on the server",

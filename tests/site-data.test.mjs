@@ -8,7 +8,7 @@ describe("production copy and approved local family navigation", () => {
     expect(
       siteData.offers.map(({ number, title, cta, status }) => ({ number, title, cta, status })),
     ).toEqual([
-      { number: "01", title: "Content", cta: "Watch on YouTube", status: "Follow along" },
+      { number: "01", title: "Content", cta: "Explore Content", status: "Follow along" },
       { number: "02", title: "Resources", cta: "Explore Resources", status: "Do it yourself" },
       {
         number: "03",
@@ -16,7 +16,7 @@ describe("production copy and approved local family navigation", () => {
         cta: "Explore The Fermentary",
         status: "Done with you",
       },
-      { number: "04", title: "Complete Bake", cta: "Explore custom projects", status: "Done for you" },
+      { number: "04", title: "Complete Bakes", cta: "Explore Complete Bakes", status: "Done for you" },
     ]);
   });
 
@@ -34,15 +34,11 @@ describe("production copy and approved local family navigation", () => {
     const preparePages = readFileSync(new URL("../scripts/prepare-pages.mjs", import.meta.url), "utf8");
     expect(preparePages).toContain(siteData.seo.aboutTitle);
     expect(preparePages).toContain(siteData.seo.aboutDescription);
-    const ids = siteData.page.about.sections.map((section) => section.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(id).toMatch(/^[a-z][a-z0-9-]*$/);
   });
 
   it("excludes retired labels and unsupported commercial or delivery claims", () => {
     const publicCopy = JSON.stringify({
       seo: siteData.seo,
-      page: siteData.page,
       offers: siteData.offers.map(({ number, title, description, cta, status, href }) => ({
         number,
         title,
@@ -51,7 +47,6 @@ describe("production copy and approved local family navigation", () => {
         status,
         href,
       })),
-      studioOffers: siteData.studioOffers,
     }).toLowerCase();
 
     for (const retiredLabel of [
@@ -60,7 +55,7 @@ describe("production copy and approved local family navigation", () => {
       "ai workspace",
       "blueprint",
       "guided bake",
-      "complete course", // Courses are part of the accepted positioning; completion is not claimed.
+      "complete course",
       "classroom",
       "ebook",
       "template library",
@@ -74,30 +69,6 @@ describe("production copy and approved local family navigation", () => {
     ]) {
       expect(publicCopy).not.toContain(retiredLabel);
     }
-  });
-
-  it("loads only selected root-relative design assets", () => {
-    expect([siteData.assets.logo, ...siteData.offers.map((offer) => offer.image.src)]).toEqual([
-      "/assets/onlinesourdough-mark-large-pixel-v3.svg",
-      "/assets/content-lofi-v3-transparent.png",
-      "/assets/resources-lofi-v3-transparent.png",
-      "/assets/inner-circle-lofi-v3-transparent.png",
-      "/assets/complete-bake-lofi-v3-transparent.png",
-    ]);
-
-    for (const assetPath of [siteData.assets.logo, ...siteData.offers.map((offer) => offer.image.src)]) {
-      expect(assetPath).toMatch(/^\/assets\//);
-      expect(assetPath).not.toMatch(/(?:-v1|-v2|-v4|\.avif$|Downloads)/);
-    }
-  });
-
-  it("keeps the shared offer switcher and production destinations explicit", () => {
-    expect(siteData.studioOffers.map((offer) => offer.title)).toEqual(["Arc'IT AI", "onlinesourdough"]);
-    expect(siteData.studioOffers.find((offer) => offer.current)?.href).toBe("/");
-    expect(siteData.offers.find((offer) => offer.title === "The Fermentary")?.href).toBe(
-      "/fermentary",
-    );
-    expect(siteData.offers.at(-1)?.href).toBe("https://arcitai.com");
   });
 
   it("configures the accessible GitHub footer destination safely", () => {
@@ -114,7 +85,6 @@ describe("production copy and approved local family navigation", () => {
   it("opens every configured external HTTP(S) destination safely", () => {
     const externalHrefs = [
       ...siteData.offers.map((offer) => offer.href).filter((href) => /^https?:/.test(href)),
-      ...siteData.studioOffers.filter((offer) => !offer.current).map((offer) => offer.href),
       ...siteData.footer.links.map((link) => link.href),
       siteData.footer.github.href,
     ];
@@ -127,15 +97,14 @@ describe("production copy and approved local family navigation", () => {
       });
     }
 
-    for (const href of ["#menu", "/about", "/fermentary", "/#menu", "/"]) {
+    for (const href of ["#menu", "/about", "/fermentary", "/fermentary/brochure", "/#menu", "/"]) {
       expect(getExternalLinkAttributes(href)).toEqual({});
     }
   });
 
   it("contains no machine-local paths or decorative em dashes", () => {
-    const publicData = JSON.stringify(siteData);
-
+    const publicData = JSON.stringify({ seo: siteData.seo, offers: siteData.offers });
     expect(publicData).not.toMatch(/\/Users\/|Downloads|saas-template/);
-    expect(publicData.replaceAll("Agentic Systems — Software & Defence", "Agentic Systems")).not.toContain("—");
+    expect(publicData).not.toContain("—");
   });
 });

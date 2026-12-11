@@ -2,9 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { router } from "./router";
-import "./styles.css";
-import "./family/family.css";
-import "./family/site.css";
+import "./bakery/bakery.css";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
