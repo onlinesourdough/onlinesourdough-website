@@ -610,7 +610,7 @@ export const siteData = {
         "Hand over a problem you want solved. We agree on the result, and I take it from scoping to rollout.",
       cta: "Explore Complete Bakes",
       status: "Done for you",
-      href: "#complete-bakes",
+      href: "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105",
       image: {
         src: "/assets/complete-bake-lofi-v3-transparent.png",
         alt: "Workshop with a warm oven, Codex on the computer and Claude Code working on the server",

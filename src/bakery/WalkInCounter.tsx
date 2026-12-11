@@ -114,9 +114,9 @@ const BAYS = [
     title: "Complete Bakes",
     description: "Hand over a problem you want solved. We agree on the result, and I take it from scoping to rollout.",
     cta: "Explore Complete Bakes",
-    href: "#complete-bakes",
+    href: "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105",
     id: "complete-bakes",
-    external: false,
+    external: true,
     left: "75.595%",
     crop: "400,0,118,180",
   },
@@ -357,19 +357,15 @@ export function WalkInCounter({ theme }: { theme: "light" | "dark" }) {
             );
 
             return (
-              <li className="bay" key={bay.n} style={bayStyle}>
+              <li className="bay" key={bay.n} id={"id" in bay ? bay.id : undefined} style={bayStyle}>
                 {bay.external ? (
                   <a className="offer" href={bay.href} target="_blank" rel="noopener noreferrer">
                     {inner}
                   </a>
-                ) : bay.href === "/fermentary" ? (
-                  <Link className="offer" to="/fermentary">
+                ) : (
+                  <Link className="offer" to={bay.href}>
                     {inner}
                   </Link>
-                ) : (
-                  <a className="offer" href={bay.href} id={"id" in bay ? bay.id : undefined}>
-                    {inner}
-                  </a>
                 )}
               </li>
             );
