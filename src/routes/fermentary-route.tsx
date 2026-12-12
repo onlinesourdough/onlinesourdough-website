@@ -13,7 +13,7 @@ function FermentaryRoute() {
   usePageMetadata({
     title: "The Fermentary | onlinesourdough",
     description:
-      "Ongoing 1:1 sessions with Gustav for founders and small teams. Structure your data and context architecture so you, your team and your agents can work proactively from one operating model.",
+      "Work 1:1 with Gustav to build your AI Operating Model around a tool, a workflow you want to automate or a job you want to delegate to an AI agent.",
     url: "https://onlinesourdough.com/fermentary/",
     themeColor: "#f8f2e8",
   });

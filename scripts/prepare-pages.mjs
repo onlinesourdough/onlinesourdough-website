@@ -11,9 +11,9 @@ const pages = [
   {
     directory: "",
     title: "Build what your business needs for AI | onlinesourdough",
-    description: "For founders and small teams. Put your data and context in one place you own, ready to put to work.",
+    description: "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
     lastmod: "2026-12-11",
-    body: `<section><h1>Build what your business needs for AI</h1><p>For founders and small teams. Put your data and context in one place you own, ready to put to work.</p><h2>Stop starting from zero. Own the starter.</h2><p>The Onlinesourdough Method is how you build your AI Operating Model and avoid context rot.</p><nav aria-label="Explore onlinesourdough"><ul><li><a href="https://www.youtube.com/@gustavonline">Explore Content</a></li><li><a href="https://resources.onlinesourdough.com/">Explore Resources</a></li><li><a href="/fermentary/">Explore The Fermentary</a></li><li><a href="/about/">About the method</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav></section>`,
+    body: `<section><h1>Build what your business needs for AI</h1><p>I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.</p><h2>AI needs to know how your business works.</h2><p>Use The Onlinesourdough Method to connect what your team knows to your data and build an AI Operating Model you own.</p><nav aria-label="Explore onlinesourdough"><ul><li><a href="https://www.youtube.com/@gustavonline">Videos on YouTube</a></li><li><a href="https://resources.onlinesourdough.com/">Browse Resources</a></li><li><a href="/fermentary/">The Fermentary 1:1</a></li><li><a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">Complete Bakes</a></li><li><a href="/about/">About the method</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav></section>`,
   },
   {
     directory: "fermentary/brochure",
@@ -29,23 +29,23 @@ const pages = [
     description: "Ongoing 1:1 sessions to build your AI Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
     url: `${origin}/fermentary/brochure/`,
     noindex: true,
-    body: `<section><h1>Get the Fermentary brochure</h1><p>Moved to <a href="/fermentary/brochure/">/fermentary/brochure/</a>.</p></section>`,
+    body: `<section><h1>Get the Fermentary brochure</h1><p>Get the current Notion brochure with our approach, pricing and terms. <a href="/fermentary/">Read about The Fermentary</a>.</p></section>`,
   },
   {
     directory: "fermentary",
     title: "The Fermentary | onlinesourdough",
-    description: "Ongoing 1:1 sessions with Gustav for founders and small teams. Structure your data and context architecture so you, your team and your agents can work proactively from one operating model.",
+    description: "Work 1:1 with Gustav to build your AI Operating Model around a tool, a workflow you want to automate or a job you want to delegate to an AI agent.",
     lastmod: "2026-12-11",
     url: `${origin}/fermentary/`,
-    body: `<section><h1>Build your starter with me</h1><p>Bring a real piece of work you want to improve. In ongoing 1:1 sessions we build your AI Operating Model, structuring your data and context architecture so you, your team and your agents can work proactively from one place.</p><h2>Three steps, and then we keep going together</h2><ol><li>Map your business.</li><li>Build your architecture.</li><li>Keep it useful.</li></ol><p><a href="/fermentary/brochure/">Get the Fermentary brochure</a> · <a href="/about/">About the method</a></p></section>`,
+    body: `<section><h1>The Fermentary 1:1</h1><p>Bring a tool you want to build, a workflow you want to automate or a job you want to hand over to an AI agent. We’ll build it together.</p><h2>How we work together</h2><ol><li>Map your business.</li><li>Build your architecture.</li><li>Keep it useful.</li></ol><p><a href="/fermentary/brochure/">Get the Fermentary brochure</a> · <a href="/about/">About the method</a></p></section>`,
   },
   {
     directory: "newsletter",
     title: "Newsletter | onlinesourdough",
-    description: "Subscribe for learnings, links and notes from building a lean business, personally written by Gustav.",
+    description: "Gustav writes about the software he builds, the work he delegates to AI agents and what he learns running his business.",
     lastmod: "2026-12-11",
     url: `${origin}/newsletter/`,
-    body: `<section><h1>Newsletter</h1><p>Subscribe. Learnings, links and notes from building a lean business, straight to your inbox.</p><p><a href="/">Explore onlinesourdough</a> · <a href="/about/">About the method</a></p></section>`,
+    body: `<section><h1>Newsletter</h1><p>I write about the software I build, the work I delegate to AI agents and what I learn running my business.</p><p><a href="/">Explore onlinesourdough</a> · <a href="/about/">About the method</a></p></section>`,
   },
   {
     directory: "newsletter/thank-you",
@@ -58,10 +58,10 @@ const pages = [
   {
     directory: "about",
     title: "The Onlinesourdough Method | onlinesourdough",
-    description: "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
+    description: "Why sourdough? Gustav explains how The Onlinesourdough Method turns the data and context you keep from one project into a starter for the next.",
     lastmod: "2026-12-11",
     url: `${origin}/about/`,
-    body: `<section><h1>The Onlinesourdough Method</h1><p>It is how you build your AI Operating Model and keep it alive: one shared data and context architecture you own, ready for you, your team and whichever models are best this year.</p><p>Start on your own with <a href="https://resources.onlinesourdough.com/">Resources</a>, or build your starter side by side with me in <a href="/fermentary/">The Fermentary</a>.</p></section>`,
+    body: `<section><h1>The Onlinesourdough Method</h1><p>Build an AI Operating Model you own by connecting your business data to the decisions and rules behind your work.</p><p>Start on your own with <a href="https://resources.onlinesourdough.com/">Resources</a>, or build your starter side by side with me in <a href="/fermentary/">The Fermentary</a>.</p></section>`,
   },
 ];
 
@@ -146,7 +146,7 @@ function jsonLd(url, page) {
   const organizationId = `${origin}/#organization`;
   const graph = [
     {
-      "@type": "Person", "@id": personId, name: "Gustav Anderson",
+      "@type": "Person", "@id": personId, name: "Gustav",
       alternateName: ["gustavonline", "Gustav Online"], url: "https://gustavonline.com/",
       email: "hello@gustavonline.com", jobTitle: "Founder",
       sameAs: ["https://www.youtube.com/@gustavonline", "https://www.linkedin.com/in/gustavandersonn/", "https://x.com/gustavonline", "https://github.com/gustavonline"],

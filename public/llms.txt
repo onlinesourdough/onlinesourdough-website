@@ -1,8 +1,8 @@
 # onlinesourdough
 
-> Practical ways for founders and small teams to make data and AI useful in everyday work.
+> I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.
 
-The site shares The Onlinesourdough Method, free resources, and ongoing 1:1 collaboration through The Fermentary.
+The Onlinesourdough Method (OSM) helps you build your own AI Operating Model. Follow Gustav’s videos, use the free guides, work 1:1 with Gustav in The Fermentary or commission a project through Complete Bakes.
 
 ## Pages
 
@@ -11,11 +11,11 @@ The site shares The Onlinesourdough Method, free resources, and ongoing 1:1 coll
 - [The Fermentary](https://onlinesourdough.com/fermentary/)
 - [Newsletter](https://onlinesourdough.com/newsletter/)
 - [Resources](https://resources.onlinesourdough.com/)
-- [Arc’IT AI custom projects](https://arcitai.com/)
+- [Complete Bakes](https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105)
 
 ## Profiles
 
-- [Gustav Anderson](https://gustavonline.com/)
+- [Gustav](https://gustavonline.com/)
 - [YouTube](https://www.youtube.com/@gustavonline)
 - [LinkedIn](https://www.linkedin.com/in/gustavandersonn/)
 - [X](https://x.com/gustavonline)
