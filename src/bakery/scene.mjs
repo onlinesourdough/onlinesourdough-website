@@ -1,3 +1,6 @@
+import { LEFT, BAY, PIER, POST, RIGHT, TOP, TOPF, bayX, bayC, hi, size } from "./scene-layout.mjs";
+export { hi, size, codex } from "./scene-layout.mjs";
+
 // onlinesourdough.com · Walk-In Counter · Fable light (Council Round 24)
 // The locked scene of scene.mjs (same exports, same geometry, same crops, same goods and actors) lifted into the
 // craft of resources/hero-fable.mjs: a painterly room without cartoon outlines, two tall arched windows with
@@ -1025,7 +1028,7 @@ function paintTinLoaf2x(b, cx, baseY) {
 // GOODS: the things behind the glass, on a grid PROD_HI times as fine as the scene's (w, h in sprite
 // pixels); `hang` scene pixels of it hang below the row it stands on, `lit` lists the colours that
 // are lights, `blink` the lights that go on and off, `marks` places the scene needs to find.
-const PROD_HI = 2;
+const PROD_HI = hi;
 const GOODS = {
   notebook: { w: 76, h: 52, hang: 2, pal: { a: 0xedc99e, b: 0xddb68d, c: 0xfbf1e5, d: 0xb98f6c, e: 0xcba079, f: 0xecdcc8, g: 0x3b2317, h: 0x9a765b, i: 0xd9c5ae, j: 0x6b3f26, k: 0xcab198, l: 0x56311b, m: 0x86583b, n: 0x1f1611, o: 0x4a2919, p: 0x80adce, q: 0x344555, r: 0x3a6890, s: 0x483020, t: 0x483024, u: 0x3c2418, v: 0x241814, w: 0x201410, x: 0x3c2414, y: 0x241810, z: 0x482818, A: 0x201810, B: 0x382820, C: 0x44281c }, lit: "", blink: [], marks: {},
     rows: ["............................................................................", "...........................................aaaaaaaaaaaaaa...................", "....................aaaaaaaa.......baaaaaacccccccccccccccca.................", "......aaaaaaaaaaaaacccccccccbb....bcccccccccccccccccccccccb.................", ".....cccccccccccccccccccccccccd..eccccccccccccccccccccccccc.................", "....bcccccccccccccccccccccccccfddcccccccccccccccccccccccccca................", "..sbcccccccccccchdcccccccccccccahcccccccccccccccccccccccccca................", "..tabccccccccccciccccchccccccccfgjccccccccccccccckkekkkkkccca...............", ".ugbbcccccccdccccicccdccccccccclljmmcccckkkkkkkkkccccccckccca...............", ".jgbbcccccccckcchhhdcccccccccccafjaccckkccccccccccccccccckccc...............", ".vlbeccccccccccdccccddcccdccccccfjfcccckccccccccccccccccckcccc..............", "vjlgbccccccccchcccccckcchccccccccojjccckcccccccckkkkkkkcckcccc..............", "nnjobbccccddcchccccccchccccccccclajclcckcccccckkccccccckckccccc.............", "wglgbbcccccccchcccckcchcccccccccafjaccceccckkkcccckkkkkkcckcccc.............", ".xlnbbcccccccchcckkecchccdcccccccfojcccckcckcccccckcckckccckcccc............", ".ylgebccccccccckcccecdccchhccccccoojjccckcckccpccckkkcciccckcccc............", ".yllebccccccccccdcckchcccccccccccafjaaccckcckcpppcckcccckcceicccc...........", "..llobccccccccccchhmhhccccccccccccfjbcccckcckcpppcckckkkkccckcccc...........", "..xlgbbcccccccccchdddhcccccccccccccojjccckcckkcpfcckkccccecckcccc...........", "..xlgbbccccccccccchhmhhccccccccccclajclcceccckccfkkcciccckcckccccc..........", "..ujgbecccccccccccchhccccccccccccccfjacccckcckkkccckkkcckkccckcccc..........", "...jgeeccccccccccccccccccccccccccccfjjcccckccckcccckcckkkkccckcccc..........", "...joebccccccckkkkkkkkekkkkkkccccccoojlccckccckkkkkkkicccccccckccc..........", "...llgecccccciccccccccccccccceccccclfjaaccckcckcccccccccccccccicccc.........", "...zlgbbcccckccccccccikkekkcckccccccfjacccckcccccccccccckkkkkkkecccc........", "...llgbecccckccpppppcckcckccckcccccccojcccckccccckkkkkkkcccccccccccc........", "...vjgbeccccckcpppppcckekccccckcccccojlolccckkkkkccccccccccccccccccc........", "...vjgbeccccceccpppppccccccccckcccccaflacccccccccccccccccccccccccccccj......", "....lgbeccccckccpppppckkkkkccckccccccflaccccccccccccccckkkkkkkcccccccj......", "....lgebccccckcccccccccccccccckccccccfljlcccccickkkkkkkcccccccccccccccj.....", "....llgbbcccckccckkkkicikkkkccckcccccofjclcccckkccccccccccccccccccccccj.....", "....xogbbccccckcccccccccccccccckcccccafjacccccccccccccikkkkkkkkccccccccl....", "....xlgbeccccckcckkkkkcckkccccckccccccfjccccccccikkkkkkccccccccccccccccj....", "....ylgbeccccckcccccccccccccccceccccccdllloccckkcccccccccccccccccccccccc....", "....ylgbecccccckkkkkkkkkkkkkkkkfcccccchflcicccccccccccccccccccccccccccccc...", "....ylgeeccccccccccccccccccccccccccccccflaccccccccccccccccccccccccccccccc...", "....yloeecccccccccccccccccccccccccccccccmaccccccccccccccccccccccccbbbbbeel..", "....Aoombbccccccccccccccccccccccccccccccfmcccccccccccccccccceeibbbaaaaabbh..", "....ynlgbecccccccccccccccccccccceeeeeeccfmcccccceeeeeeeeeeebbbaabbbbeeebehj.", "....lnggbeccccccccccbccccbcbccccbbbbbbeedmdaeeeebbbabbbbbbbbbabeeeeedddeenl.", "....lnlmbeccccaccceeeeeeeeeeeeeebbbbbbbbdjhdbbbebbeaedbdbdbeeaeeeeeedddddogj", ".....Aondbeeeeeeeebbbbbbbbbbbbbbeeeeeeebbgddebbbebeedddddddddddeeeddgggggoln", ".....ylgebeeeeeeeeeeeeeeeeedddddddddddddggneedqqqqdddddddddgggggggggglllllln", ".....Aolodabbbbbbbeeeeeeeeddnggggggggggnnonngngrrroggggggggllollolloolgnnnng", ".....yllgeddeeeeedgggggggggglooooooooooogngnoogrrrollllllooonnnnnnnnnnng....", ".....Aoogggggggggolooooooooonnnnnnnnnnnlgngonnnrrrro........................", ".....ynnlollllooonnnnnnnnnnngggggggggggnnnnngg.qrrrg........................", ".....lgnnnnnnnnnnooooooooggggogooooooooggogol..Brrrg........................", "...............................................Cqrrr........................", "................................................qrllz.......................", "................................................llll........................", "............................................................................"] },
@@ -1058,15 +1061,13 @@ const PROD = {
 // frames, lighting and props to the production illustrations' warm lofi pixel language so the
 // production goods and framed prints sit completely natively on one unified pixel grid.
 
-export const size = { w: 552, h: 315 };
 
-const W = 552, H = 315, CX = 276;
+const W = size.w, H = size.h, CX = W / 2;
 const S = PROD_HI; // 2 fine px per scene px
 const FW = W * S, FH = H * S, FCX = CX * S;
 
-const LEFT = 36, BAY = 114, PIER = 24, POST = 4, RIGHT = LEFT + BAY * 4 + PIER;
 const CL = 44, CR = W - 44;
-const TOP = 118, TOPF = TOP + 8, GLASS0 = TOPF + 3, SHELF = GLASS0 + 16, DECK = GLASS0 + 44, CASEB = DECK + 4;
+const GLASS0 = TOPF + 3, SHELF = GLASS0 + 16, DECK = GLASS0 + 44, CASEB = DECK + 4;
 const APRON = 3, PLATE_H = 14, PLINTH0 = CASEB + APRON, CARD_H = 88;
 const PLATE0 = PLINTH0 + 3, CARD0 = PLATE0 + PLATE_H, FOOT = CARD0 + CARD_H + 4, KICK = FOOT + 3;
 const WAINSCOT = 90, WALLBASE = 144, VP = { x: CX, y: 60 };
@@ -1074,8 +1075,6 @@ const LAMPS = [CX - 140, CX, CX + 140], LAMP_Y = 12;
 const OVEN = { x0: CR - 70, x1: CR, y0: 0, clockY: 13, mouth: { x: CR - 52, y: 40, w: 34, h: 28 } };
 const OVEN2 = { x0: OVEN.x0 * S, x1: OVEN.x1 * S, y0: OVEN.y0 * S, clockY: OVEN.clockY * S, mouth: { x: OVEN.mouth.x * S, y: OVEN.mouth.y * S, w: OVEN.mouth.w * S, h: OVEN.mouth.h * S } };
 
-const bayX = (n) => LEFT + n * BAY + (n > 1 ? PIER : 0);
-const bayC = (n) => bayX(n) + BAY / 2;
 const inner = (n) => ({ x0: bayX(n) + 3, x1: bayX(n) + BAY - 3 });
 const G0 = LEFT, G1 = RIGHT;
 const MULLIONS = [bayX(1), bayX(3)];
@@ -1088,9 +1087,9 @@ export const tags = [0, 1, 2, 3].map((n) => ({ x: bayX(n) + 3, y: PLATE0, w: BAY
 export const columns = [0, 1, 2, 3].map((n) => ({ x: bayX(n), y: TOPF, w: BAY, h: FOOT - TOPF, glass: GLASS0 }));
 export const board = { x: CX - 32, y: TOPF - 4 - 54, w: 64, h: 54 };
 export const boardFace = { x: board.x + 4, y: board.y + 4, w: board.w - 8, h: board.h - 12 };
-export const codex = { x: bayC(1) - 22, y: ON_TOP, w: 22, h: 24, walk: 14 };
 
-export const hi = PROD_HI;
+
+
 const GOODS_AT = { notebook: [0, -12], camera: [0, 17], folder: [1, 0], server: [3, -22], oven: [3, -2] };
 export const goods = Object.entries(GOODS_AT).map(([name, [bay, dx]]) => {
   const sp = GOODS[name], w = sp.w / hi, h = sp.h / hi, x = Math.round(bayC(bay) + dx - w / 2);

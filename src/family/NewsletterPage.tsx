@@ -19,12 +19,12 @@ export function NewsletterPage() {
   usePageMetadata({
     title: `${done ? "Newsletter signup" : "Newsletter"} | onlinesourdough`,
     description:
-      "Subscribe for learnings, links and notes from building a lean business, personally written by Gustav.",
+      "Gustav writes about the software he builds, the work he delegates to AI agents and what he learns running his business.",
     url: `https://onlinesourdough.com/newsletter/${isThanksPath ? "thank-you/" : ""}`,
     themeColor: "#f8f2e8",
     ogTitle: `${done ? "Newsletter signup" : "Newsletter"} | onlinesourdough`,
     ogDescription:
-      "Subscribe for learnings, links and notes from building a lean business, personally written by Gustav.",
+      "Gustav writes about the software he builds, the work he delegates to AI agents and what he learns running his business.",
   });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -57,8 +57,7 @@ export function NewsletterPage() {
         <section className="nl wrap" id="ask" aria-labelledby="h1">
           <h1 id="h1">Newsletter</h1>
           <p className="nl-line">
-            <strong>Subscribe.</strong> Learnings, links and notes from building a lean business, straight to your
-            inbox.
+            I write about the tools I build, the decisions behind them and what happens when I use them in my business.
           </p>
           <form className="signup" onSubmit={handleSubmit} noValidate aria-busy={busy}>
             <label className="vh" htmlFor="nl-email">

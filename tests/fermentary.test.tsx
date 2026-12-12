@@ -11,7 +11,8 @@ describe("Fermentary video and brochure path", () => {
     const forms = html.match(/<form\b[^>]*>/g) ?? [];
     expect(forms).toHaveLength(2);
     expect(html).toContain("Send me the brochure");
-    expect(html).toContain("Video coming soon");
+    expect(html).not.toMatch(/\$[0-9]|\d+ minutes|minimum term|one month|times a month|USD|DKK/i);
+    expect(html).toContain("table-vignette-light.png");
     expect(html).not.toContain("<iframe");
     expect(html).not.toContain("mailto:");
     expect(html).not.toContain("calendar.notion.so");
@@ -22,7 +23,16 @@ describe("Fermentary video and brochure path", () => {
     expect(html).toContain("Map your business");
     expect(html).toContain("Build your architecture");
     expect(html).toContain("Keep it useful");
-    expect(html).toContain("fill out the short signup form inside it");
+    expect(html.match(/class="step-viz"/g)).toHaveLength(3);
+    for (const step of ["01", "02", "03"]) {
+      for (const theme of ["light", "dark"]) {
+        expect(html).toContain(`/assets/bakery/step-${step}-${theme}.png`);
+      }
+    }
+    expect(html).not.toContain("/assets/architecture/");
+    expect(html).toContain("See the full architecture");
+    expect(html).toContain('href="https://resources.onlinesourdough.com/architecture/"');
+    expect(html).toContain("fill out the short form inside it");
   });
 
   it("embeds only a configured YouTube ID, without autoplay or watch gating", () => {
@@ -48,7 +58,7 @@ describe("Fermentary video and brochure path", () => {
     ]) {
       const html = renderToStaticMarkup(<FermentaryVideo youtubeId={id} />);
       expect(html).not.toContain("<iframe");
-      expect(html).toContain("Video coming soon");
+      expect(html).toContain("table-vignette-light.png");
     }
   });
 });

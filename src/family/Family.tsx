@@ -79,7 +79,7 @@ export function NewsletterContent({ brand, children }: { brand: FamilyBrand; chi
   return <>
     <section className="family-newsletter" aria-labelledby="newsletter-title">
       <h1 id="newsletter-title">Notes from<br />the work</h1>
-      <p className="newsletter-byline">My newsletter. I am Gustav Anderson.</p>
+      <p className="newsletter-byline">My newsletter. I am Gustav.</p>
       <p>Get ideas and lessons from my projects with data, AI and software. Take what fits the work you are doing.</p>
       <form className="family-signup" onSubmit={submit} aria-busy={pending}>
         <label htmlFor="newsletter-email">Email address</label>

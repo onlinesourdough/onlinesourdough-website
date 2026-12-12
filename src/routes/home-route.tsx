@@ -16,12 +16,12 @@ function HomeRoute() {
   usePageMetadata({
     title: "Build what your business needs for AI | onlinesourdough",
     description:
-      "For founders and small teams. Put your data and context in one place you own, ready to put to work.",
+      "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
     url: "https://onlinesourdough.com/",
     themeColor: "#f8f2e8",
     ogTitle: "Build what your business needs for AI | onlinesourdough",
     ogDescription:
-      "For founders and small teams. Put your data and context in one place you own, ready to put to work.",
+      "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
   });
 
   return (

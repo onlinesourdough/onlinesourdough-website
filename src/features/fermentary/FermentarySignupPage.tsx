@@ -20,8 +20,8 @@ export function FermentarySignupPage() {
           </Link>
           <h1 id="h1">Get the Fermentary brochure</h1>
           <p className="lede">
-            Ongoing 1:1 sessions to build your AI Operating Model. Get the brochure with our approach, session levels,
-            pricing and terms.
+            Want to work 1:1 with me? The Notion brochure covers how we work,
+            pricing and terms. There’s a short form inside to tell me about your project.
           </p>
           <BrochureForm idPrefix="brochure" variant="split" onDone={() => setDone(true)} />
         </section>
@@ -53,21 +53,20 @@ export function FermentarySignupPage() {
           </h2>
           <div className="card">
             <p className="card-meta">
-              <b>03</b>
-              <span>What is inside</span>
+              <span>Inside the brochure</span>
             </p>
             <ol className="inside">
               <li>
                 <h3>The approach</h3>
-                <p>Map, build and keep it useful.</p>
+                <p>What we build and why.</p>
               </li>
               <li>
                 <h3>How we work together</h3>
-                <p>1:1 sessions and written feedback.</p>
+                <p>What to bring to our sessions.</p>
               </li>
               <li>
                 <h3>Pricing and terms</h3>
-                <p>Session levels and current pricing.</p>
+                <p>What’s included.</p>
               </li>
             </ol>
           </div>

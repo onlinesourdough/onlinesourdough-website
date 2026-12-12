@@ -13,9 +13,7 @@ export function LandingPage() {
           Build what your business needs <em>for AI</em>
         </h1>
         <p className="lede" id="lede">
-          For founders and small teams.
-          <br className="ph" /> Put your data and context in one place you own,{" "}
-          <span className="nb">ready to put to work.</span>
+          I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.
         </p>
       </section>
 
@@ -24,19 +22,19 @@ export function LandingPage() {
       <section className="invite wrap" aria-labelledby="invite-h">
         <div className="invite-card">
           <div className="invite-copy">
-            <h2 id="invite-h">Stop starting from zero. Own the starter.</h2>
+            <h2 id="invite-h">AI needs to know how your business works.</h2>
             <p>
-              <strong>The old way:</strong> scattered tools and one-off chats where nothing compounds.{" "}
-              <strong>The new way:</strong> one shared data and context architecture you own, built for you, your team
-              and your agents.
+              When you hire someone, you show them where to find the numbers, which ones to trust
+              and when to ask you before acting. An AI agent needs that context too.
             </p>
             <p className="invite-sub">
-              <strong>The Onlinesourdough Method</strong> is how you build your AI Operating Model and{" "}
-              <span className="nb">avoid context rot.</span>
+              With <strong>The Onlinesourdough Method</strong>, you connect that knowledge to your data.
+              The result is an AI Operating Model you own. The same rules can guide an internal tool
+              you build today and an agent you bring in next month.
             </p>
           </div>
-          <Link className="btn" to="/fermentary">
-            <span>Build it with me</span>
+          <Link className="btn" to="/about">
+            <span>Why sourdough?</span>
             <Chevron />
           </Link>
         </div>
@@ -56,18 +54,15 @@ export function LandingPage() {
             />
           </span>
           <div>
-            <h2 id="about-h">Small on purpose.</h2>
+            <h2 id="about-h">I’m Gustav.</h2>
             <p>
-              I have been building online since 2022, with AI in my hands from the start. Along the way a different way
-              of working took shape: staying small, building the right data and context architecture once, and running
-              the whole business from it rather than adding layers. I share what works in my newsletter. If a simpler
-              setup does the job, <span className="nb">I say so.</span>
+              I’ve been building online since 2022. I use my own business to try things out,
+              then write about what worked, what broke and what I’d do differently.
             </p>
-            <a className="link" href="https://gustavonline.com" target="_blank" rel="noopener noreferrer">
-              <span>More on gustavonline</span>
+            <Link className="link" to="/newsletter">
+              <span>Read about the newsletter</span>
               <Chevron />
-              <span className="vh"> (opens in a new tab)</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

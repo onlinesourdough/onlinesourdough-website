@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { size, paintFine, prebuild, hi } from "./scene.mjs";
+import { size, hi } from "./scene-layout.mjs";
+import { animateBakery } from "./animateBakery";
 import { loadCodexPet } from "./WalkInCounter";
 
-const CROP = { x: 286, y: 0, w: 118, h: 304 };
+const CROP = { x: 286, y: 0, w: 118, h: 180 };
 const CW = 44;
 const CH = 48;
 const INK = [
@@ -24,20 +25,13 @@ export function FermentaryBayCanvas({ theme }: { theme: "light" | "dark" }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const SW = size.w * hi;
-    const SH = size.h * hi;
     const cw = CROP.w * hi;
     const ch = CROP.h * hi;
-    const full = new Uint8ClampedArray(SW * SH * 4);
     const outImg = new ImageData(cw, ch);
     const onTopLocal = (124 - CROP.y) * hi;
 
     let pet: Awaited<ReturnType<typeof loadCodexPet>> = null;
-    let alive = true;
-    const started = performance.now();
-    let next = 0;
-    let raf = 0;
 
     function stampCodex(buf: Uint8ClampedArray, t: number, dark: boolean) {
       if (!pet) return;
@@ -154,28 +148,13 @@ export function FermentaryBayCanvas({ theme }: { theme: "light" | "dark" }) {
       }
     }
 
-    function draw(now = performance.now()) {
-      if (!alive || !ctx) return;
-      const before = performance.now();
-      const dark = document.documentElement.dataset.theme === "dark";
-      const curTheme = dark ? "dark" : "light";
-      const t = reduce.matches ? 0 : (now - started) / 1000;
-      paintFine(full, { theme: curTheme, t, slices: true, cards: true, noMelt: true });
+    const animation = animateBakery([canvas], theme, (full, t) => {
+      const dark = theme === "dark";
       const out = outImg.data;
       const row = cw * 4;
       for (let j = 0; j < ch; j++) {
         const from = ((CROP.y * hi + j) * SW + CROP.x * hi) * 4;
         out.set(full.subarray(from, from + row), j * row);
-      }
-      for (let y = 360; y < 576; y++) {
-        for (let dx = 0; dx < 2; dx++) {
-          const dst = (y * cw + 234 + dx) * 4;
-          const src = (y * cw + 232 + dx) * 4;
-          out[dst] = out[src];
-          out[dst + 1] = out[src + 1];
-          out[dst + 2] = out[src + 2];
-          out[dst + 3] = 255;
-        }
       }
       for (let y = onTopLocal - 22; y <= onTopLocal + 4; y++) {
         for (let x = 180; x < 204; x++) {
@@ -190,50 +169,12 @@ export function FermentaryBayCanvas({ theme }: { theme: "light" | "dark" }) {
       stampCodex(out, t, dark);
       stampClaude(out, t, dark);
       ctx.putImageData(outImg, 0, 0);
-      next = now + Math.max(110, (performance.now() - before) * 4);
-    }
-
-    function tick(now: number) {
-      if (!alive) return;
-      raf = requestAnimationFrame(tick);
-      if (now >= next) draw(now);
-    }
-
-    function run() {
-      cancelAnimationFrame(raf);
-      draw();
-      if (!reduce.matches && !document.hidden) raf = requestAnimationFrame(tick);
-    }
-
-    loadCodexPet().then((loaded) => {
-      if (!alive || !loaded) return;
-      pet = loaded;
-      draw();
     });
-
-    const onVis = () => run();
-    document.addEventListener("visibilitychange", onVis);
-    reduce.addEventListener("change", onVis);
-    run();
-
-    const idleTimer = window.setTimeout(() => {
-      const idle =
-        (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback ||
-        ((fn: () => void) => window.setTimeout(fn, 150));
-      idle(() => {
-        if (!alive) return;
-        const other = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        prebuild({ theme: other, slices: true, cards: true, noMelt: true });
-      });
-    }, 450);
-
-    return () => {
-      alive = false;
-      cancelAnimationFrame(raf);
-      window.clearTimeout(idleTimer);
-      document.removeEventListener("visibilitychange", onVis);
-      reduce.removeEventListener("change", onVis);
-    };
+    void loadCodexPet().then((loaded) => {
+      pet = loaded;
+      animation.refresh();
+    });
+    return animation.stop;
   }, [theme]);
 
   return (
@@ -241,9 +182,9 @@ export function FermentaryBayCanvas({ theme }: { theme: "light" | "dark" }) {
       ref={canvasRef}
       className="bay-slice"
       width={236}
-      height={608}
+      height={360}
       role="img"
-      aria-label="Framed Fermentary table print hanging above Gustav working at his silver laptop behind the bakery counter with Codex and Claude beside him, a sourdough starter, slice of bread and coffee behind the glass, and the oak base below."
+      aria-label="Framed Fermentary table print hanging above Gustav working at his silver laptop behind the bakery counter with Codex and Claude beside him, a sourdough starter, slice of bread and coffee behind the glass."
     />
   );
 }

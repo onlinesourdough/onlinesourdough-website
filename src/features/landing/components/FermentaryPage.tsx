@@ -1,3 +1,4 @@
+import { resourcesOrigin } from "../../../family/preview";
 import { Chevron } from "../../../bakery/BakeryIcons";
 import { BrochureForm } from "../../../bakery/BrochureForm";
 import { fermentaryPage } from "../../../config/site-data";
@@ -34,9 +35,6 @@ export function FermentaryVideo({ youtubeId }: { youtubeId?: string }) {
         />
         <img className="v-dark" src="/assets/bakery/table-vignette-dark.png" width={236} height={176} alt="" decoding="async" />
       </span>
-      <figcaption>
-        <b>Video coming soon</b>A walkthrough of the approach and how we work together.
-      </figcaption>
     </figure>
   );
 }
@@ -46,12 +44,11 @@ export function FermentaryPage() {
     <>
       <section className="phero wrap" aria-labelledby="h1">
         <h1 id="h1">
-          Build your starter <em>with me</em>
+          The Fermentary <em>1:1</em>
         </h1>
         <p className="lede">
-          Bring a real piece of work you want to improve. In ongoing 1:1 sessions we build your AI Operating Model,
-          structuring your data and context architecture so you, your team and your agents can work proactively from one
-          place.
+          Bring a tool you want to build, a workflow you want to automate or a job you want to
+          hand over to an AI agent. We’ll build it together.
         </p>
         <BrochureForm idPrefix="ferm-top" variant="inline" />
         <FermentaryVideo youtubeId={fermentaryPage.video.youtubeId} />
@@ -60,29 +57,29 @@ export function FermentaryPage() {
       <div className="wrap">
         <section className="sec" aria-labelledby="why-h">
           <div className="sec-head">
-            <h2 id="why-h">From scattered data to shared context architecture</h2>
+            <h2 id="why-h">What would you build if AI knew your business?</h2>
           </div>
           <div className="sec-body">
             <p>
-              Data is what sits in your documents, messages and systems. Context is how your business actually operates:
-              your priorities, decisions, standards and workflows. The old way leaves both scattered across tools and
-              single-player chats, so nothing compounds. The new way brings them together into one shared context
-              architecture you own. That gives you a leaner way to operate, where agents can act proactively and new
-              collaborators can get up to speed fast.
+              Take a project that’s running late. A client portal can show the new delivery date.
+              An automation can update the schedule. An agent can read the project notes,
+              work out who’s affected and draft a revised plan for you to approve.
+            </p>
+            <p>
+              Whether you’re building internal tools or software you’ll sell, we start with the same questions.
+              Where does the data live? What does your team know that isn’t written down?
+              Which decisions do you want to keep?
             </p>
             <div className="inset">
-              <p>
-                Say you want a better way to follow up on customer enquiries. We start with the messages, your
-                priorities and the rules you use to decide who should reply. You review what your agent prepares, we
-                refine the shared context, and the same architecture powers the next workflow or teammate you bring in.
-              </p>
+              <p>We put those sources, rules and decisions together in your AI Operating Model.
+                The next time you build something, you can start from what you already know.</p>
             </div>
           </div>
         </section>
 
         <section className="wide" aria-labelledby="steps-h">
           <div className="wide-head">
-            <h2 id="steps-h">Three steps, and then we keep going together</h2>
+            <h2 id="steps-h">How we build together</h2>
           </div>
           <ol className="steps">
             <li className="step-card">
@@ -101,16 +98,18 @@ export function FermentaryPage() {
             </li>
             <li className="step-card">
               <div className="step-viz">
-                <img className="v-light" src="/assets/bakery/step-02-light.png" width={240} height={128} alt="" loading="lazy" decoding="async" />
-                <img className="v-dark" src="/assets/bakery/step-02-dark.png" width={240} height={128} alt="" loading="lazy" decoding="async" />
+                <img className="v-light" src="/assets/bakery/step-02-light.png" width={240} height={128} alt="Three recipe trays on the bakery counter connect collaboration tools, agents and business context." loading="lazy" decoding="async" />
+                <img className="v-dark" src="/assets/bakery/step-02-dark.png" width={240} height={128} alt="Three recipe trays on the bakery counter connect collaboration tools, agents and business context." loading="lazy" decoding="async" />
               </div>
               <div className="step-body">
                 <p className="card-meta"><b>02</b><span>In sessions</span></p>
                 <h3>Build your architecture</h3>
                 <p className="card-desc">
-                  We start from one real, useful task and build the shared data and context architecture around it: your
-                  AI Operating Model, in your own environment.
+                  We connect your tools, decide what agents can access and test the setup on a real task.
                 </p>
+                <a className="diagram-action" href={resourcesOrigin + "/architecture/"}>
+                  See the full architecture<Chevron />
+                </a>
               </div>
             </li>
             <li className="step-card">
@@ -122,8 +121,8 @@ export function FermentaryPage() {
                 <p className="card-meta"><b>03</b><span>Ongoing</span></p>
                 <h3>Keep it useful</h3>
                 <p className="card-desc">
-                  We keep going together: reviewing real output, logging decisions and running a weekly dreaming cycle,
-                  then sharing it across your team so it stays free of context rot.
+                  Try the setup between sessions. Send me what didn’t work. We’ll use that to decide what
+                  to change and record the reason for the next person who uses it.
                 </p>
               </div>
             </li>
@@ -136,7 +135,7 @@ export function FermentaryPage() {
             <img
               className="who-portrait"
               src="/assets/gustav-orange-2x.webp"
-              alt="Gustav Anderson"
+              alt="Gustav"
               width={168}
               height={210}
               loading="lazy"
@@ -145,44 +144,12 @@ export function FermentaryPage() {
           </div>
           <div className="sec-body">
             <p>
-              I work directly with you on the data, context architecture and agent workflows behind your business, so
-              your setup becomes a real operating asset rather than isolated experiments.
+              I’m Gustav. You know the business, and I help with the technical work. You don’t need to code.
+              You do need time to try things between sessions.
             </p>
             <p>
-              We build a shared understanding of how your business runs over time, and use each session for the
-              architecture decisions, hands-on implementation and review that matter now. Between sessions you continue
-              with Resources, the agreed roadmap and written feedback.
-            </p>
-          </div>
-        </section>
-
-        <section className="sec" aria-labelledby="get-h">
-          <div className="sec-head">
-            <h2 id="get-h">What you get</h2>
-          </div>
-          <div className="sec-body">
-            <ul className="ticks">
-              <li>Personal onboarding and an agreed roadmap</li>
-              <li>Ongoing 1:1 working sessions</li>
-              <li>Direct 1:1 communication in a private channel, for advice and feedback between sessions</li>
-              <li>Hands-on help putting your data, context and agents to work</li>
-              <li>Full access to Resources</li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="sec" aria-labelledby="fit-h">
-          <div className="sec-head">
-            <h2 id="fit-h">Is it for me?</h2>
-          </div>
-          <div className="sec-body">
-            <p>
-              It is for founders and small teams who want a leaner way to run and grow, including those without a
-              technical background. You bring your knowledge of the business and time between sessions.
-            </p>
-            <p>
-              AI handles much of the technical heavy lifting. We design, build and review together, so you stay in
-              control and can bring people or new agents in without starting over.
+              We’ll decide what to build first and test it in your own environment. The brochure
+              explains how we work together, what’s included and the current terms.
             </p>
           </div>
         </section>
@@ -196,17 +163,8 @@ export function FermentaryPage() {
               <details>
                 <summary><span>How do we get started?</span><Chevron /></summary>
                 <p>
-                  Read the brochure and fill out the short signup form inside it with a bit about your business, what
-                  you would like help with, the tools you use and when you would like to start. We agree the session
-                  level and practical arrangements in writing before onboarding, where we map your business and set the
-                  first roadmap.
-                </p>
-              </details>
-              <details>
-                <summary><span>What happens between sessions?</span><Chevron /></summary>
-                <p>
-                  You work on the agreed next steps, with written advice and feedback from me and full access to
-                  Resources.
+                  Request the brochure above and fill out the short form inside it. A few lines about your
+                  business and the task you have in mind are enough. We’ll agree on the details before we start.
                 </p>
               </details>
               <details>
@@ -245,8 +203,8 @@ export function FermentaryPage() {
       <section className="invite wrap" id="brochure" aria-labelledby="start-h">
         <div className="invite-card">
           <div>
-            <h2 id="start-h">Ready to build your starter?</h2>
-            <p>Get the Fermentary brochure for how we work together, current session levels, pricing and terms.</p>
+            <h2 id="start-h">Get the Fermentary brochure</h2>
+            <p>Read about working together, current pricing and terms. You can tell me about your project inside the brochure.</p>
           </div>
           <div className="invite-form">
             <BrochureForm idPrefix="ferm-bottom" variant="invite" />

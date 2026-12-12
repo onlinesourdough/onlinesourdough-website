@@ -13,12 +13,12 @@ function AboutRoute() {
   usePageMetadata({
     title: "The Onlinesourdough Method | onlinesourdough",
     description:
-      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
+      "Why sourdough? Gustav explains how The Onlinesourdough Method turns the data and context you keep from one project into a starter for the next.",
     url: "https://onlinesourdough.com/about/",
     themeColor: "#f8f2e8",
     ogTitle: "The Onlinesourdough Method | onlinesourdough",
     ogDescription:
-      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
+      "Why sourdough? Gustav explains how The Onlinesourdough Method turns the data and context you keep from one project into a starter for the next.",
   });
 
   return (

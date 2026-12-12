@@ -13,7 +13,7 @@ const fermentaryContactBody = [
 export const fermentaryContactUrl = "mailto:hello@gustavonline.com?subject="
   + encodeURIComponent("The Fermentary") + "&body=" + encodeURIComponent(fermentaryContactBody);
 const fermentaryHref = "/fermentary";
-const fermentaryGettingStartedAnswer = "Read the brochure, then send me a few lines by email, LinkedIn or X about your business, what you would like help with, the tools you use and when you would like to start. We agree the session level and practical arrangements in writing. There is no minimum term, so you can start with one month. Our first meeting is your onboarding, where we map your business and agree a first roadmap. We can arrange a short conversation if it helps clarify something.";
+const fermentaryGettingStartedAnswer = "Read the current brochure and use the short form inside to tell me about your project.";
 
 export const methodFaqs = [
   {
@@ -38,7 +38,7 @@ export const methodFaqs = [
   },
   {
     "question": "What does The Fermentary cost?",
-    "answer": "The brochure sets out current USD and DKK pricing, session levels and practical terms, with no minimum term."
+    "answer": "The brochure sets out current pricing, options and terms."
   }
 ];
 
@@ -54,7 +54,7 @@ export const fermentaryPage = {
     pendingDescription: "A walkthrough of the approach and how we work together.",
   },
   cta: "More info, terms & pricing",
-  closing: "Read the brochure for pricing and terms. There is no minimum term, so you can start with one month and continue only if it is useful. We clarify your goals and agree the practical arrangements by email before your onboarding.",
+  closing: "Read the current brochure for pricing and terms.",
   contactLabel: "Email me about The Fermentary",
   whyTitle: "From scattered data to shared context",
   why: "Data is the information in your documents, messages and systems. Context explains what it means in your business: how you work, what matters and why you do things a certain way.",
@@ -158,7 +158,7 @@ export const heroVariations = [
 const homeHero = {
   title: "Build what your business needs for AI",
   description:
-    "For founders and small teams. Put your data and context in one place you own, ready to put to work.",
+    "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
 };
 
 export const siteData = {
@@ -174,7 +174,7 @@ export const siteData = {
     description: homeHero.description,
     aboutTitle: "The Onlinesourdough Method | onlinesourdough",
     aboutDescription:
-      "The Onlinesourdough Method: one shared data and context architecture you own, where you, your team and your agents work from the same place.",
+      "Why sourdough? Gustav explains how The Onlinesourdough Method turns the data and context you keep from one project into a starter for the next.",
     ogTitle: `${homeHero.title} | onlinesourdough`,
     ogDescription: homeHero.description,
   },
@@ -389,7 +389,7 @@ export const siteData = {
             },
             {
               "type": "paragraph",
-              "text": "We agree how often to meet, the work we take on and the support between sessions. The brochure sets out current USD and DKK pricing, session levels and practical terms, with no minimum term."
+              "text": "We agree how often to meet, the work we take on and the support between sessions. The brochure sets out current pricing, options and terms."
             },
             {
               "type": "links",
@@ -510,7 +510,7 @@ export const siteData = {
                 },
                 {
                   "label": "Who you work with",
-                  "value": "Me, Gustav Anderson, founder of onlinesourdough"
+                  "value": "Me, Gustav, founder of onlinesourdough"
                 },
                 {
                   "label": "Audience",
