@@ -16,16 +16,7 @@ export function NewsletterPage() {
   const [status, setStatus] = useState("");
   const [done, setDone] = useState(hasReceipt);
 
-  usePageMetadata({
-    title: `${done ? "Newsletter signup" : "Newsletter"} | onlinesourdough`,
-    description:
-      "Gustav writes about the software he builds, the work he delegates to AI agents and what he learns running his business.",
-    url: `https://onlinesourdough.com/newsletter/${isThanksPath ? "thank-you/" : ""}`,
-    themeColor: "#f8f2e8",
-    ogTitle: `${done ? "Newsletter signup" : "Newsletter"} | onlinesourdough`,
-    ogDescription:
-      "Gustav writes about the software he builds, the work he delegates to AI agents and what he learns running his business.",
-  });
+  usePageMetadata(isThanksPath ? "thanks" : "newsletter");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

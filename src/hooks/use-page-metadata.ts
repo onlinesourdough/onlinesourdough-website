@@ -1,39 +1,23 @@
 import { useEffect } from "react";
+import { pageMetadata, type PageKey } from "../config/page-metadata";
 
-type PageMetadata = {
-  title: string;
-  description: string;
-  url: string;
-  themeColor: string;
-  ogTitle?: string;
-  ogDescription?: string;
-};
-
-export function usePageMetadata({ title, description, url, themeColor, ogTitle, ogDescription }: PageMetadata) {
+export function usePageMetadata(key: PageKey) {
   useEffect(() => {
+    const { title, names, properties, url, jsonLd } = pageMetadata(key);
     document.title = title;
-    setMetaContent("description", description);
-    setMetaContent("theme-color", themeColor);
-    setMetaContent("twitter:card", "summary_large_image");
-    setMetaContent("twitter:title", title);
-    setMetaContent("twitter:description", description);
-    setMetaProperty("og:title", ogTitle ?? title);
-    setMetaProperty("og:description", ogDescription ?? description);
-    setMetaProperty("og:type", "website");
-    setMetaProperty("og:url", url);
+    for (const [name, content] of Object.entries(names)) getOrCreateMeta("name", name).content = content;
+    for (const [property, content] of Object.entries(properties)) getOrCreateMeta("property", property).content = content;
     setCanonicalUrl(url);
-    updateJsonLd(title, description, url);
-  }, [description, ogDescription, ogTitle, themeColor, title, url]);
-}
 
-function setMetaContent(name: string, content: string) {
-  const meta = getOrCreateMeta("name", name);
-  meta.setAttribute("content", content);
-}
-
-function setMetaProperty(property: string, content: string) {
-  const meta = getOrCreateMeta("property", property);
-  meta.setAttribute("content", content);
+    let script = document.querySelector<HTMLScriptElement>("script#seo-jsonld");
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "seo-jsonld";
+      script.type = "application/ld+json";
+      document.head.append(script);
+    }
+    script.textContent = jsonLd;
+  }, [key]);
 }
 
 function getOrCreateMeta(attribute: "name" | "property", value: string) {
@@ -56,27 +40,4 @@ function setCanonicalUrl(url: string) {
   }
 
   canonicalLink.setAttribute("href", url);
-}
-
-function updateJsonLd(title: string, description: string, url: string) {
-  const script = document.querySelector<HTMLScriptElement>('script#seo-jsonld[type="application/ld+json"]');
-  if (!script) return;
-
-  try {
-    const data = JSON.parse(script.textContent || "{}");
-    const webPage = Array.isArray(data["@graph"])
-      ? data["@graph"].find((item: Record<string, unknown>) => item["@type"] === "WebPage")
-      : undefined;
-    if (!webPage) return;
-    webPage["@id"] = `${url}#webpage`;
-    webPage.url = url;
-    webPage.name = title;
-    webPage.description = description;
-    script.textContent = JSON.stringify(data)
-      .replaceAll("<", "\\u003c")
-      .replaceAll(">", "\\u003e")
-      .replaceAll("&", "\\u0026");
-  } catch {
-    // Keep the existing structured data if it cannot be parsed at runtime.
-  }
 }

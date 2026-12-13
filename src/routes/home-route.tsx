@@ -13,16 +13,7 @@ export const homeRoute = createRoute({
 function HomeRoute() {
   useInitialHashScroll();
 
-  usePageMetadata({
-    title: "Build what your business needs for AI | onlinesourdough",
-    description:
-      "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
-    url: "https://onlinesourdough.com/",
-    themeColor: "#f8f2e8",
-    ogTitle: "Build what your business needs for AI | onlinesourdough",
-    ogDescription:
-      "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
-  });
+  usePageMetadata("home");
 
   return (
     <main id="main" className="home-main">

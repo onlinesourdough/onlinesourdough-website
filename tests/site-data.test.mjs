@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { getExternalLinkAttributes } from "../src/components/link-attributes";
+import { pageMetadata } from "../src/config/page-metadata";
 import { siteData } from "../src/config/site-data";
 
 describe("production copy and approved local family navigation", () => {
@@ -30,10 +31,10 @@ describe("production copy and approved local family navigation", () => {
     expect(html).toContain(`content="${siteData.seo.description}"`);
   });
 
-  it("keeps direct About metadata and section anchors consistent", () => {
-    const preparePages = readFileSync(new URL("../scripts/prepare-pages.mjs", import.meta.url), "utf8");
-    expect(preparePages).toContain(siteData.seo.aboutTitle);
-    expect(preparePages).toContain(siteData.seo.aboutDescription);
+  it("keeps direct About metadata consistent with the shared page configuration", () => {
+    const about = pageMetadata("about");
+    expect(about.title).toBe(siteData.seo.aboutTitle);
+    expect(about.names.description).toBe(siteData.seo.aboutDescription);
   });
 
   it("excludes retired labels and unsupported commercial or delivery claims", () => {

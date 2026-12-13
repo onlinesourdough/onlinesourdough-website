@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -75,6 +76,61 @@ const fermentaryHtml = await readFile(new URL("fermentary/index.html", distUrl),
 assertIncludes(fermentaryHtml, '<link rel="canonical" href="https://onlinesourdough.com/fermentary/"');
 assertIncludes(fermentaryHtml, "<title>The Fermentary | onlinesourdough</title>");
 assertExcludes(fermentaryHtml, "noindex");
+
+// Social clients read the original response and do not wait for React.
+const publicUrls = new Set();
+const images = new Set();
+const routes = [
+  ["", "home"], ["about/", "method"], ["fermentary/", "fermentary"],
+  ["newsletter/", "newsletter"], ["newsletter/thank-you/", "newsletter", true],
+  ["fermentary/brochure/", "brochure", true], ["fermentary/details/", "brochure", true],
+];
+for (const [path, card, privatePage] of routes) {
+  const html = await readFile(new URL(path + "index.html", distUrl), "utf8");
+  const url = "https://onlinesourdough.com/" + (path === "fermentary/details/" ? "fermentary/brochure/" : path);
+  const image = "https://onlinesourdough.com/assets/share/" + card + ".png";
+  if (!privatePage) publicUrls.add(url);
+  const meta = (key) => {
+    const tags = [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)];
+    const matches = tags.filter(tag => tag[1] === key);
+    assert.equal(matches.length, 1, path + " " + key);
+    return matches[0][2];
+  };
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1);
+  assert.equal(html.match(/rel="canonical"/g)?.length, 1);
+  assertIncludes(html, `<link rel="canonical" href="${url}"`);
+  assert.equal(meta("robots"), privatePage ? "noindex, follow" : "index, follow, max-image-preview:large");
+  assert.equal(meta("og:url"), url);
+  assert.equal(meta("twitter:card"), "summary_large_image");
+  assert.equal(meta("og:image"), image);
+  assert.equal(meta("twitter:image"), image);
+  assert.equal(meta("twitter:image:alt"), meta("og:image:alt"));
+  assert.equal(meta("og:image:type"), "image/png");
+  assert.equal(meta("og:image:width"), "1200");
+  assert.equal(meta("og:image:height"), "630");
+  assert.equal(meta("twitter:title"), meta("og:title"));
+  assertIncludes(html, `<title>${meta("og:title")}</title>`);
+  assert.equal(meta("twitter:description"), meta("description"));
+  assert.equal(meta("og:description"), meta("description"));
+  const png = await readFile(new URL("assets/share/" + card + ".png", distUrl));
+  assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  images.add(png.toString("base64"));
+  const scripts = [...html.matchAll(/<script id="seo-jsonld" type="application\/ld\+json">(.+?)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  const graph = JSON.parse(scripts[0][1])["@graph"];
+  const page = graph.find(node => node["@type"] === "WebPage");
+  assert.equal(page.url, url);
+  assert.equal(graph.find(node => node["@id"] === page.primaryImageOfPage["@id"]).url, image);
+  assert.equal(graph.some(node => node["@type"] === "Service"), path === "fermentary/");
+}
+assert.equal(images.size, 5);
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), [...publicUrls].sort());
+assert.equal(sitemap, await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"));
+assertIncludes(await readFile(new URL("robots.txt", distUrl), "utf8"), "Sitemap: https://onlinesourdough.com/sitemap.xml");
+assertIncludes(await readFile(new URL("404.html", distUrl), "utf8"), "noindex, nofollow");
+console.log("Verified social cards, structured data and indexing for 7 routes and the 404 page.");
+
 
 console.log(`Verified ${expectedFiles.length} GitHub Pages build artifacts.`);
 

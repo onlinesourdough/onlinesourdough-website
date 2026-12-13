@@ -10,13 +10,7 @@ export const fermentaryBrochureRoute = createRoute({
 });
 
 function FermentaryBrochureRoute() {
-  usePageMetadata({
-    title: "Get the Fermentary brochure | onlinesourdough",
-    description:
-      "Ongoing 1:1 sessions to build your AI Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
-    url: "https://onlinesourdough.com/fermentary/brochure/",
-    themeColor: "#f8f2e8",
-  });
+  usePageMetadata("brochure");
 
   return (
     <main id="main" className="sub-main">

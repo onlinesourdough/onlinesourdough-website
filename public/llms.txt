@@ -1,17 +1,19 @@
 # onlinesourdough
 
-> I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.
+> Gustav helps founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.
 
-The Onlinesourdough Method (OSM) helps you build your own AI Operating Model. Follow Gustav’s videos, use the free guides, work 1:1 with Gustav in The Fermentary or commission a project through Complete Bakes.
+## How does The Onlinesourdough Method work?
 
-## Pages
+Start with one task. Find the information you rely on, write down the decisions behind it and check what AI produces against your own work. Your starter is what you keep for the next project. For example, when an offer changes, keep the new terms and the reason for the change.
 
-- [Home](https://onlinesourdough.com/)
-- [About and the method](https://onlinesourdough.com/about/)
-- [The Fermentary](https://onlinesourdough.com/fermentary/)
-- [Newsletter](https://onlinesourdough.com/newsletter/)
-- [Resources](https://resources.onlinesourdough.com/)
-- [Complete Bakes](https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105)
+## Where can I start?
+
+- [onlinesourdough](https://onlinesourdough.com/) explains how an AI Operating Model connects your business data with rules for using it.
+- [Why sourdough?](https://onlinesourdough.com/about/) explains the starter and shows how to decide when an agent can act and when to step in.
+- [Try the method](https://resources.onlinesourdough.com/the-method/) or browse [Resources](https://resources.onlinesourdough.com/) for practical guides.
+- [The Fermentary](https://onlinesourdough.com/fermentary/) offers ongoing 1:1 work with Gustav in your own tools.
+- [Complete Bakes](https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105) is for commissioning a project.
+- [Notes from Gustav](https://onlinesourdough.com/newsletter/) covers the tools Gustav builds and how they work in his business.
 
 ## Profiles
 

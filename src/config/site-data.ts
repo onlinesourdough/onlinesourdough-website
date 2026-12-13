@@ -646,3 +646,53 @@ export const siteData = {
     ],
   },
 };
+
+const newsletterCard = {
+  image: "newsletter",
+  alt: "Notes from Gustav, the onlinesourdough newsletter. A notebook, coffee and a camera on a wooden desk.",
+};
+
+export const pageSeo = {
+  home: {
+    path: "/",
+    title: siteData.seo.title,
+    description: siteData.seo.description,
+    image: "home",
+    alt: "Build what your business needs for AI. A laptop and a bread oven share a workbench at onlinesourdough.",
+  },
+  about: {
+    path: "/about/",
+    title: siteData.seo.aboutTitle,
+    description: siteData.seo.aboutDescription,
+    image: "method",
+    alt: "Why sourdough? The Onlinesourdough Method. A laptop and bread on a sunlit table.",
+  },
+  fermentary: {
+    path: "/fermentary/",
+    title: "The Fermentary | onlinesourdough",
+    description: "Work 1:1 with Gustav to build your AI Operating Model around a tool, a workflow you want to automate or a job you want to delegate to an AI agent.",
+    image: "fermentary",
+    alt: "The Fermentary 1:1. Build your AI Operating Model. Two chairs at a table with a laptop.",
+  },
+  brochure: {
+    path: "/fermentary/brochure/",
+    title: "Get the Fermentary brochure | onlinesourdough",
+    description: "Ongoing 1:1 sessions to build your AI Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
+    image: "brochure",
+    alt: "The Fermentary brochure. Sessions, pricing and terms. A folder of papers and drawing tools.",
+    noindex: true,
+  },
+  newsletter: {
+    path: "/newsletter/",
+    title: "Notes from Gustav | onlinesourdough newsletter",
+    description: "I write about the tools I build, the decisions behind them and what happens when I use them in my business.",
+    ...newsletterCard,
+  },
+  thanks: {
+    path: "/newsletter/thank-you/",
+    title: "Newsletter signup | onlinesourdough",
+    description: "Your newsletter signup with onlinesourdough.",
+    ...newsletterCard,
+    noindex: true,
+  },
+} as const;

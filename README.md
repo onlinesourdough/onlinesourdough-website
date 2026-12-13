@@ -149,3 +149,19 @@ Original code and documentation are available under the [MIT License](LICENSE).
 Third-party code, fonts, copied reference material, and other third-party assets
 retain their own licenses and attribution. Brand names, logos, portraits, and
 editorial media are not licensed for reuse by this software license.
+
+### Search and link previews
+
+Edit route titles, descriptions and image choices in `src/config/site-data.ts`.
+The static build and React navigation both use `src/config/page-metadata.ts`.
+Keep the text in `scripts/prepare-pages.mjs` aligned with the visible sections.
+When adding an indexable route, update `public/sitemap.xml` and the route checks
+in `scripts/verify-build.mjs`. Brochure links share a canonical URL. The brochure
+and newsletter receipt stay out of search and the sitemap.
+
+The five 1200 × 630 PNGs in `public/assets/share/` ship with the site.
+To regenerate them from the project root, run `node scripts/render-social-cards.mjs`
+with Playwright and its Chromium available. For a separate local Playwright install,
+set `NODE_PATH` to its node_modules directory and optionally `CHROMIUM_PATH` to
+the browser executable. Inspect the cards at thumbnail size before committing.
+The regular build checks the files and tags without a browser dependency.

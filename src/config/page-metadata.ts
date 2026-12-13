@@ -1,0 +1,68 @@
+import { pageSeo, siteData } from "./site-data";
+
+export type PageKey = keyof typeof pageSeo;
+const origin = siteData.seo.siteUrl;
+const person = { "@id": "https://gustavonline.com/#person" };
+const publisher = { "@id": origin + "/#organization" };
+const site = { "@id": origin + "/#website" };
+
+export function pageMetadata(key: PageKey) {
+  const page = pageSeo[key];
+  const { title, description, alt } = page;
+  const url = origin + page.path;
+  const noindex = "noindex" in page && page.noindex;
+  const image = origin + "/assets/share/" + page.image + ".png";
+  const imageId = { "@id": image + "#image" };
+  const service = { "@id": origin + "/fermentary/#service" };
+  const names = {
+    description,
+    robots: noindex ? "noindex, follow" : "index, follow, max-image-preview:large",
+    "theme-color": siteData.seo.themeColor,
+    "twitter:card": "summary_large_image",
+    "twitter:site": "@gustavonline",
+    "twitter:title": title,
+    "twitter:description": description,
+    "twitter:image": image,
+    "twitter:image:alt": alt,
+  };
+  const properties = {
+    "og:type": "website",
+    "og:site_name": siteData.brand,
+    "og:url": url,
+    "og:title": title,
+    "og:description": description,
+    "og:image": image,
+    "og:image:type": "image/png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": alt,
+  };
+  const graph = [
+    {
+      "@type": "Person", ...person, name: "Gustav",
+      alternateName: ["gustavonline", "Gustav Online"], url: "https://gustavonline.com/",
+      email: "hello@gustavonline.com", jobTitle: "Founder",
+      sameAs: ["https://www.youtube.com/@gustavonline", "https://www.linkedin.com/in/gustavandersonn/", "https://x.com/gustavonline", "https://github.com/gustavonline"],
+      worksFor: [publisher],
+    },
+    {
+      "@type": "Organization", ...publisher, name: siteData.brand,
+      url: origin + "/", founder: person, sameAs: ["https://github.com/onlinesourdough"],
+      logo: origin + "/apple-touch-icon.png",
+    },
+    { "@type": "WebSite", ...site, name: siteData.brand, url: origin + "/", inLanguage: "en", publisher },
+    { "@type": "ImageObject", ...imageId, url: image, width: 1200, height: 630, caption: alt },
+    {
+      "@type": "WebPage", "@id": url + "#webpage", url, name: title, description, inLanguage: "en",
+      isPartOf: site, publisher, author: person, primaryImageOfPage: imageId,
+      ...(key === "fermentary" && { mainEntity: service }),
+    },
+    ...(key === "fermentary" ? [{
+      "@type": "Service", ...service, name: "The Fermentary", url, description, provider: publisher,
+      audience: { "@type": "BusinessAudience", audienceType: "Founders and small teams" },
+    }] : []),
+  ];
+  const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+    .replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
+  return { title, url, noindex, names, properties, jsonLd };
+}
