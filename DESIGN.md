@@ -7,6 +7,10 @@ Approved 12 December 2026. This is the reference for the React site and its shar
 - **`onlinesourdough.com`:** For founders and small teams on their first visit. Understand the four ways to work with Gustav in under 10 seconds, and know where to click.
 - **`resources.onlinesourdough.com`** teaches people how to do it themselves. Keep the same fonts, colour tokens, light and dark themes, action buttons and pixel artwork.
 
+## Browser icons
+
+Use the pixel loaf from the header, with solid cells so the cuts stay visible in small tabs. The main site uses espresso on warm paper. Resources uses light ink on espresso.
+
 ## Colour roles
 
 Tokens are on `:root` and `[data-theme=dark]` across homepage, subpages and Resources.
@@ -63,7 +67,7 @@ Use the same action hierarchy on both sites. Keep the header independent of the 
 ## Components and states
 
 - **Calm liquid glass (floating chrome & offer bands):** `background: var(--glass)`, `backdrop-filter: blur(14px) saturate(1.4)`, `1px solid var(--glass-line)`, `box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow)` for the nav capsule, theme toggle and offer bands. **Never** layer an artificial top linear gradient over `--band`.
-- **Borderless soft cards (Resources content cards):** Content cards on Resources (`.guide-card`, `.use-card`, `.build-row`, `.chapter-card`, `.note-card`, `.course-plan li`) use clean borderless `--surface` (`#fffdf9` light / `#231a14` dark) with soft elevation (`--card-shadow`), keeping the editorial `aimanual.app` warmth without heavy glass outlines.
+- **Borderless soft cards (Resources content cards):** Content cards on Resources (`.guide-card`, `.use-card`, `.build-row`, `.chapter-card`, `.note-card`, `.course-plan li`) use clean borderless `--surface` (`#fffdf9` light / `#231a14` dark) with soft elevation (`--card-shadow`), with no heavy outlines.
 - **Unified grounded hover (Round 14 / 17 / 18):**
   - Nav links & active page pill: `background: var(--glass-hover); color: var(--text)`.
   - Action pills use espresso ink on daylight paper and light paper in evening mode. Keep a subtle inner highlight and a matching chevron.

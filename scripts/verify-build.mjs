@@ -14,6 +14,9 @@ const expectedFiles = [
   ".nojekyll",
   "CNAME",
   "favicon.ico",
+  "favicon.svg",
+  "favicon-32.png",
+  "apple-touch-icon.png",
   "assets/onlinesourdough-mark-large-pixel-v3.svg",
   "assets/gustav-orange-2x.webp",
   "assets/brand/gustav-g.svg",
@@ -45,7 +48,12 @@ const [indexHtml, aboutHtml, sitemap, cname] = await Promise.all([
 ]);
 
 assertIncludes(indexHtml, '<link rel="canonical" href="https://onlinesourdough.com/"');
-assertIncludes(indexHtml, 'href="/assets/onlinesourdough-mark-large-pixel-v3.svg"');
+for (const file of expectedFiles.filter((file) => file.endsWith(".html"))) {
+  const html = await readFile(new URL(file, distUrl), "utf8");
+  for (const icon of ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]) {
+    assertIncludes(html, `href="/${icon}?`);
+  }
+}
 assertIncludes(aboutHtml, '<link rel="canonical" href="https://onlinesourdough.com/about/"');
 assertIncludes(aboutHtml, "<title>The Onlinesourdough Method | onlinesourdough</title>");
 assertExcludes(sitemap, "https://onlinesourdough.com/agent-work-review/");

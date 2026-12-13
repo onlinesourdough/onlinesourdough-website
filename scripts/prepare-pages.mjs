@@ -83,7 +83,7 @@ await writeFile(
   new URL("sitemap.xml", distUrl),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join("\n")}\n</urlset>\n`,
 );
-await writeFile(notFoundPath, notFoundHtml());
+await writeFile(notFoundPath, notFoundHtml(indexHtml));
 await writeFile(noJekyllPath, "");
 
 function withPage(html, page, url) {
@@ -137,8 +137,10 @@ function insertBeforeHeadEnd(html, value, label = "head element") {
   return html.replace(/<\/head>/i, () => `${value}\n</head>`);
 }
 
-function notFoundHtml() {
-  return `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <meta name="robots" content="noindex, nofollow" />\n    <meta name="description" content="This page could not be found." />\n    <title>Page not found | onlinesourdough</title>\n  </head>\n  <body>\n    <main><h1>Page not found</h1><p>This page could not be found.</p><p><a href="/">Return to onlinesourdough</a></p></main>\n  </body>\n</html>\n`;
+function notFoundHtml(shell) {
+  const icons = shell.match(/<link rel="(?:apple-touch-)?icon"[^>]*>/g)?.join("\n");
+  if (!icons) throw new Error("Missing site icons");
+  return `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <meta name="robots" content="noindex, nofollow" />\n    <meta name="description" content="This page could not be found." />\n    ${icons}\n<title>Page not found | onlinesourdough</title>\n  </head>\n  <body>\n    <main><h1>Page not found</h1><p>This page could not be found.</p><p><a href="/">Return to onlinesourdough</a></p></main>\n  </body>\n</html>\n`;
 }
 
 function jsonLd(url, page) {
