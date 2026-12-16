@@ -16,7 +16,7 @@ function HomeRoute() {
   usePageMetadata("home");
 
   return (
-    <main id="main" className="home-main">
+    <main id="main" className="home-main revision editorial">
       <LandingPage />
     </main>
   );

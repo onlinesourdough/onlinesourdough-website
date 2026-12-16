@@ -1,3 +1,4 @@
+import { fireColors, fireLevel } from "./fire.mjs";
 import { LEFT, BAY, PIER, POST, RIGHT, TOP, TOPF, bayX, bayC, hi, size } from "./scene-layout.mjs";
 export { hi, size, codex } from "./scene-layout.mjs";
 
@@ -469,7 +470,7 @@ function mouthInset(m, y) {
   const dy = R - j - 0.5;
   return Math.round(R - Math.sqrt(Math.max(0, R * R - dy * dy)));
 }
-const FLAME = ["#1a0d08", "#4a1c0c", "#8a3414", "#cf6120", "#f0a25a", "#f8c676", "#fff4d2"].map(hex);
+const FLAME = fireColors.map(hex);
 
 /** Live fire: a smooth noise flame field, charred logs with breathing embers, a few sparks. */
 function paintFire(b, mouth, time, k = 0.86) {
@@ -479,17 +480,17 @@ function paintFire(b, mouth, time, k = 0.86) {
     for (let x = xa; x < xb; x++) {
       const yy = (mbot - y) / mh, ddx = (x - mcx + 0.5) / R;
       let f = (1 - yy * 1.12) * (1 - Math.abs(ddx) ** 2.2 * 0.82);
-      f += (vnoise(x / 4.6, (y + t * 44) / 9, 5) - 0.5) * 0.78 * (0.35 + yy) + (vnoise(x / 9.5, (y + t * 25) / 15, 8) - 0.5) * 0.3;
-      f = fclamp(f * k * 1.08, 0, 0.999) * (FLAME.length - 1);
+      f += (vnoise(x / 4.6, (y + t * 44) / 9, 5) - 0.5) * 0.59 * (0.42 + yy) + (vnoise(x / 9.5, (y + t * 25) / 15, 8) - 0.5) * 0.3;
+      f = fireLevel(f, k, yy, ddx) * (FLAME.length - 1);
       const n = f | 0;
       b.px(x, y, mixColor(FLAME[n], FLAME[n + 1], f - n));
     }
   }
   const beat = Math.floor(t * 4), half = Math.round(R * 0.62), cx = Math.round(mcx);
   for (let x = -half; x < half; x++) {
-    b.rect(cx + x, mbot - 1, 1, 2, 0x2a120a); b.rect(cx + x, mbot - 3, 1, 2, 0x3a1b0e);
-    if (Math.abs(x) < R * 0.46) b.rect(cx + x, mbot - 5, 1, 2, noise(x >> 2, beat, 31) > 0.62 ? ink.ember : 0x4a2212);
-    if (Math.abs(x) < R * 0.3) b.rect(cx + x, mbot - 7, 1, 2, noise(x >> 2, beat, 37) > 0.7 ? ink.orange : 0x522613);
+    b.rect(cx + x, mbot - 1, 1, 2, 0x58240f); b.rect(cx + x, mbot - 3, 1, 2, 0x883512);
+    if (Math.abs(x) < R * 0.46) b.rect(cx + x, mbot - 5, 1, 2, noise(x >> 2, beat, 31) > 0.62 ? ink.ember : 0xa04818);
+    if (Math.abs(x) < R * 0.3) b.rect(cx + x, mbot - 7, 1, 2, noise(x >> 2, beat, 37) > 0.7 ? ink.orange : 0xb5551e);
   }
   for (let s = 0; s < 4; s++) {
     const ph = (t * 0.42 + s * 0.27) % 1;
@@ -502,7 +503,7 @@ function paintFire(b, mouth, time, k = 0.86) {
 function paintMouth(b, mouth) {
   for (let y = mouth.y; y < mouth.y + mouth.h; y++) {
     const ins = mouthInset(mouth, y);
-    b.rect(mouth.x + ins, y, mouth.w - ins * 2, 1, 0x1a0d08);
+    b.rect(mouth.x + ins, y, mouth.w - ins * 2, 1, FLAME[0]);
   }
 }
 function paintClock(b, cx, cy, time) {
@@ -525,7 +526,14 @@ function paintOvenStatic(b, oven, baseY) {
   const { x0, x1, y0, mouth } = oven, R = mouth.w / 2, mcx = mouth.x + R, my = mouth.y, mbot = mouth.y + mouth.h - 1, msy = my + R;
   b.depth(4, () => {
     for (let y = y0; y < baseY; y++) for (let x = x0; x < x1; x++) {
-      let c = brickAt(x, y, 21);
+
+        const step = Math.max(0, Math.min(5, Math.ceil((my - 70 - y) / 8)))
+        const inset = step * 7
+        if (x < x0 + inset || x >= x1 - inset) continue
+        let c = brickAt(x, y, 21)
+        if (inset && x === x0 + inset) c = shd(c, 1.16)
+        if (inset && x === x1 - inset - 1) c = shd(c, .72)
+
       if (x - x0 < 3) c = shd(c, 1.16 - (x - x0) * 0.05);          // edge that faces the window light
       else if (x1 - 1 - x < 4) c = shd(c, 0.7 + (x1 - 1 - x) * 0.07); // edge that turns away
       const sootX = 1 - ((x - mcx) / (mouth.w * 0.66)) ** 2;
@@ -659,7 +667,7 @@ function paintGustav(b, x, y, cutY, pose = {}) {
   const p = { eyeX: 0, down: false, blink: false, smile: true, ...pose };
   const pal = gustavPalette;
   const hw = 40, hh = 44;
-  const hx = x + Math.floor((TORSO_W - hw) / 2), sy = y + hh;
+  const hx = x + Math.floor((TORSO_W - hw) / 2) + (p.headX ?? 0), sy = y + hh;
 
   // ── 1. Torso & sweater at 2× with warm outline & fine 2× heathered knit
   const rows = [];
@@ -670,7 +678,11 @@ function paintGustav(b, x, y, cutY, pose = {}) {
     let row = full;
     if (j1 > 13) row = row.slice(0, 18) + "g" + row.slice(19);
     if (j1 === 13) row = row.slice(0, 18) + "K" + row.slice(19);
-    if (j1 > 8) row = row.slice(0, 6) + "L" + row.slice(7, 30) + "L" + row.slice(31);
+    if (p.desk) {
+      // The upright laptop pose includes straight sleeves. Cut the torso to
+      // its actual waist so the articulated desk sleeves replace them.
+      row = "......."+row.slice(7,30)+".......";
+    } else if (j1 > 8) row = row.slice(0, 6) + "L" + row.slice(7, 30) + "L" + row.slice(31);
     rows.push(row);
   }
   const tw = TORSO_W;
@@ -715,6 +727,7 @@ function paintGustav(b, x, y, cutY, pose = {}) {
     }
   }
 
+  y += p.headY ?? 0;
   // ── 2. Head: the hand-drawn fine-grid map, with a warm outline only where it meets the wall
   const cell = (fx, fy) => (fy < 0 || fy >= hh || fx < 0 || fx >= hw ? "." : gustavHead[fy][fx]);
   const jawLine = mixColor(pal.o, pal.D, 0.45);
@@ -1070,9 +1083,9 @@ const CL = 44, CR = W - 44;
 const GLASS0 = TOPF + 3, SHELF = GLASS0 + 16, DECK = GLASS0 + 44, CASEB = DECK + 4;
 const APRON = 3, PLATE_H = 14, PLINTH0 = CASEB + APRON, CARD_H = 88;
 const PLATE0 = PLINTH0 + 3, CARD0 = PLATE0 + PLATE_H, FOOT = CARD0 + CARD_H + 4, KICK = FOOT + 3;
-const WAINSCOT = 90, WALLBASE = 144, VP = { x: CX, y: 60 };
-const LAMPS = [CX - 140, CX, CX + 140], LAMP_Y = 12;
-const OVEN = { x0: CR - 70, x1: CR, y0: 0, clockY: 13, mouth: { x: CR - 52, y: 40, w: 34, h: 28 } };
+const WAINSCOT = TOP - 28, WALLBASE = TOP + 26, VP = { x: CX, y: TOP - 58 };
+const LAMPS = [CX - 112, CX - 20, CX + 72], LAMP_Y = 72;
+const OVEN = { x0: CR - 70, x1: CR, y0: 0, clockY: TOP - 105, mouth: { x: CR - 52, y: TOP - 78, w: 34, h: 28 } };
 const OVEN2 = { x0: OVEN.x0 * S, x1: OVEN.x1 * S, y0: OVEN.y0 * S, clockY: OVEN.clockY * S, mouth: { x: OVEN.mouth.x * S, y: OVEN.mouth.y * S, w: OVEN.mouth.w * S, h: OVEN.mouth.h * S } };
 
 const inner = (n) => ({ x0: bayX(n) + 3, x1: bayX(n) + BAY - 3 });
@@ -1098,7 +1111,7 @@ export const goods = Object.entries(GOODS_AT).map(([name, [bay, dx]]) => {
 // Round 11 (Gustav, 9 December): one picture on the wall. The Complete Bakes print between the left and
 // middle lamps is gone; The Fermentary print stays above Gustav, a little up and to the right, so it
 // clears his hair. It no longer sits exactly between the lamps. [x, y] is the frame's top left corner.
-const PRINTS_AT = { printFermentary: [CX + 70 - 23 + 7, 11] };
+const PRINTS_AT = { printFermentary: [CX + 12, 110] };
 export const prints = Object.entries(PRINTS_AT).map(([name, [x, y]]) => ({ name, x: x + 4, y: y + 4, w: 38, h: 32 }));
 export const crops = [0, 1, 2, 3].map((n) => ({ x: bayX(n) - 2, y: n === 2 ? TOP - 58 : n === 0 ? TOP - 36 : TOP - 30, w: BAY + 4, h: PLINTH0 - (n === 2 ? TOP - 58 : n === 0 ? TOP - 36 : TOP - 30) }));
 
@@ -1164,7 +1177,7 @@ function paintWall(b) {
 }
 
 // One wide, grand arched bakery window on the left wall (matching Resources' tall window proportions).
-const WINS = [{ cx: 100 * S, top: 6 * S, hw: 28 * S, bot: (WAINSCOT - 2) * S, moon: true }];
+const WINS = [{ cx: 100 * S, top: 16 * S, hw: 28 * S, bot: (WAINSCOT - 2) * S, moon: true }, { cx: 400 * S, top: 16 * S, hw: 28 * S, bot: (WAINSCOT - 2) * S }];
 let skyM = EMIS;
 function skyDay(x, y, w) {
   const v = (y - w.top) / (w.bot - w.top), D = SKY_DAY;
@@ -1298,7 +1311,7 @@ function prodFrame(b, name, x1x, y1x) {
 function paintWallThings(b) {
   // Round 25: single wide arched window left, wall shelf restored to its original calm spot beside it,
   // and The Fermentary print above Gustav. Clean, balanced wall with no crowded corner notes.
-  paintShelf(b, 168 * S, 62 * S);
+  paintShelf(b, 168 * S, (TOP - 82) * S);
   for (const [name, [x, y]] of Object.entries(PRINTS_AT)) prodFrame(b, name, x, y);
 }
 
@@ -2150,7 +2163,7 @@ function lampF(lp, x, y) {
 function makeLamps(dark, bulb) {
   const list = [];
   for (const lx of LAMPS) {
-    list.push({ x: lx * S, y: LAMP_Y * S + 18, R: 216, I: dark ? 0.64 : 0.15, up: 0.16, lg: LAMP_ALL });
+    list.push({ x: lx * S, y: LAMP_Y * S + 18, R: 232, I: dark ? 0.45 : 0.12, up: 0.16, lg: LAMP_ALL });
     list.push({ x: lx * S, y: TOP * S + 6, R: 210, I: dark ? 0.3 : 0.04, up: 1, squash: 0.44, lg: LAMP_POOL });
   }
   list.push({ x: bulb.x + 13, y: bulb.y + 2, R: 124, I: dark ? 0.7 : 0.12, up: 0.12, lg: LAMP_ALL });
@@ -2359,7 +2372,211 @@ const scratchPx = new Uint8ClampedArray(FW * FH * 4);
 const scratchBuf = makeBuffer(scratchPx, FW, FH);
 const litF = new Float32Array(FW * FH * 3);
 
-function paintActors(b, time, dark) {
+// The same little agent appears on the monitor and beside Gustav's example.
+function loomFace(b, x, y, blink = false) {
+  b.disc(x,y,13,13,0x344962);
+  b.disc(x,y,12,12,0x90bff0);
+  b.disc(x,y-1,12,11,0xdbeeff);
+  b.disc(x+1,y-2,11,10,0xffffff);
+  for (const dx of [-3,4]) {
+    const left = x + dx;
+    if (blink) b.rect(left,y,4,2,0x427ecd);
+    else for (let j=0;j<6;j++) b.rect(left+(j>>1),y-6+j,3,1,0x4583da);
+  }
+  b.rect(x-8,y+3,4,2,0xe2edff);
+  b.rect(x+9,y,2,2,0xe2edff);
+}
+
+function easeAt(t,start,end) {
+  const u = Math.max(0,Math.min(1,(t-start)/(end-start)));
+  return u*u*(3-2*u);
+}
+
+// A single workspace. The small squares use the changing tile field from
+// gustavonline. Each column settles as Gustav types from the source card.
+const tileColors = [0xe8a16c,0xadb585,0xf5dfb9,0xc96a39,0xffcb9e,0x91a064];
+function studioDisplay(b,t,dark) {
+  const rim=0x72604f, metal=0xd3cdc1, shine=0xf4efe4;
+  const paper=0xfff2d6, tea=0xb65d34, pen=0x68402f;
+  b.depth(28,()=>{
+    b.shadow(470,245,80,3,.24);
+    b.rect(500,223,20,20,rim);
+    b.rect(502,226,16,16,metal);
+    b.rect(502,230,16,4,0xafa491);
+    b.rrect(485,241,50,5,rim);
+    b.rect(486,241,48,3,metal);
+    b.rect(487,241,46,1,shine);
+    b.rrect(450,154,120,78,rim);
+    b.rrect(451,155,118,76,metal);
+    b.rect(453,155,114,1,shine);
+    b.rect(452,157,1,70,shine);
+    b.rect(454,158,112,65,0x372f2a);
+    b.rect(456,160,108,61,dark?0x46363a:0x684838);
+    b.rect(508,226,4,2,rim);
+    b.rect(561,226,2,1,ink.flour);
+    b.rect(456,160,108,6,0xe7c7a2);
+    for(let i=0;i<3;i++)b.rect(459+i*4,162,2,2,[tea,ink.pale,ink.leaf][i]);
+    b.rect(495,162,30,2,0xba936d);
+
+    const reset=easeAt(t,23.2,25.7);
+    for(let i=0;i<9;i++){
+      const dock=easeAt(t,8.7+.3*i,9.7+.3*i)-reset;
+      const x=461+(i%3)*10, y=179+Math.floor(i/3)*10;
+      const rise=Math.round((1-dock)*((i%3)-1)*2);
+      b.rrect(x,y+rise,8,9,0x372f2a);
+      b.rrect(x,y+rise,8,7,tileColors[i%6]);
+      b.rect(x+1,y+rise,6,1,shine,.62);
+      if(dock>0)b.rect(x+2,y+rise+3,4,1,pen,dock);
+    }
+    const progress=easeAt(t,11,13.7)-reset;
+    for(let x=491;x<528;x+=3)b.rect(x,193,2,2,x<491+progress*38?paper:rim);
+    loomFace(b,508,193+Math.round(Math.sin(t*Math.PI*8/DESK_CYCLE)),(t+1)%4.5>4.28);
+    // A proposed plan grows row by row. Only the return key triggers approval.
+    b.rrect(529,173,30,41,pen);
+    b.rrect(528,172,30,41,paper);
+    b.rect(534,176,16,3,tea);
+    for(let i=0;i<4;i++){
+      const fill=easeAt(t,13.65+i*1.1,14.55+i*1.1)-reset;
+      const y=183+i*5;
+      b.rect(532,y,3,3,ink.tan);
+      b.rect(537,y,16,2,0xecd8ba);
+      b.rect(537,y,[15,12,16,10][i]*fill,2,pen);
+      b.rect(532,y,3,3,0x899558,fill);
+    }
+    const ok=easeAt(t,20.65,21.15)-reset;
+    for(let j=0;j<3;j++){
+      b.line(537,205+j,541,208+j,0x426437,ok);
+      b.line(541,208+j,551,200+j,0x426437,ok);
+    }
+    paintLaptopBack(b,L.x,L.y,L.w,L.h,dark);
+  });
+  b.depth(29,()=>notebooks2x(b,322,245));
+}
+
+const DESK_CYCLE = 26;
+
+// Desk pose only. Each shoulder, elbow and cuff belongs to a single sleeve.
+// A foreshortened forearm projects towards the viewer as the wrist lifts.
+function deskSleeve(b, side, cx, y, wristX, wristY) {
+  const pal = gustavPalette;
+  const edge = 0x463b33;
+  const sx = cx + side * 27, sy = y + 63;
+  const ex = Math.round(sx + side * 6 + (wristX - sx) * .32);
+  const ey = Math.round(sy + 27 + (wristY - 231) * .18);
+  function segment(x0,y0,x1,y1,r0,r1,edgeOnly){
+    const steps=Math.max(1,Math.abs(x1-x0),Math.abs(y1-y0));
+    for(let i=0;i<=steps;i++){
+      const u=i/steps;
+      const x=Math.round(x0+(x1-x0)*u), yy=Math.round(y0+(y1-y0)*u);
+      const r=Math.round(r0+(r1-r0)*u);
+      if(edgeOnly)b.disc(x,yy,r,r,edge);
+      else {
+        b.disc(x,yy,r-1,r-1,pal.G);
+        b.disc(x-1,yy-1,r-2,r-2,pal.g);
+        if(i%3===0)b.px(x-3,yy-2,pal.l);
+      }
+    }
+  }
+  for(const edgeOnly of [true,false]){
+    segment(sx,sy,ex,ey,9,8,edgeOnly);
+    segment(ex,ey,wristX,wristY,8,6,edgeOnly);
+  }
+  // Soften the joint into the shoulder and leave a single fold at the elbow.
+  b.disc(sx-side*3,sy-2,7,6,pal.g);
+  b.line(ex-side*6,ey-5,ex-side*2,ey-3,pal.L);
+  b.line(ex-side*5,ey-4,ex-side*3,ey-3,pal.l);
+  b.disc(wristX,wristY,6,5,pal.K);
+  b.disc(wristX,wristY-1,5,4,pal.G);
+}
+
+function deskHand(b,x,y,side,hold,tap) {
+  const pal=gustavPalette;
+  const palm=x-side*2, top=y+2;
+  b.rrect(palm-6,top-2,13,9,pal.B);
+  b.rrect(palm-5,top-1,11,7,pal.d);
+  b.rrect(palm-5,top-1,10,5,pal.s);
+  b.rect(palm-3,top,6,1,pal.S);
+  for(let i=0;i<3;i++){
+    const fx=palm+side*(i*3-3),fy=top+3+(i===0?tap:0);
+    b.rrect(fx-1,fy-1,4,5,pal.B);
+    b.rect(fx,fy-1,2,4,pal.s);
+    b.px(fx,fy+2,pal.d);
+  }
+  const thumbY=top+1-Math.round(hold*3);
+  b.rrect(palm-side*5-3,thumbY-1,7,6,pal.B);
+  b.rrect(palm-side*5-2,thumbY,5,4,pal.s);
+  b.rect(palm-side*5-1,thumbY,3,1,pal.S);
+}
+
+// One uninterrupted review at the counter. Read the source, enter the
+// decision, watch Loom prepare a plan, then check it before pressing return.
+function paintArchitect(b,time,dark) {
+  const t=(time+3.6)%DESK_CYCLE;
+  const move=(a,end)=>easeAt(t,a,end);
+  const reach=move(.15,1.9)-move(7,8.7);
+  const lift=move(1.95,3.55)-move(5.45,7);
+  const read=move(1.1,2.8)-move(6.6,8.65);
+  const look=move(11.9,13.2)-move(19,20.2)+move(21,22)-move(24,25.9);
+  const approve=move(19.2,20.4)-move(21.3,22.55);
+  const nod=move(20.3,20.9)-move(20.9,21.6);
+  const typing=(t>8.85&&t<10.15)||(t>10.7&&t<12.15);
+  const breath=Math.sin(t*Math.PI*10/DESK_CYCLE);
+  const cx=630-Math.round(4*read+3*look);
+  const y=G.y+Math.round(.75*breath);
+  const pose=gustavPose(time).pose;
+  pose.eyeX=read>.2||look>.2?-1:approve>.4?1:0;
+  pose.down=look<.5&&t<21.4;
+  pose.smile=t>20.75||t<.48;
+  pose.desk=true;
+  pose.headX=Math.round(-2*read-3*look);
+  pose.headY=Math.round(2*nod+read);
+  const tapL=typing&&Math.sin(t*12)>.4?2:0;
+  const tapR=typing&&Math.sin(t*12)<-.4?2:0;
+  const press=Math.round(2*(move(20.4,20.7)-move(20.7,21.03)));
+  const leftX=Math.round(613-23*reach+11*lift+2*read);
+  const leftY=Math.round(231-5*reach-17*lift-6*Math.sin(Math.PI*reach)+tapL);
+  const rightX=Math.round(646+9*approve+4*read);
+  const rightY=Math.round(231-5*Math.sin(Math.PI*approve)+tapR+press);
+  b.depth(12,()=>{
+    paintGustav(b,cx-37,y,TOP*S,pose);
+    deskSleeve(b,-1,cx,y,leftX,leftY);
+    deskSleeve(b,1,cx,y,rightX,rightY);
+  });
+  b.shadow(cx-34,238,68,2,.14);
+  studioDisplay(b,t,dark);
+  b.depth(28,()=>{
+    b.shadow(601,246,61,2,.21);
+    b.rrect(600,235,62,11,0x635043);
+    b.rrect(601,235,60,9,0xdfd7ca);
+    for(let i=0;i<11;i++)for(let row=0;row<2;row++)
+      b.rect(604+5*i,237+row*3,4,2,0x796e63);
+    b.rect(652,240,6,2,press?0xd69356:0x746352);
+    // Source cards stay on the desk. A single sheet turns upright in the
+    // left hand, then settles exactly on the same spot before typing.
+    b.shadow(573,244,26,2,.23);
+    for(let i=0;i<3;i++){
+      b.rrect(573+i,237-3*i,22,6,0x65402d);
+      b.rect(574+i,238-3*i,20,3,tileColors[i]);
+    }
+    const px=Math.round(576+lift*17), bottom=Math.round(233-lift*19);
+    const h=Math.round(8+lift*21),py=bottom-h;
+    b.rrect(px,py,22,h,0x6a4835);
+    b.rect(px+1,py+1,20,h-2,0xffefd0);
+    b.rect(px+3,py+2,11,2,0xbd6036);
+    for(let i=0;i<3;i++){
+      const row=py+6+i*6;
+      if(row+4>=bottom)break;
+      b.rect(px+3,row,4,4,tileColors[(i+1)%3]);
+      b.rect(px+9,row+1,8-i,1,0x68402f);
+      b.rect(px+9,row+3,10,1,0xc0a482);
+    }
+    deskHand(b,leftX,leftY,-1,lift,tapL);
+    deskHand(b,rightX,rightY,1,0,tapR+press);
+  });
+}
+
+function paintActors(b, time, dark, architect) {
+  if (architect) return paintArchitect(b, time, dark);
   const g = gustavPose(time);
   b.depth(12, () => paintGustav(b, G.x, G.y, TOP * S + 2, g.pose));
   b.depth(28, () => {
@@ -2368,8 +2585,8 @@ function paintActors(b, time, dark) {
   });
 }
 
-function buildStatic(theme, slices, noMelt = false, keepCards = false) {
-  const key = `${theme}:${slices ? 1 : 0}:${noMelt ? 1 : 0}:${keepCards ? 1 : 0}`;
+function buildStatic(theme, slices, noMelt = false, keepCards = false, architect = false) {
+  const key = `${architect}:${theme}:${slices ? 1 : 0}:${noMelt ? 1 : 0}:${keepCards ? 1 : 0}`;
   if (staticCache[key]) return staticCache[key];
 
   const dark = theme === "dark";
@@ -2410,7 +2627,8 @@ function buildStatic(theme, slices, noMelt = false, keepCards = false) {
   // the actors stand in while the soft shadows and the bloom are worked out
   const sb = makeBuffer(unlit.slice(), FW, FH);
   sb.zb.set(b.zb); sb.mb.set(b.mb);
-  paintActors(sb, 0, dark);
+  if (architect) studioDisplay(sb, 0, dark);
+  else paintActors(sb, 0, dark, false);
   sb.depth(31, () => paintClaudeLobe(sb, CLAUDE.x, CLAUDE.y, 0));
   const lamps = makeLamps(dark, bulb);
   const C = { theme, dark, unlit, zb: b.zb, mb: b.mb, lamps, stars: Int32Array.from(stars), F: buildFields(sb, dark, lamps) };
@@ -2531,7 +2749,8 @@ const outBufs = new WeakMap();
 export function paintFine(out, opts = {}) {
   const theme = opts.theme === "dark" ? "dark" : "light", dark = theme === "dark", time = opts.t ?? opts.time ?? 0;
   const slices = !!opts.slices, noMelt = !!opts.noMelt, keepCards = !!opts.cards;
-  const C = buildStatic(theme, slices, noMelt, keepCards);
+  const architect = !!opts.architect;
+  const C = buildStatic(theme, slices, noMelt, keepCards, architect);
   out.set(C.lit);
 
   // 1 · The hearth: flickering light on everything near the mouth
@@ -2551,7 +2770,7 @@ export function paintFine(out, opts = {}) {
   patch(out, C, [m.x - 2, OVEN2.clockY - 2, m.x + m.w + 2, m.y + m.h + 1], flick, (b) => paintOvenDynamic(b, OVEN2, time, flick));
 
   // 3 · Gustav + laptop back + typing hands
-  patch(out, C, [G.x - 10, G.y - 2, G.x + TORSO_W + 10, L.y + L.h + 10], flick, (b) => paintActors(b, time, dark));
+  patch(out, C, [architect ? 218 : G.x - 10, G.y - 7, G.x + TORSO_W + 10, L.y + L.h + 10], flick, (b) => paintActors(b, time, dark, architect));
 
   // 4 · Claude on the oak top
   patch(out, C, [CLAUDE.x - 18, CLAUDE.y - 10, CLAUDE.x + 52, ON_TOP * S + 6], flick, (b) => {
@@ -2652,7 +2871,7 @@ export function ditherPrint(src, out, w, h) {
 /** Warm up the static cache for a theme/mode in idle time so theme switches stay instant. */
 export function prebuild(opts = {}) {
   const theme = opts.theme === "dark" ? "dark" : "light";
-  buildStatic(theme, !!opts.slices, !!opts.noMelt, !!opts.cards);
+  buildStatic(theme, !!opts.slices, !!opts.noMelt, !!opts.cards, !!opts.architect);
 }
 
 /**
@@ -2674,6 +2893,7 @@ export function renderProp(name) {
     bell:       { w: 28, h: 22, ax: 14, ay: 18, draw: (b) => b.depth(30, () => bell2x(b, 14, 18)) },
     notebooks:  { w: 36, h: 24, ax: 18, ay: 21, draw: (b) => b.depth(30, () => notebooks2x(b, 18, 21)) },
     rolledPlan: { w: 40, h: 18, ax: 20, ay: 14, draw: (b) => b.depth(30, () => rolledPlan2x(b, 20, 14)) },
+    loom: { w: 34, h: 32, ax: 17, ay: 16, draw: (b) => loomFace(b, 16, 15) },
     indexCards: { w: 36, h: 26, ax: 18, ay: 22, draw: (b) => b.depth(30, () => indexCards2x(b, 18, 22)) },
     boule:      { w: 52, h: 30, ax: 26, ay: 26, draw: (b) => b.depth(30, () => paintBoule2x(b, 26, 26)) },
     claude:     { w: 46, h: 34, ax: 23, ay: 30, draw: (b) => b.depth(31, () => paintClaudeLobe(b, 5, 4, 0)) },
@@ -2702,3 +2922,11 @@ export function renderProp(name) {
   if (!sp.noSoften) soften(b, 1, 1, sp.w - 1, sp.h - 1);
   return (propCache[name] = { w: sp.w, h: sp.h, ax: sp.ax, ay: sp.ay, data });
 }
+
+        const displayPixels = new Uint8ClampedArray(124*96*4)
+        const displayBuffer = makeBuffer(displayPixels,124,96)
+        export function studioScreen(dark,t=18){
+          displayBuffer.clear()
+          displayBuffer.at(-448,-152,()=>studioDisplay(displayBuffer,t,dark))
+          return displayPixels
+        }

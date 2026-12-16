@@ -1,5 +1,6 @@
 import { resourcesOrigin } from "../../../family/preview";
 import { Link } from "@tanstack/react-router";
+import { gustavPortrait } from "../../../config/site-data";
 import { Chevron } from "../../../bakery/BakeryIcons";
 
 export function AboutPage() {
@@ -14,7 +15,7 @@ export function AboutPage() {
         <section className="sec" aria-labelledby="story-h">
           <div className="sec-head">
             <h2 id="story-h">It started at home</h2>
-            <img className="who-portrait" src="/assets/gustav-orange-2x.webp" alt="Gustav" width={168} height={210} />
+            <img className="who-portrait" src={gustavPortrait} alt="Gustav" width={168} height={210} />
           </div>
           <div className="sec-body">
             <p>My girlfriend bakes the best sourdough bread. I love the bread, but the part I borrowed for my work is the starter. You keep a little from one bake for the next.</p>

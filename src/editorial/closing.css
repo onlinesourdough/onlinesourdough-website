@@ -1,0 +1,101 @@
+footer.closing {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin: clamp(98px, 11vw, 160px) auto 0;
+  border-top: 1px solid var(--line);
+  padding: clamp(56px, 6.6vw, 92px) 0 30px;
+}
+.closing nav.directory {
+  width: min(100%, 910px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 0;
+  border: 0;
+}
+.closing .directory div {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 145px;
+}
+.closing .directory h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font: 570 16px/1.35 var(--sans);
+  letter-spacing: -0.01em;
+}
+.closing .directory a {
+  display: flex;
+  align-items: center;
+  font: 420 15px/1.4 var(--sans);
+  min-height: 37px;
+  text-decoration: none;
+  color: var(--soft);
+}
+.closing .directory a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent-ink);
+}
+.closing .foot {
+  margin: 0;
+  width: 100%;
+  border: 0;
+  padding: clamp(56px, 6vw, 88px) 0 0;
+  max-width: none;
+  grid-template-columns: 1fr auto;
+}
+.closing .foot-social {
+  justify-self: end;
+}
+@media (max-width: 640px) {
+  .closing nav.directory {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 12px;
+  }
+  .closing .directory div {
+    min-width: 0;
+    justify-self: start;
+  }
+  .closing .directory div:last-child {
+    grid-column: 1/-1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  .closing .directory div:last-child h3 {
+    grid-column: 1/-1;
+  }
+  .closing .directory h3 {
+    font-size: 15px;
+  }
+  .closing .directory a {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .closing .foot {
+    gap: 4px;
+  }
+  .closing .foot-site {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .closing .foot-social a {
+    width: 38px;
+  }
+}
+@media (max-width: 370px) {
+  .closing .foot-site .arr {
+    display: none;
+  }
+  .closing .foot-social a {
+    width: 35px;
+  }
+  .closing .foot-social {
+    margin-right: -6px;
+  }
+}

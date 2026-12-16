@@ -1,0 +1,705 @@
+.revision .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 24px;
+}
+.hero .actions {
+  justify-content: center;
+}
+.revision .plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  color: var(--text);
+  font: 550 15px/1.35 var(--sans);
+  text-decoration: none !important;
+}
+.plain:hover {
+  opacity: 0.76;
+}
+.plain:hover .arr {
+  transform: translateX(3px);
+}
+.workbench {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.revision .sec {
+  max-width: 940px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 76px);
+}
+.revision .sec-body .plain {
+  margin-top: 0;
+}
+.revision .invite {
+  max-width: 940px;
+  width: 100%;
+  margin: var(--chapter) auto;
+}
+.revision .invite .plain {
+  margin-top: 10px;
+}
+@media (max-width: 899.98px) {
+  .revision .sec {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .revision .invite .invite-copy .btn {
+    display: flex;
+    width: fit-content;
+    margin-top: 14px;
+  }
+}
+@media (max-width: 719.98px) {
+  .workbench {
+    border-radius: 16px;
+  }
+  .revision .about p,
+  .revision .sec-body p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .revision .about,
+  .revision .sec,
+  .possibilities {
+    max-width: 540px;
+  }
+  .revision .actions {
+    gap: 6px 16px;
+  }
+  .revision .btn,
+  .revision .plain {
+    font-size: 14px;
+  }
+  .revision .btn {
+    padding-inline: 15px 11px;
+  }
+}
+@media (max-width: 355px) {
+  .nav nav {
+    font-size: 12px;
+  }
+  .revision .actions {
+    gap: 5px 8px;
+  }
+  .revision .btn,
+  .revision .plain {
+    font-size: 13px;
+  }
+
+  .revision .invite-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .revision .about h2 {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .revision .about h2 {
+    font-size: 22px;
+  }
+}
+
+/* The first scene is preparation. At the counter the same room opens for business. */
+.workbench {
+  border-bottom: 3px solid var(--wood);
+  box-shadow: 0 12px 36px -18px #301a1040;
+}
+.open-shop {
+  position: relative;
+  width: min(var(--room-width), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.open-shop .counter {
+  width: 100%;
+}
+.open-shop .stage {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 12px 36px -18px #301a1040;
+}
+.open-shop .storefront {
+  display: block;
+  border-bottom: 3px solid var(--wood);
+}
+.open-shop .bays {
+  gap: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.open-shop .bays li + li {
+  border-left: 1px solid var(--paper-line);
+}
+.open-shop .offer {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 22px 10px 24px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.open-shop .menu-mode {
+  margin-top: 0;
+}
+.open-shop .offer p {
+  max-width: 20ch;
+  margin: 0 auto 14px;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+.open-shop .menu-action {
+  padding: 9px 16px;
+}
+@media (min-width: 720px) and (max-width: 1023.98px) {
+  .open-shop .offer h3 {
+    font-size: clamp(17px, 2.1vw, 20px);
+  }
+  .open-shop .offer p {
+    font-size: 14px;
+  }
+  .open-shop .menu-action {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 719.98px) {
+  .open-shop .stage {
+    border-radius: 16px;
+  }
+  .open-shop .board {
+    text-align: center;
+    font-size: clamp(7px, 2.35cqw, 14px);
+    line-height: 1.04;
+  }
+  .open-shop .board span {
+    display: none;
+  }
+  .open-shop .bays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .open-shop .bays li:nth-child(3) {
+    border-left: 0;
+  }
+  .open-shop .bays li:nth-child(n + 3) {
+    border-top: 1px solid var(--paper-line);
+  }
+  .open-shop .offer {
+    padding: 21px 8px 22px;
+  }
+  .open-shop .offer h3 {
+    font-size: clamp(16px, 4.6vw, 19px);
+    margin-bottom: 6px;
+  }
+  .open-shop .offer p {
+    font-size: 14px;
+    max-width: 18ch;
+    margin-bottom: 12px;
+  }
+  .open-shop .menu-action {
+    font-size: 13px;
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .open-shop .menu-mode {
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 359px) {
+  .open-shop .offer {
+    padding: 18px 5px;
+  }
+  .open-shop .offer p {
+    font-size: 13px;
+  }
+  .open-shop .menu-action {
+    font-size: 12px;
+    padding: 8px 10px;
+    gap: 3px;
+  }
+}
+
+.short-action {
+  display: none;
+}
+@media (max-width: 719.98px) {
+  .open-shop .offer p {
+    max-width: 19ch;
+  }
+}
+@media (max-width: 389px), (min-width: 720px) and (max-width: 793px) {
+  .short-action {
+    display: inline;
+  }
+  .wide-action {
+    display: none;
+  }
+}
+@media (min-width: 390px) and (max-width: 439px), (min-width: 794px) and (max-width: 869px) {
+  .open-shop .menu-action {
+    padding-inline: 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+/* Always paint the correct room while the worker initialises a new theme. */
+.open-shop .room {
+  background: url(/assets/counter-light.webp) center / 100% 100% no-repeat;
+}
+[data-theme="dark"] .open-shop .room {
+  background-image: url(/assets/counter-dark.webp);
+}
+@media (min-width: 580px) and (max-width: 719.98px) {
+  .nav nav a {
+    padding: 0 9px;
+  }
+  .nav nav {
+    font-size: 13px;
+  }
+}
+.prep {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: url(/assets/prep-light.webp) center / cover;
+}
+[data-theme="dark"] .prep {
+  background-image: url(/assets/prep-dark.webp);
+}
+.revision .sec {
+  border: 0;
+}
+.revision #work,
+.revision #inside {
+  padding-top: 0;
+}
+.revision .handover {
+  max-width: 620px;
+  margin-inline: auto;
+}
+.handover h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.handover p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--soft);
+  text-wrap: pretty;
+  margin: 14px 0;
+}
+.handover strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.handover .actions {
+  align-items: flex-start;
+}
+.revision .invite-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.revision .invite-form {
+  margin: 0;
+  min-width: 0;
+}
+.revision .field input {
+  min-width: 0;
+}
+.revision .invite .field .btn {
+  margin: 0;
+}
+.revision .invite .preview-hint {
+  margin: 8px 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.preview-hint a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.revision .invite .status:empty {
+  display: none;
+}
+.revision .invite .status {
+  font-size: 14px;
+}
+.directory {
+  width: min(940px, 100%);
+  margin: 0 auto 42px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.directory h3 {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.directory a {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--soft);
+  min-height: 40px;
+  width: fit-content;
+  text-decoration: none;
+}
+.directory a:hover {
+  color: var(--accent-ink);
+}
+@media (max-width: 899.98px) {
+  .revision .invite-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .revision .steps {
+    max-width: 500px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .revision .handover,
+  .revision .invite,
+  .directory {
+    max-width: 540px;
+  }
+  .revision #work .sec-head h2 {
+    width: 100%;
+  }
+  .handover p {
+    font-size: 16px;
+  }
+  .directory {
+    gap: 26px 12px;
+  }
+  .directory h3 {
+    font-size: 15px;
+  }
+  .directory a {
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 575px) {
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .directory > div:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .directory > div:last-child h3 {
+    grid-column: 1/-1;
+  }
+}
+
+/* Each chapter gets a clear break. Related paragraphs and actions stay together. */
+.revision {
+  --room-width: 1120px;
+  --chapter: clamp(112px, 12vw, 180px);
+  --within: clamp(46px, 6vw, 80px);
+}
+.revision .hero {
+  --hero-space: clamp(20px, 4.5vw, 64px);
+  width: min(100%, 1400px);
+  padding: var(--hero-space);
+}
+.revision .hero h1 {
+  font-size: clamp(34px, 3.54vw, 52px);
+  max-width: 32ch;
+  line-height: 1.09;
+}
+.revision .hero h1 span {
+  white-space: nowrap;
+}
+.revision .hero h1 em {
+  font-size: 0.88em;
+}
+.revision .hero .lede {
+  max-width: 55ch;
+  line-height: 1.55;
+  text-wrap: balance;
+  margin-top: 22px;
+}
+.revision .hero .actions {
+  margin-top: 32px;
+}
+.storyboard {
+  width: 100%;
+  margin: 0 auto max(52px, var(--hero-space));
+}
+.revision .about,
+.revision #method,
+.revision .possibilities,
+.revision .examples,
+.revision .menu-title,
+.revision #work {
+  margin: var(--chapter) auto 0;
+  padding: 0;
+}
+.revision .about-copy {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+.hero-title {
+  --portrait: clamp(76px, 9vw, 118px);
+  --portrait-gap: clamp(16px, 2.2vw, 36px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr fit-content(calc(100% - 2 * (var(--portrait) + var(--portrait-gap)))) 1fr;
+  align-items: center;
+  column-gap: var(--portrait-gap);
+  text-align: center;
+}
+.hero-title h1 {
+  grid-column: 2;
+}
+.hero-portrait {
+  display: block;
+  width: var(--portrait);
+  border-radius: 20%;
+  transform: rotate(3deg);
+}
+.hero .actions .btn {
+  padding-inline: 20px;
+}
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.revision .about p + p {
+  margin-top: 18px;
+}
+.revision .sec-body p {
+  margin-bottom: 1.15em;
+}
+.revision .sec-body p:last-child {
+  margin-bottom: 0;
+}
+.revision .examples,
+.revision .possibilities {
+  width: min(940px, 100%);
+}
+.revision .menu-title,
+.examples h2,
+.possibilities h2 {
+  text-align: center;
+}
+.revision .menu-title h2,
+.examples h2,
+.possibilities h2 {
+  margin: 0 auto;
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.revision .open-shop,
+.outcomes,
+.stories {
+  margin-top: var(--within);
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px clamp(36px, 6vw, 88px);
+  max-width: 860px;
+  margin-inline: auto;
+}
+.outcomes h3,
+.stories h3 {
+  margin: 0;
+  font: 600 20px/1.22 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.outcomes h3:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 18px;
+  border-radius: 2px;
+}
+.outcomes p,
+.stories p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--soft);
+  margin: 12px 0 0;
+  text-wrap: pretty;
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 60px);
+}
+.stories article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.stories img {
+  object-fit: contain;
+  object-position: left center;
+  image-rendering: pixelated;
+  margin-bottom: 24px;
+}
+.stories p {
+  margin-bottom: 20px;
+}
+.stories .plain {
+  margin-top: auto;
+}
+.revision .steps {
+  max-width: 940px;
+  margin: var(--within) auto clamp(64px, 7vw, 100px);
+}
+.revision .step-body {
+  padding: 25px 24px 28px;
+  gap: 13px;
+}
+.revision .step-body p {
+  line-height: 1.62;
+}
+.revision .handover p {
+  margin-block: 20px;
+}
+.revision .handover .actions {
+  margin-top: 30px;
+}
+.revision .directory {
+  margin-bottom: 64px;
+}
+@media (max-width: 899.98px) {
+  .revision .examples,
+  .revision .steps,
+  .revision .about,
+  .revision .sec {
+    max-width: 540px;
+  }
+  .stories {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .stories article {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    column-gap: 18px;
+    align-items: center;
+  }
+  .stories article img {
+    width: 52px;
+    height: 40px;
+    margin: 0;
+  }
+  .stories article p,
+  .stories article a {
+    grid-column: 1/-1;
+  }
+
+  .stories p {
+    margin-bottom: 10px;
+  }
+  .revision .steps {
+    gap: 34px;
+  }
+}
+@media (max-width: 719.98px) {
+  .revision {
+    --chapter: clamp(100px, 14svh, 128px);
+    --within: 42px;
+  }
+  .hero-title {
+    --portrait: clamp(58px, 17vw, 78px);
+    display: block;
+  }
+  .hero-portrait {
+    position: absolute;
+    right: 4%;
+    bottom: calc(100% + 24px);
+  }
+  .hero .actions {
+    flex-direction: column;
+  }
+  .revision .hero .lede {
+    max-width: 42ch;
+    font-size: 16px;
+    line-height: 1.58;
+    text-wrap: pretty;
+  }
+  .revision .hero .actions {
+    margin-top: 24px;
+  }
+  .revision .about p + p {
+    margin-top: 18px;
+  }
+  .revision .menu-title h2 {
+    max-width: 19ch;
+  }
+  .outcomes {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .outcomes h3:before {
+    margin-bottom: 14px;
+  }
+  .revision .possibilities,
+  .revision .examples {
+    max-width: 540px;
+  }
+  .revision .examples h2,
+  .revision .possibilities h2 {
+    text-align: left;
+  }
+  .revision .step-body {
+    padding: 25px 22px 27px;
+  }
+  .revision .steps {
+    gap: 32px;
+  }
+  .revision .handover .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .revision .directory {
+    row-gap: 36px;
+  }
+}
+@media (max-width: 719px) {
+  .revision .hero h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.12;
+    max-width: 23ch;
+  }
+  .revision .hero .lede {
+    text-wrap: balance;
+    margin-top: 18px;
+  }
+  .storyboard {
+    margin-bottom: calc(34px + clamp(29px, 8.5vw, 39px));
+  }
+}

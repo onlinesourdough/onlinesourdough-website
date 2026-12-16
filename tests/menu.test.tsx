@@ -1,23 +1,38 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RouterProvider, createMemoryHistory, createRouter, createRootRoute } from "@tanstack/react-router";
+import {
+  RouterProvider,
+  createMemoryHistory,
+  createRouter,
+  createRootRoute,
+} from "@tanstack/react-router";
 import { WalkInCounter } from "../src/bakery/WalkInCounter";
 
 describe("The bakery menu", () => {
   it("names the destination of every choice without making them look like steps", async () => {
-    const routeTree = createRootRoute({ component: () => <WalkInCounter theme="light" /> });
-    const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: ["/"] }) });
+    const routeTree = createRootRoute({
+      component: () => <WalkInCounter theme="light" />,
+    });
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+    });
     await router.load();
     const html = renderToStaticMarkup(<RouterProvider router={router} />);
     const links = html.match(/<a\b[^>]*>.*?<\/a>/g) ?? [];
     expect(links).toHaveLength(4);
     expect(links[2]).toContain("1:1");
     expect(links[2]).not.toMatch(/one[ -](to|on)[ -]one/i);
-    const modes = ["Follow along", "Do it yourself", "Done with you", "Done for you"];
+    const modes = [
+      "Follow along",
+      "Do it yourself",
+      "Done with you",
+      "Done for you",
+    ];
     for (const [i, [url, action]] of [
-      ["youtube.com/@gustavonline", "Watch on YouTube"],
+      ["youtube.com/@gustavonline", "Visit channel"],
       ["resources.onlinesourdough.com/", "Browse guides"],
-      ["/fermentary", "Build with me"],
+      ["/fermentary", "Work with me"],
       ["gustavanderson.notion.site/", "Describe a project"],
     ].entries()) {
       expect(links[i]).toContain(url);

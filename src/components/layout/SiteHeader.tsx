@@ -56,7 +56,7 @@ export function SiteHeader() {
       return;
     }
 
-    const sectionIds = ["menu", "about"];
+    const sectionIds = ["about", "start"];
     const targets = sectionIds
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
@@ -89,7 +89,7 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className="site-header">
       <div className="navigation-overlay" ref={overlayRef} role={mobileOpen ? "dialog" : undefined} aria-modal={mobileOpen ? true : undefined} aria-label={mobileOpen ? "Site navigation" : undefined}>
-      <a className="brand-name" href={isHome ? "#top" : "/"} aria-label={`${brand}, ${isHome ? "top" : "menu"}`} onClick={() => setMobileOpen(false)}>
+      <a className="brand-name" href={isHome ? "#top" : "/"} aria-label={`${brand}, ${isHome ? "top" : "home"}`} onClick={() => setMobileOpen(false)}>
         <FamilyMark brand="onlinesourdough" />
         <span>{brand}</span>
       </a>
@@ -97,8 +97,8 @@ export function SiteHeader() {
         <OfferSwitcher currentHref={isHome ? "#top" : "/"} />
         <a
           className="menu-shortcut"
-          href={isHome ? "#menu" : "/#menu"}
-          aria-current={isHome && activeSection === "menu" ? "location" : undefined}
+          href={isHome ? "#start" : "/#start"}
+          aria-current={isHome && activeSection === "start" ? "location" : undefined}
         >
           {navigation.menu}
         </a>
@@ -156,7 +156,7 @@ export function SiteHeader() {
           ))}
         </div>
         <a href="/" aria-current={isHome && !activeSection ? "page" : undefined}>Home</a>
-        <a href={isHome ? "#menu" : "/#menu"} aria-current={isHome && activeSection === "menu" ? "location" : undefined}>Menu</a>
+        <a href={isHome ? "#start" : "/#start"} aria-current={isHome && activeSection === "start" ? "location" : undefined}>{navigation.menu}</a>
         <a href={isHome ? "#about" : "/about"} aria-current={isAbout ? "page" : isHome && activeSection === "about" ? "location" : undefined}>About the method</a>
         <a href="/fermentary" aria-current={pathname.startsWith("/fermentary") ? "page" : undefined}>The Fermentary</a>
         <a href="/newsletter" aria-current={pathname.startsWith("/newsletter") ? "page" : undefined}>Newsletter</a>

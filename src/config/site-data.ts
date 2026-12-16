@@ -12,6 +12,7 @@ const fermentaryContactBody = [
 ].join("\r\n");
 export const fermentaryContactUrl = "mailto:hello@gustavonline.com?subject="
   + encodeURIComponent("The Fermentary") + "&body=" + encodeURIComponent(fermentaryContactBody);
+const projectUrl = "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105";
 const fermentaryHref = "/fermentary";
 const fermentaryGettingStartedAnswer = "Read the current brochure and use the short form inside to tell me about your project.";
 
@@ -33,14 +34,16 @@ export const methodFaqs = [
     "answer": "No. Some work benefits from AI assistance, some can be automated, and some needs a person. The important decisions are who does the work, how it is checked, and whether the overall result is useful."
   },
   {
-    "question": "How are onlinesourdough, gustavonline, and Arc’IT AI connected?",
-    "answer": "I am behind all three. gustavonline is where I share my work and learning. onlinesourdough offers Resources and ongoing 1:1 collaboration for founders and small teams. Arc’IT AI is where I take care of custom data and AI projects. All three start with the same idea: AI needs data and context about the business it is helping."
+    "question": "Can I hand the project over to you?",
+    "answer": "Yes. With Complete Bakes, I scope, build and hand over a project. In The Fermentary we work on it together 1:1."
   },
   {
     "question": "What does The Fermentary cost?",
     "answer": "The brochure sets out current pricing, options and terms."
   }
 ];
+
+export const gustavPortrait = "/assets/gustav-natural-480.webp";
 
 export const fermentaryPage = {
   title: "The Fermentary | onlinesourdough",
@@ -74,7 +77,7 @@ export const fermentaryPage = {
     },
   ],
   founder: "I am Gustav, the founder of onlinesourdough. I work with you on the data and context behind your business, so AI has a foundation it can use.",
-  portrait: "/assets/gustav-linkedin-portrait.jpg",
+  portrait: gustavPortrait,
   included: ["Personal onboarding and an agreed roadmap", "Ongoing 1:1 working sessions", "Direct 1:1 communication in a private channel for advice and feedback between sessions", "Hands-on help putting your data and context to use", "Full Resources access during the collaboration and for 30 days after the agreed end date for new agreements"],
   fit: "For founders and small teams, including those without a technical background. You bring your knowledge of the business and time between sessions. AI can help with the technical work, and we build and review together so you can learn to use the foundation yourself.",
   faqTitle: "Questions before you start",
@@ -156,9 +159,9 @@ export const heroVariations = [
 ];
 
 const homeHero = {
-  title: "Build what your business needs for AI",
+  title: "Make more time for the work you love.",
   description:
-    "I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.",
+    "In The Fermentary, I work 1:1 with founders and small teams to rethink how people, software and AI agents work together.",
 };
 
 export const siteData = {
@@ -180,16 +183,16 @@ export const siteData = {
   },
   navigation: {
     offers: "Offers",
-    menu: "Menu",
+    menu: "Start here",
     about: "About",
   },
   studioOffers: [
     {
-      label: "CONSULTANCY & PROJECTS",
-      title: "Arc'IT AI",
-      description: "Data and AI consultancy, with advice and custom projects shaped around your business.",
-      action: "Explore offer",
-      href: familyHref("arcitai"),
+      label: "DONE FOR YOU",
+      title: "Complete Bakes",
+      description: "I design, build and hand over a project for your business.",
+      action: "Describe a project",
+      href: projectUrl,
       current: false,
     },
     {
@@ -205,7 +208,7 @@ export const siteData = {
   page: {
     hero: homeHero,
     menu: {
-      ariaLabel: "onlinesourdough menu",
+      ariaLabel: "Four ways to get started",
     },
     manifesto: {
       "title": "Start with a piece of work you know well",
@@ -402,22 +405,18 @@ export const siteData = {
             },
             {
               "type": "heading",
-              "text": "Complete Bake: done for you"
+              "text": "Complete Bakes"
             },
             {
               "type": "paragraph",
-              "text": "For work you would like me to take care of, Arc’IT AI offers custom data and AI projects. We agree the brief and the outcome, then I bring the work from idea to a solution you can use. The scope follows your business and what the project needs."
-            },
-            {
-              "type": "paragraph",
-              "text": "Explore one-off consultation and custom projects on Arc’IT AI. Each project has an agreed scope, review and handover so you can use and build on the result, with further support when it is useful."
+              "text": "We agree on the result you need. I handle the design, build and rollout, then show you how to run it."
             },
             {
               "type": "links",
               "links": [
                 {
-                  "label": "Explore Complete Bake",
-                  "href": familyHref("arcitai")
+                  "label": "Describe a project",
+                  "href": projectUrl
                 }
               ]
             }
@@ -458,24 +457,6 @@ export const siteData = {
             {
               "type": "paragraph",
               "text": "I review the result with you against the starting point and the agreed criteria, including the effort spent checking and fixing it. I put useful learning back into the setup. The aim is progress you can assess in practice and more control over how you work."
-            }
-          ]
-        },
-        {
-          "id": "where-arc-it-ai-fits",
-          "title": "Where Arc’IT AI fits",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Arc’IT AI is where I take on custom data and AI projects. The starting point is the same: understand the business, bring the relevant data and context together, then put AI to useful work. You can start with a free 20-minute consultation or discuss a project."
-            },
-            {
-              "type": "paragraph",
-              "text": "Agentic Systems is an open-source framework for building and operating agentic systems across software development, BI, security and research. onlinesourdough brings the same attention to context and review into Resources and ongoing work with founders and small teams. The setup follows what the work needs."
-            },
-            {
-              "type": "links",
-              "links": [{ "label": "Explore Arc’IT AI", "href": familyHref("arcitai") }]
             }
           ]
         },
@@ -526,7 +507,7 @@ export const siteData = {
                 },
                 {
                   "label": "Custom projects, done for you",
-                  "value": "Arc’IT AI"
+                  "value": "Complete Bakes"
                 },
                 {
                   "label": "Public writing and learning",
@@ -560,7 +541,7 @@ export const siteData = {
           ]
         }
       ] satisfies AboutSection[],
-      "backLabel": "Back to menu"
+      "backLabel": "Back to your options"
     },
 
   },
@@ -610,7 +591,7 @@ export const siteData = {
         "Hand over a problem you want solved. We agree on the result, and I take it from scoping to rollout.",
       cta: "Explore Complete Bakes",
       status: "Done for you",
-      href: "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105",
+      href: projectUrl,
       image: {
         src: "/assets/complete-bake-lofi-v3-transparent.png",
         alt: "Workshop with a warm oven, Codex on the computer and Claude Code working on the server",
@@ -618,18 +599,6 @@ export const siteData = {
     },
   ] satisfies Offer[],
   footer: {
-    menuCredit: {
-      prefix: "Inspired by",
-      name: "Frederik Pahuus",
-      href: "https://www.youtube.com/@FrederikPahuus",
-    },
-    fermentaryCredit: {
-      prefix: "Thanks",
-      name: "Andreas Elmstrøm",
-      href: "https://www.youtube.com/@AndreasElmstrom",
-      suffix: "for the inspiration.",
-      italic: true,
-    },
     github: {
       label: "GitHub",
       href: "https://github.com/gustavonline",
@@ -638,10 +607,6 @@ export const siteData = {
       {
         label: "gustavonline",
         href: "https://gustavonline.com",
-      },
-      {
-        label: "Arc'IT AI",
-        href: familyHref("arcitai"),
       },
     ],
   },
@@ -658,7 +623,7 @@ export const pageSeo = {
     title: siteData.seo.title,
     description: siteData.seo.description,
     image: "home",
-    alt: "Build what your business needs for AI. A laptop and a bread oven share a workbench at onlinesourdough.",
+    alt: "A laptop and a bread oven share a workbench at onlinesourdough.",
   },
   about: {
     path: "/about/",
@@ -670,7 +635,7 @@ export const pageSeo = {
   fermentary: {
     path: "/fermentary/",
     title: "The Fermentary | onlinesourdough",
-    description: "Work 1:1 with Gustav to build your AI Operating Model around a tool, a workflow you want to automate or a job you want to delegate to an AI agent.",
+    description: "Work 1:1 with Gustav on a task you want to automate or a new product or service you want to test. Keep the tools and the AI Operating Model you develop together.",
     image: "fermentary",
     alt: "The Fermentary 1:1. Build your AI Operating Model. Two chairs at a table with a laptop.",
   },
@@ -696,3 +661,34 @@ export const pageSeo = {
     noindex: true,
   },
 } as const;
+
+export const examples = [
+  ["Spend less on software", "Paying for a whole platform just to get one report? Check whether your existing tools can produce it from the same data before you renew."],
+  ["Automate routine work", "Bring the figures you check every Monday into one report. Give an agent your rules for spotting problems and ask it to flag the ones worth a closer look."],
+  ["Offer something new", "If people keep asking for a second opinion, the questions you ask and the checks you run could become a paid review."],
+  ["Sell your own software", "Take a spreadsheet you use with every client. Turn the calculations and your rules of thumb into an app. Try it with one client before you decide what to charge."],
+] as const;
+
+export const starterStories = [
+  {
+    icon: "notebook", title: "One letter, a week of posts",
+    body: "I used to write the short posts first. They all started to sound the same. Now I write my Monday letter and pull a few different stories from it.",
+    label: "Read the letter", href: "https://gustavonline.com/notes/uge-47-brief/",
+  },
+  {
+    icon: "loom", title: "One plan for me and Loom",
+    body: "Loom is my personal AI agent. We share a set of notes and a publishing plan. Loom drafts the posts and suggests a time. I decide what goes out.",
+    label: "See my setup", href: "/architecture/",
+  },
+  {
+    icon: "laptop", title: "A second laptop for testing",
+    body: "I asked an agent to try my plugin as a fictional client. I gave it a separate workspace on my other laptop so it could make mistakes without touching my business.",
+    label: "Look inside the plugin", href: "https://github.com/onlinesourdough/OSM-plugin",
+  },
+] as const;
+
+export const collaborationSteps = [
+ ['Map your business','You walk me through a piece of work. We find the files you open, the numbers you trust and the decisions you still make from memory.'],
+ ['Build your architecture','We connect your tools. You decide where to review the work, what an agent can do and which data and rules it can use.'],
+ ['Keep it useful','You try it between sessions. When you change something, we keep the reason with it so the next person or agent can pick up where you left off.']
+] as const;

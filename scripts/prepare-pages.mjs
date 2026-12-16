@@ -11,7 +11,7 @@ const { module: { pageMetadata } } = await runnerImport("./src/config/page-metad
 const pages = [
   {
     ...pageMetadata("home"),
-    body: `<section><h1>Build what your business needs for AI</h1><p>I help founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.</p><h2>AI needs to know how your business works.</h2><p>When you hire someone, you show them where to find the numbers, which ones to trust and when to ask you before acting. An AI agent needs that context too.</p><p>With <strong>The Onlinesourdough Method</strong>, you connect that knowledge to your data. The result is an AI Operating Model you own. The same rules can guide an internal tool you build today and an agent you bring in next month.</p><nav aria-label="Explore onlinesourdough"><ul><li><a href="https://www.youtube.com/@gustavonline">Videos on YouTube</a></li><li><a href="https://resources.onlinesourdough.com/">Browse Resources</a></li><li><a href="/fermentary/">The Fermentary 1:1</a></li><li><a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">Complete Bakes</a></li><li><a href="/about/">About the method</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav></section>`,
+    body: `<section><h1>Make more time for the work you love.</h1><p>In The Fermentary, I work 1:1 with founders and small teams to rethink how people, software and AI agents work together.</p><h2>Rent the oven. Own the starter.</h2><p>When you hire someone, you show them where to find the numbers, which ones to trust and when to ask you before acting. An AI agent needs that context too.</p><p>With <strong>The Onlinesourdough Method</strong>, you connect that knowledge to your data. The result is an AI Operating Model you own. The same rules can guide an internal tool you build today and an agent you bring in next month.</p><nav aria-label="Explore onlinesourdough"><ul><li><a href="https://www.youtube.com/@gustavonline">Videos on YouTube</a></li><li><a href="https://resources.onlinesourdough.com/">Browse Resources</a></li><li><a href="/fermentary/">The Fermentary 1:1</a></li><li><a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">Complete Bakes</a></li><li><a href="/about/">About the method</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav></section>`,
   },
   {
     ...pageMetadata("brochure"),
@@ -19,9 +19,9 @@ const pages = [
   },
   {
     ...pageMetadata("fermentary"),
-    body: `<section><h1>The Fermentary 1:1</h1><p>Bring a tool you want to build, a workflow you want to automate or a job you want to hand over to an AI agent. We will build it together.</p><h2>What would you build if AI knew your business?</h2>
+    body: `<section><h1>The Fermentary 1:1</h1><p>Bring a task you’d like to automate or an idea for a new product or service. We’ll try it together using your own data and tools.</p><h2>What would you build if AI knew your business?</h2>
       <p>An automation can update the schedule. An agent can read the project notes, work out who is affected and draft a revised plan for you to approve.</p>
-      <h2>How we build together</h2>
+      <h2>How we work together</h2>
       <ol>
         <li>Map your business. We find where your data and context live across your tools and see what is missing.</li>
         <li>Build your architecture. We connect your tools, decide what agents can access and test the setup on a real task.</li>

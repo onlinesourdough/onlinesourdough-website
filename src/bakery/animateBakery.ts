@@ -6,6 +6,7 @@ export function animateBakery(
   theme: "light" | "dark",
   display: (pixels: Uint8ClampedArray, seconds: number, visible: Set<Element>) => void,
 ) {
+  const architect = canvases.some(canvas => canvas.classList.contains("prep"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const visible = new Set<Element>();
   const start = performance.now();
@@ -41,14 +42,14 @@ export function animateBakery(
 
     if (worker) {
       worker.onmessage = event => finish(event.data);
-      worker.postMessage({ theme, slices, t: time, pixels }, pixels ? [pixels.buffer] : []);
+      worker.postMessage({ theme, architect, slices, t: time, pixels }, pixels ? [pixels.buffer] : []);
       pixels = undefined;
     } else {
       // Keep the illustration available when the browser disallows workers.
       void import("./scene.mjs").then(({ paintFine }) => {
         if (stopped) return;
         const frame = pixels ?? new Uint8ClampedArray(size.w * size.h * hi * hi * 4);
-        paintFine(frame, { theme, slices, t: time, noMelt: true });
+        paintFine(frame, { theme, architect, slices, t: time, noMelt: true });
         finish(frame);
       });
     }

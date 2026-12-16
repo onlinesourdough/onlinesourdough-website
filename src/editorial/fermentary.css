@@ -1,0 +1,569 @@
+main.fermentary {
+  width: min(980px, 100% - 44px);
+  margin: 0 auto;
+  color: var(--soft);
+}
+.fermentary .opening {
+  padding-top: clamp(48px, 6vw, 82px);
+  text-align: center;
+  align-self: center;
+  max-width: 660px;
+}
+.fermentary .opening p {
+  max-width: 50ch;
+  margin: 22px auto 0;
+  text-wrap: balance;
+}
+.fermentary .opening .actions {
+  justify-content: center;
+}
+.fermentary h1,
+.fermentary h2,
+.fermentary h3,
+.fermentary p,
+.fermentary figure,
+.fermentary dl {
+  margin: 0;
+}
+.fermentary h1,
+.fermentary h2,
+.fermentary h3 {
+  letter-spacing: -0.032em;
+  color: var(--text);
+  font-weight: 560;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+.fermentary h1 {
+  font-size: clamp(35px, 4.2vw, 55px);
+}
+.fermentary em {
+  font: 400 0.78em var(--pixel);
+  color: var(--accent-ink);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.fermentary h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin-bottom: 20px;
+}
+.fermentary h3 {
+  font-size: 24px;
+  margin-top: 8px;
+}
+.fermentary p {
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.fermentary p + p,
+.fermentary h1 + p {
+  margin-top: 20px;
+}
+.fermentary .opening p {
+  font-size: 18px;
+}
+.fermentary .vignette-frame {
+  width: 100%;
+  margin: 0;
+}
+.fermentary .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.fermentary .actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.fermentary .actions a:not(.btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fermentary .narrow {
+  width: min(100%, 630px);
+  align-self: center;
+}
+main.fermentary {
+  --olive: var(--accent-ink);
+  --rim: var(--glass-hi);
+  gap: clamp(94px, 10vw, 148px);
+}
+main.fermentary > section {
+  scroll-margin-top: calc(var(--nav) + 32px);
+}
+.fermentary .opening .phero-fig {
+  width: min(100%, 276px);
+  margin: 36px auto 0;
+}
+.fermentary .topics,
+.fermentary .case-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fermentary .topics {
+  justify-content: center;
+  max-width: 540px;
+  margin: 26px auto 0;
+}
+.fermentary .topics a,
+.fermentary .case-picker button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  padding: 7px 13px;
+  font: 500 14px/1.35 var(--sans);
+  text-decoration: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+.fermentary .topics a:hover,
+.fermentary .case-picker button:hover {
+  background: var(--glass-hover);
+  border-color: var(--line-strong);
+}
+.fermentary .topics a:last-child {
+  color: var(--muted);
+  background: none;
+  border-style: dashed;
+}
+.fermentary .pair,
+.fermentary .local {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 6.6vw, 92px);
+  align-items: center;
+}
+.fermentary .period {
+  font: 500 13px/1.4 var(--mono);
+  color: var(--accent-ink);
+}
+.fermentary .period + h2,
+.fermentary .period + h3 {
+  margin-top: 12px;
+}
+.fermentary .case-picker {
+  margin-top: 24px;
+}
+.fermentary .case-picker button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.fermentary .exchange,
+.fermentary .guide-list,
+.fermentary .prices li,
+.fermentary .development {
+  background: var(--glass);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px var(--glass-hi),
+    var(--shadow);
+  border: 1px solid var(--glass-line);
+}
+.fermentary .exchange {
+  padding: 0 24px 24px;
+  font-size: 15px;
+}
+.fermentary .exchange b,
+.fermentary .guide-list b {
+  font-weight: 550;
+  color: var(--text);
+}
+.fermentary .channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fermentary .channel small,
+.fermentary .test b {
+  font: 500 12px/1.35 var(--mono);
+  color: var(--accent-ink);
+}
+.fermentary .message {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+.fermentary .message img,
+.fermentary .initial {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.fermentary .initial {
+  display: grid;
+  place-items: center;
+  background: var(--band);
+  font: 500 16px var(--pixel);
+  color: var(--accent-ink);
+}
+.fermentary .exchange p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-top: 3px;
+}
+.fermentary .test {
+  background: var(--band);
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+.fermentary .section-lead {
+  text-align: center;
+  max-width: 56ch;
+  margin: 0 auto 44px;
+}
+.fermentary .process ol,
+.fermentary .prices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 24px;
+  list-style: none;
+}
+.fermentary .step-viz {
+  aspect-ratio: 240/128;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+.fermentary .process .step-viz[data-scene="wall-layers"] {
+  background: url(/assets/bakery/architecture-room-light.png) center/cover
+    no-repeat;
+  image-rendering: pixelated;
+  --sheet: #f4dfb6;
+  --sheet-edge: #875537;
+  --pin: #b37c43;
+}
+:root[data-theme="dark"] .fermentary .step-viz[data-scene="wall-layers"] {
+  background-image: url(/assets/bakery/architecture-room-dark.png);
+  --sheet: #bc976c;
+  --sheet-edge: #573620;
+  --pin: #744123;
+}
+.fermentary .layer-paper text {
+  text-anchor: middle;
+  fill: #331d10;
+  font: 400 10px var(--pixel);
+}
+.fermentary .process h3 {
+  margin: 24px 0 12px;
+  font-size: 21px;
+}
+.fermentary .process h3 span {
+  margin-right: 10px;
+}
+.fermentary .process li p,
+.fermentary .local p {
+  font-size: 16px;
+}
+.fermentary .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--accent-ink);
+  font-weight: 540;
+  text-decoration: none;
+}
+.fermentary .text-link:hover,
+.fermentary .guide-list a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fermentary .guide-list {
+  padding: 4px 22px;
+}
+.fermentary .guide-list a {
+  display: grid;
+  grid-template-columns: 58px 1fr 16px;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+  padding: 24px 0;
+}
+.fermentary .guide-list img {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.fermentary .guide-list a + a {
+  border-top: 1px solid var(--line);
+}
+.fermentary .guide-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.fermentary .local {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(52px, 6vw, 84px);
+}
+.fermentary .development {
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: none;
+  background: var(--band);
+}
+.fermentary .development h3 {
+  font-size: 19px;
+  margin: 20px 0 7px;
+}
+.fermentary .development p {
+  font-size: 15px;
+}
+.fermentary .own-setup {
+  margin: 0;
+  text-align: center;
+}
+.fermentary .own-setup figcaption {
+  margin-bottom: 16px;
+}
+.fermentary .prices {
+  gap: 16px;
+}
+.fermentary .prices li {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.fermentary .prices li.featured {
+  border-color: var(--line-strong);
+  background: var(--glass-strong);
+}
+.fermentary .prices h3 {
+  margin: 0;
+  font: 550 18px/1.35 var(--sans);
+  letter-spacing: -0.02em;
+}
+.fermentary .prices p {
+  margin: 9px 0 0;
+  font-size: 15px;
+}
+.fermentary .prices strong {
+  font: 400 32px var(--pixel);
+  color: var(--text);
+}
+.fermentary .prices small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fermentary .terms {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.fermentary #investment details {
+  max-width: 630px;
+  margin: auto;
+}
+.fermentary #join h2 {
+  margin-bottom: 16px;
+}
+.fermentary .contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin: 24px 0 14px;
+}
+.fermentary #join .copy-email {
+  font-size: 15px;
+  color: var(--soft);
+}
+.fermentary .another {
+  margin-top: 26px;
+  font-size: 16px;
+}
+.fermentary .another a,
+.fermentary .questions a {
+  color: var(--accent-ink);
+  text-underline-offset: 4px;
+}
+.fermentary details {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.fermentary summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  color: var(--text);
+  font-weight: 510;
+}
+.fermentary summary::-webkit-details-marker {
+  display: none;
+}
+.fermentary summary:after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+}
+.fermentary details[open] summary:after {
+  content: "−";
+}
+.fermentary details p {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
+.fermentary #join details button {
+  min-height: 44px;
+  font: inherit;
+  color: var(--accent-ink);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 790px) {
+  main.fermentary {
+    max-width: 510px;
+    gap: 86px;
+  }
+  .fermentary .pair,
+  .fermentary .local,
+  .fermentary .process ol,
+  .fermentary .prices {
+    grid-template-columns: 1fr;
+  }
+  .fermentary .process ol {
+    gap: 48px;
+  }
+  .fermentary .pair,
+  .fermentary .local {
+    gap: 26px;
+  }
+  .fermentary .opening p {
+    font-size: 17px;
+  }
+  .fermentary .opening .phero-fig {
+    max-width: 220px;
+  }
+  .fermentary .opening .topics {
+    gap: 5px;
+  }
+  .fermentary .opening .topics a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .fermentary .process .step-viz {
+    width: min(100%, 360px);
+    margin: auto;
+  }
+  .fermentary .process h3 {
+    margin-top: 18px;
+  }
+  .fermentary .section-lead {
+    margin-bottom: 32px;
+  }
+  .fermentary #model .own-setup {
+    order: 1;
+  }
+  .fermentary .prices li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 12px;
+  }
+  .fermentary .prices li > div + div {
+    text-align: right;
+  }
+  .fermentary .prices strong {
+    font-size: 23px;
+  }
+  .fermentary .prices h3 {
+    font-size: 17px;
+  }
+  .fermentary .case-picker {
+    gap: 5px;
+  }
+  .fermentary .case-picker button {
+    font-size: 13px;
+    padding-inline: 10px;
+    min-height: 42px;
+  }
+  .fermentary .actions {
+    gap: 4px 14px;
+  }
+  .fermentary .actions a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 450px) {
+  main.fermentary {
+    width: calc(100% - 36px);
+  }
+  .fermentary .exchange {
+    padding: 0 15px 15px;
+  }
+  .fermentary .guide-list {
+    padding: 0 16px;
+  }
+  .fermentary .guide-list a {
+    gap: 10px;
+    grid-template-columns: 44px 1fr 16px;
+  }
+  .fermentary .guide-list img {
+    width: 44px;
+  }
+  .fermentary .prices li {
+    display: block;
+    position: relative;
+  }
+  .fermentary .prices li > div + div {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+  }
+  .fermentary .prices p {
+    margin-top: 32px;
+  }
+  .fermentary .prices h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .fermentary .actions a {
+    font-size: 13px;
+  }
+  .fermentary .actions {
+    gap: 6px;
+  }
+  .fermentary .nav nav a {
+    padding: 0 6px;
+  }
+  .fermentary .case-picker button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .fermentary .prices strong {
+    font-size: 20px;
+  }
+}

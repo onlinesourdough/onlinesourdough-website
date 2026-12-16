@@ -1,7 +1,7 @@
 import { resourcesOrigin } from "../family/preview";
 import { useEffect, useRef } from "react";
 
-import { Link } from "@tanstack/react-router";
+import { siteData } from "../config/site-data";
 import { size, hi, codex as spot } from "./scene-layout.mjs";
 import { animateBakery } from "./animateBakery";
 import { Chevron } from "./BakeryIcons";
@@ -33,7 +33,11 @@ function decodeRLE(str: string) {
     const ch = str[i++];
     const v = ch === "_" ? -1 : ch.charCodeAt(0) - 97;
     let n = 0;
-    while (i < str.length && str.charCodeAt(i) >= 48 && str.charCodeAt(i) <= 57) {
+    while (
+      i < str.length &&
+      str.charCodeAt(i) >= 48 &&
+      str.charCodeAt(i) <= 57
+    ) {
       n = n * 10 + (str.charCodeAt(i++) - 48);
     }
     const count = n || 1;
@@ -49,7 +53,10 @@ export function loadCodexPet(): Promise<PetData | null> {
       .then((r) => r.json())
       .then((raw: Record<string, { ground: number; frames: string[] }>) => {
         cachedPet = Object.fromEntries(
-          Object.entries(raw).map(([name, d]) => [name, { ground: d.ground, frames: d.frames.map(decodeRLE) }]),
+          Object.entries(raw).map(([name, d]) => [
+            name,
+            { ground: d.ground, frames: d.frames.map(decodeRLE) },
+          ]),
         );
         return cachedPet;
       })
@@ -59,19 +66,35 @@ export function loadCodexPet(): Promise<PetData | null> {
 }
 
 function codexAt(t: number) {
-  const idle = () => ({ set: "idle", f: t === 0 ? 0 : BLINK.findIndex((end) => (t % 6.6) / 6.6 < end), dx: 0 });
+  const idle = () => ({
+    set: "idle",
+    f: t === 0 ? 0 : BLINK.findIndex((end) => (t % 6.6) / 6.6 < end),
+    dx: 0,
+  });
   const c = t % 26;
   if (t === 0 || c < 7) return idle();
   if (c < 7 + STRIDE) {
     const u = (c - 7) / STRIDE;
-    return { set: "right", f: Math.floor(u * 8) % 8, dx: Math.round(u * spot.walk * hi) };
+    return {
+      set: "right",
+      f: Math.floor(u * 8) % 8,
+      dx: Math.round(u * spot.walk * hi),
+    };
   }
   if (c < 18) {
-    return { set: "work", f: Math.floor((((c - 7 - STRIDE) % 1.64) / 1.64) * 6) % 6, dx: spot.walk * hi };
+    return {
+      set: "work",
+      f: Math.floor((((c - 7 - STRIDE) % 1.64) / 1.64) * 6) % 6,
+      dx: spot.walk * hi,
+    };
   }
   if (c < 18 + STRIDE) {
     const u = (c - 18) / STRIDE;
-    return { set: "left", f: Math.floor(u * 8) % 8, dx: Math.round((1 - u) * spot.walk * hi) };
+    return {
+      set: "left",
+      f: Math.floor(u * 8) % 8,
+      dx: Math.round((1 - u) * spot.walk * hi),
+    };
   }
   return idle();
 }
@@ -80,39 +103,47 @@ const BAYS = [
   {
     title: "Videos",
     mode: "Follow along",
-    description: "See how I use AI to run my own business.",
-    cta: "Watch on YouTube",
+    description: "My first video is in the works.",
+    cta: "Visit channel",
+    compact: "Channel",
     href: "https://www.youtube.com/@gustavonline",
-    crop: "34,0,118,180",
   },
   {
     title: "Resources",
     mode: "Do it yourself",
-    description: "Build your own setup with practical guides.",
+    description: "Try a guide on your own work.",
     cta: "Browse guides",
+    compact: "Browse guides",
     href: resourcesOrigin + "/",
-    crop: "148,0,118,180",
   },
   {
     title: "The Fermentary",
     mode: "Done with you",
-    description: "Work 1:1 with me on your AI Operating Model.",
-    cta: "Build with me",
-    href: "/fermentary",
-    crop: "286,0,118,180",
+    description: "Work 1:1 with me on your setup.",
+    cta: "Work with me",
+    compact: "Work with me",
+    href: "/fermentary/",
   },
   {
     title: "Complete Bakes",
     mode: "Done for you",
-    description: "Tell me what you need. I’ll build it for you.",
+    description: "I build a tool or workflow for you.",
     cta: "Describe a project",
-    href: "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105",
+    compact: "Start a project",
+    href: siteData.offers[3].href,
     id: "complete-bakes",
-    crop: "400,0,118,180",
   },
 ] as const;
 
-export function WalkInCounter({ theme }: { theme: "light" | "dark" }) {
+export function WalkInCounter({
+  theme,
+  prep = false,
+  inline = false,
+}: {
+  theme: "light" | "dark";
+  prep?: boolean;
+  inline?: boolean;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -120,13 +151,25 @@ export function WalkInCounter({ theme }: { theme: "light" | "dark" }) {
     if (!stage || typeof ImageData === "undefined") return;
 
     const SW = size.w * hi;
-    const canvases = Array.from(stage.querySelectorAll<HTMLCanvasElement>("canvas[data-crop]"));
+    const canvases = Array.from(
+      stage.querySelectorAll<HTMLCanvasElement>("canvas[data-crop]"),
+    );
     const targets = canvases
       .map((canvas) => {
         const ctx = canvas.getContext("2d");
         if (!ctx) return null;
-        const [x, y, w, h] = (canvas.dataset.crop || "0,0,1,1").split(",").map(Number);
-        return { canvas, ctx, x, y, w, h, image: new ImageData(w * hi, h * hi) };
+        const [x, y, w, h] = (canvas.dataset.crop || "0,0,1,1")
+          .split(",")
+          .map(Number);
+        return {
+          canvas,
+          ctx,
+          x,
+          y,
+          w,
+          h,
+          image: new ImageData(w * hi, h * hi),
+        };
       })
       .filter((t): t is NonNullable<typeof t> => t !== null);
 
@@ -164,57 +207,123 @@ export function WalkInCounter({ theme }: { theme: "light" | "dark" }) {
       }
     }
 
-    const animation = animateBakery(canvases, theme, (pixels, time, visible) => {
-      stampCodex(pixels, time, theme === "dark");
-      for (const target of targets) {
-        if (!visible.has(target.canvas)) continue;
-        const out = target.image.data;
-        const row = target.w * hi * 4;
-        for (let j = 0; j < target.h * hi; j++) {
-          const from = ((target.y * hi + j) * SW + target.x * hi) * 4;
-          out.set(pixels.subarray(from, from + row), j * row);
+    const animation = animateBakery(
+      canvases,
+      theme,
+      (pixels, time, visible) => {
+        stampCodex(pixels, time, theme === "dark");
+        for (const target of targets) {
+          if (!visible.has(target.canvas)) continue;
+          const out = target.image.data;
+          const row = target.w * hi * 4;
+          for (let j = 0; j < target.h * hi; j++) {
+            const from = ((target.y * hi + j) * SW + target.x * hi) * 4;
+            out.set(pixels.subarray(from, from + row), j * row);
+          }
+          target.ctx.putImageData(target.image, 0, 0);
         }
-        target.ctx.putImageData(target.image, 0, 0);
-      }
-    });
+      },
+    );
 
-    if (!pet) void loadCodexPet().then((loaded) => {
-      pet = loaded;
-      animation.refresh();
-    });
-    return animation.stop;
-  }, [theme]);
+    if (!pet)
+      void loadCodexPet().then((loaded) => {
+        pet = loaded;
+        animation.refresh();
+      });
+    return () => animation.stop();
+  }, [theme, prep]);
+
+  if (prep)
+    return (
+      <figure
+        className="storyboard"
+        aria-label="Gustav reads a note at his desk, types it in and checks the plan his AI agent Loom prepares before approving it."
+      >
+        <div ref={stageRef} className="workbench" aria-hidden="true">
+          <canvas
+            key={theme}
+            className="prep"
+            data-crop="24,0,504,180"
+            width={1008}
+            height={360}
+          />
+        </div>
+      </figure>
+    );
 
   return (
     <section className="counter wrap" id="menu" aria-labelledby="menu-h">
-      <h2 className="vh" id="menu-h">Four ways to get started</h2>
+      <h2 className="vh" id="menu-h">
+        Four ways to get started
+      </h2>
       <div className="stage" ref={stageRef}>
         <div className="storefront" aria-hidden="true">
-          <canvas className="room" data-crop="24,0,504,180" width={1008} height={360} />
-          <p className="board">
-            The menu
+          <canvas
+            key={theme}
+            className="room"
+            data-crop="24,0,504,282"
+            width={1008}
+            height={564}
+          />
+          <p
+            className="board"
+            style={{
+              top: "auto",
+              bottom: "var(--board-bottom,13.095238095238095cqw)",
+              height: "var(--board-height,8.333333333333334cqw)",
+            }}
+          >
+            <strong className="wide-sign" style={{ fontWeight: "inherit" }}>
+              Welcome
+            </strong>
+            <span
+              className="mobile-sign"
+              style={{ display: "var(--sign-display, none)" }}
+            >
+              On your own
+              <br />
+              <b>or with me</b>
+            </span>
             <span>← On your own</span>
             <span>With me →</span>
           </p>
         </div>
         <ul className="bays">
-          {BAYS.map((bay) => {
+          {BAYS.map((bay, i) => {
+            const x = [80, 183, 324, 430][i];
+            const y = 282 - 47;
             const inner = (
               <>
-                <canvas className="slice" data-crop={bay.crop} width={236} height={360} aria-hidden="true" />
+                <canvas
+                  className="case-detail"
+                  aria-hidden="true"
+                  width={88}
+                  height={88}
+                  data-crop={[x, y, 44, 44].join(",")}
+                  style={{
+                    display: "var(--detail-display, none)",
+                    backgroundPosition:
+                      ((x - 24) / (504 - 44)) * 100 +
+                      "% " +
+                      (y / (282 - 44)) * 100 +
+                      "%",
+                  }}
+                />
                 <span className="menu-mode">{bay.mode}</span>
                 <h3>{bay.title}</h3>
                 <p>{bay.description}</p>
-                <span className="menu-action">{bay.cta}<Chevron /></span>
+                <span className="menu-action">
+                  <span className="wide-action">{bay.cta}</span>
+                  <span className="short-action">{bay.compact}</span>
+                  <Chevron />
+                </span>
               </>
             );
             return (
               <li key={bay.href} id={"id" in bay ? bay.id : undefined}>
-                {bay.href === "/fermentary" ? (
-                  <Link className="offer" to={bay.href}>{inner}</Link>
-                ) : (
-                  <a className="offer" href={bay.href}>{inner}</a>
-                )}
+                <a className="offer" href={bay.href}>
+                  {inner}
+                </a>
               </li>
             );
           })}
@@ -223,3 +332,5 @@ export function WalkInCounter({ theme }: { theme: "light" | "dark" }) {
     </section>
   );
 }
+
+export { INK, codexAt };

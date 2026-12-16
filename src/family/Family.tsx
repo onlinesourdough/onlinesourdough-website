@@ -71,8 +71,8 @@ export function NewsletterContent({ brand, children }: { brand: FamilyBrand; chi
   if (thanks) return <section className="family-newsletter family-thanks">
     <h1>{subscribed ? "You are on the list" : "Notes from the work"}</h1>
     <p>{subscribed ? "You will hear from me when the next note is ready." : "Sign up to receive my next note."}</p>
-    <a className="family-button" href={subscribed ? "/" : "/newsletter"}>
-      {subscribed ? (brand === "onlinesourdough" ? "Explore the menu" : `Back to ${labels[brand]}`) : "Subscribe"} <span aria-hidden="true"><ArrowIcon /></span>
+    <a className="family-button" href={subscribed ? (brand === "onlinesourdough" ? "/#start" : "/") : "/newsletter"}>
+      {subscribed ? (brand === "onlinesourdough" ? "See your options" : `Back to ${labels[brand]}`) : "Subscribe"} <span aria-hidden="true"><ArrowIcon /></span>
     </a>
     {localReview && <p className="review-notice">Local preview — no email has been subscribed.</p>}
   </section>;

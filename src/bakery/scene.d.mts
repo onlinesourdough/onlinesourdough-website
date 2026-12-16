@@ -6,6 +6,7 @@ export function paintFine(
     theme?: "light" | "dark";
     t?: number;
     slices?: boolean;
+    architect?: boolean;
     cards?: boolean;
     noMelt?: boolean;
   },
@@ -14,6 +15,7 @@ export function paintFine(
 export function prebuild(opts?: {
   theme?: "light" | "dark";
   slices?: boolean;
+  architect?: boolean;
   cards?: boolean;
   noMelt?: boolean;
 }): void;

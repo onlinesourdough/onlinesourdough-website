@@ -47,16 +47,19 @@ Orange is an accent, never a button fill. `--accent` is for large display pixel 
 
 - **Zero FOUT:** Every page preloads all three local woff2 files (`geist-sans-variable.woff2`, `geist-mono-variable.woff2`, `geist-pixel-square.woff2`) with `<link rel="preload" as="font" type="font/woff2" crossorigin>` and declares `font-display: block` on `@font-face`. Static fonts and images are served with long cache headers (`public, max-age=3600` locally, immutable in production).
 
-## Approved layout · 12 December 2026
+## Shared layout · 12 December 2026
 
 Use the same action hierarchy on both sites. Keep the header independent of the content max-width, with stable scrollbar space, a centred capsule and the brand and theme switch at opposite edges. On phones use the bread mark when the wordmark would crowd navigation.
 
-### onlinesourdough.com
+### onlinesourdough.com · local review, 15 December 2026
 
-- At 1024 px and above, crop the bakery at the oak sill (504 × 180). Set a continuous warm paper menu flush against the sill. Use fine rules to separate four equal columns. Keep one outer radius and one shadow for the entire counter. Put Follow along, Do it yourself, Done with you and Done for you in Geist Mono above the titles. Follow with short descriptions and aligned pill actions. Use the same 180-pixel cutoff for the portrait crops on the brochure signup and Resources. Extend the hit area over the display case. From 720 to 1023 px use a two-column grid with bottom-aligned crops. Below 720 px use one row per choice. Take a separate 118 × 180 slice per case from the top of the bakery, align it to the bottom and preserve its proportions. The camera, book, starter jar and oven should be visible even at 320 px.
-- The three Fermentary illustrations share the same 240 × 128 pixel scene and continuous countertop at y = 84. In step 02 the three layers appear as physical recipe trays with tool marks. Keep the full Resources diagram linked from the copy below.
-- The four choices are independent. Reserve numbers for actual sequences.
-- Use Gustav in public copy. About tells the personal story. Resources owns the practical method. Lead with the data and context behind software, tools and agents.
+- Give major sections 100–128 px on phones and up to 180 px on desktop. Group actions with their copy. Let the personal examples sit on the page with small pixel illustrations. Keep the table vignette on the dedicated Fermentary page.
+- Use the same inset around the hero. Centre the headline independently of the portrait. On phones the portrait sits on the lower right edge of the scene so the headline can use the full width. Stack the two hero actions without arrows.
+- Show the same bakery twice with a wider first scene. Use the full 504 × 180 scene in both places. The first is a continuous loop. Gustav stays at the desk. In a 26-second loop he reads a card, sets it down, types, watches Loom draft a plan and presses return after reviewing it. The desk pose replaces the upright sleeves with two articulated arms. Keep walking, crouching and carrying out of the scene. Loom has a white round face and two blue eyes, repeated beside the story about sharing a publishing plan. Keep the first frame meaningful for reduced motion. Pause the renderer offscreen.
+- The second scene welcomes the visitor to the counter. Use “Start here” in navigation, “Explore” for the secondary hero link, “Welcome” on the board and “Ways to start” in the footer. The counter is a setting. The four choices are independent and have no collective product name. Use #start and keep #menu working for existing links.
+- Give Videos, Resources, The Fermentary and Complete Bakes one continuous sheet of paper, four across from 720 px and two by two below. Keep the four modes in Geist Mono and the pill actions aligned. Retain the portrait slice on brochure signup.
+- Keep the art in steps 01 and 03. Step 02 uses the shared ArchitectureLayers component. Use the stone, blue and sage layer colours from Resources in both themes. Set Collaboration Layer, Agent Layer and Context Layer in live text over the same pixel wall and counter as the adjacent steps. Explain the layers in the copy below. Keep tool marks and implementation detail on the linked Resources page.
+- Keep gustavonline as the personal entry point. Complete Bakes belongs to onlinesourdough. The primary hero action “Work with me 1:1” leads to The Fermentary. Follow this section with the newsletter. Keep Complete Bakes as a scoped project option at the counter and in the footer.
 - Both /fermentary/details/ and /fermentary/brochure/ render the same signup component. Only the Notion brochure holds commercial details, including prices, time commitments and terms. Keep subscription and delivery logic separate from presentation.
 
 ### resources.onlinesourdough.com
@@ -87,7 +90,7 @@ Use the same action hierarchy on both sites. Keep the header independent of the 
 
 ## Words & IP vocabulary
 
-- Keep the headline “Build what your business needs for AI”. Explain what founders and small teams can do with their data and context. Examples span building internal tools and software products, automating workflows and delegating work to AI agents. The hiring analogy explains access, responsibility and review.
+- Open in Gustav’s voice with “I help founders and small teams” and name the work he does. Keep the bakery metaphor for the personal story. Cover both sides of the business opportunity. A team can automate work or cut costs, and it can also turn expertise into software or a service to sell. Use a real example to introduce the starter. Explain what founders and small teams can do with their data and context. Examples span building internal tools and software products, automating workflows and delegating work to AI agents. The starter belongs to the business. The oven is the model it can replace.
 - *The Onlinesourdough Method (OSM)* is how you build and maintain your *AI Operating Model*. The model belongs to the business. The *starter* is what carries over from one project to the next. Use *data and context architecture* when explaining how the systems connect. Define *memory buckets* and *context rot* where they help a reader on Resources.
 - Write *Gustav*, *Resources*, *The Fermentary* and *Complete Bakes*. Use **1:1** everywhere for the collaboration, including metadata. Keep copy conversational and avoid generic claims, jargon and version numbers.
-- Credit Frederik Pahuus for the menu card inspiration and Andreas Elmstrøm on The Fermentary.
+- Keep the footer to the gustavonline link and social profiles.

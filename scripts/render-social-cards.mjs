@@ -13,7 +13,7 @@ const out = new URL("../public/assets/share/", import.meta.url);
 await mkdir(out, { recursive: true });
 
 const cards = [
-  ["home", "Build what your<br>business needs<br><em>for AI</em>", "complete-bake-lofi-v3-transparent", "onlinesourdough.com"],
+  ["home", "Automate work<br>and build software<br><em>with AI.</em>", "complete-bake-lofi-v3-transparent", "onlinesourdough.com"],
   ["method", "Why<br><em>sourdough?</em>", "inner-circle-lofi-v3-transparent", "The Onlinesourdough Method"],
   ["fermentary", "The<br>Fermentary <em>1:1</em>", "fermentary-table-icon-v4", "Build your AI Operating Model"],
   ["brochure", "The Fermentary<br><em>brochure</em>", "resources-lofi-v3-transparent", "Sessions, pricing and terms"],
@@ -39,7 +39,7 @@ try {
       header,footer,h1{position:absolute;left:72px;margin:0}
       header{top:66px;display:flex;align-items:center;gap:15px;font:34px Pixel}
       svg{fill:currentColor;width:60px;height:42px}
-      h1{top:50%;transform:translateY(-50%);font:560 85px/1.04 Geist;letter-spacing:-.06em;white-space:nowrap}
+      h1{top:50%;transform:translateY(-50%);font:560 ${key === "home" ? 71 : 85}px/1.04 Geist;letter-spacing:-.06em;white-space:nowrap}
       em{font:400 1em/1 Pixel;color:#985020;letter-spacing:-.04em}
       footer{bottom:65px;font:480 30px Geist;letter-spacing:-.035em;color:#674c3c}
       img{position:absolute;width:480px;height:485px;object-fit:contain;right:36px;top:72px;image-rendering:pixelated}

@@ -8,6 +8,7 @@
     "review:preview": "vite preview --outDir output/family-preview --host 127.0.0.1 --port 4182 --strictPort",
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc -b",
+    "sync:fermentary": "node scripts/sync-fermentary-brochure.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "npm run typecheck && vite build && node scripts/prepare-pages.mjs && node scripts/verify-build.mjs",

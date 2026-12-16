@@ -1,0 +1,60 @@
+{
+  "sourcePageId": "3be6d2e1-7f56-80d9-958b-cf322dcef181",
+  "brochureUrl": "https://app.notion.com/p/3be6d2e17f5680d9958bcf322dcef181",
+  "formUrl": "https://gustavanderson.notion.site/4336d2e17f5681e0b246c6b993e97bb5?pvs=105",
+  "contactEmail": "hello@gustavonline.com",
+  "syncedAt": "2026-12-15",
+  "tiers": [
+    {
+      "id": "1-per-month",
+      "label": "1 session / month",
+      "usd": "$1,000",
+      "dkk": "6,800 kr.",
+      "cadence": "/month",
+      "summary": "Regular direction and feedback while you work independently.",
+      "featured": false
+    },
+    {
+      "id": "2-per-month",
+      "label": "2 sessions / month",
+      "usd": "$1,500",
+      "dkk": "10,300 kr.",
+      "cadence": "/month",
+      "summary": "More frequent input and time to work through the next step together.",
+      "featured": true
+    },
+    {
+      "id": "4-per-month",
+      "label": "4 sessions / month",
+      "usd": "$2,300",
+      "dkk": "15,700 kr.",
+      "cadence": "/month",
+      "summary": "Close collaboration during an active build with frequent decisions and testing.",
+      "featured": false
+    }
+  ],
+  "denmarkNote": "My business is based in Denmark, which is why the Danish prices are shown too. All prices exclude VAT.",
+  "noMinimumTerm": "Start with a single month around one concrete piece of work (including your 60-minute onboarding and working session) and only continue if it is useful.",
+  "practicalTerms": [
+    {
+      "label": "Sessions",
+      "detail": "90 minutes online. Your first month includes an extra 60-minute onboarding session."
+    },
+    {
+      "label": "Direct channel",
+      "detail": "I aim to reply within two business days, Monday to Friday. Longer hands-on work goes into a session."
+    },
+    {
+      "label": "Payment & cancellation",
+      "detail": "Monthly payment in advance, with no minimum term. Cancel before renewal or change your session level for the next month."
+    },
+    {
+      "label": "Third-party costs",
+      "detail": "AI usage, compute, hosting and other third-party costs stay on your own accounts. We review expected costs as we build."
+    },
+    {
+      "label": "Rescheduling & holidays",
+      "detail": "Need to move a session? Let me know ideally the day before. Unused sessions can carry into the next month, and planned time off never costs you a session."
+    }
+  ]
+}

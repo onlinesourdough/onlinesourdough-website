@@ -1,7 +1,14 @@
+import "../../editorial/closing.css";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BouleMark, Chevron, MoonIcon, SocialNav, SunIcon } from "../../bakery/BakeryIcons";
+import {
+  BouleMark,
+  Chevron,
+  MoonIcon,
+  SocialNav,
+  SunIcon,
+} from "../../bakery/BakeryIcons";
 import { ThemeProvider, useBakeryTheme } from "../../bakery/ThemeContext";
 
 function ShellInner({ children }: { children: ReactNode }) {
@@ -17,14 +24,14 @@ function ShellInner({ children }: { children: ReactNode }) {
   }, []);
 
   const isHome = pathname === "/" || pathname === "";
+  const isFermentary = pathname.startsWith("/fermentary");
   const isAbout = pathname.startsWith("/about");
   const isNewsletter = pathname.startsWith("/newsletter");
-  const isFermentary = pathname.startsWith("/fermentary");
 
   return (
     <div className="app-shell" id="top">
-      <a className="skip" href={isHome ? "#menu" : "#main"}>
-        {isHome ? "Skip to the menu" : "Skip to content"}
+      <a className="skip" href={isHome ? "#start" : "#main"}>
+        {isHome ? "Skip to the four options" : "Skip to content"}
       </a>
 
       <header className={`nav wrap${stuck ? " stuck" : ""}`}>
@@ -42,16 +49,47 @@ function ShellInner({ children }: { children: ReactNode }) {
 
         <nav aria-label="Main">
           {isHome ? (
-            <a href="#menu" data-nav="menu">Menu</a>
+            <a href="#start" data-nav="menu">
+              Ways to start
+            </a>
           ) : (
-            <Link to="/" hash="menu" data-nav="menu">Menu</Link>
+            <Link to="/" hash="start" data-nav="menu">
+              Ways to start
+            </Link>
           )}
-          <Link to="/about" data-nav="about" aria-current={isAbout ? "page" : undefined}>
-            About
+          <Link
+            to="/fermentary"
+            data-nav="fermentary"
+            aria-current={isFermentary ? "page" : undefined}
+          >
+            Work 1:1
           </Link>
-          <Link to="/newsletter" data-nav="newsletter" aria-current={isNewsletter ? "page" : undefined}>
-            Newsletter
-          </Link>
+          {isHome ? (
+            <a href="#about" data-nav="about">
+              About
+            </a>
+          ) : (
+            <Link
+              to="/about"
+              data-nav="about"
+              aria-current={isAbout ? "page" : undefined}
+            >
+              About
+            </Link>
+          )}
+          {isHome ? (
+            <a href="#newsletter" data-nav="newsletter">
+              Newsletter
+            </a>
+          ) : (
+            <Link
+              to="/newsletter"
+              data-nav="newsletter"
+              aria-current={isNewsletter ? "page" : undefined}
+            >
+              Newsletter
+            </Link>
+          )}
         </nav>
 
         <button
@@ -59,7 +97,9 @@ function ShellInner({ children }: { children: ReactNode }) {
           id="theme"
           type="button"
           onClick={toggleTheme}
-          aria-label={theme === "dark" ? "Switch to daylight" : "Switch to evening light"}
+          aria-label={
+            theme === "dark" ? "Switch to daylight" : "Switch to evening light"
+          }
         >
           <MoonIcon />
           <SunIcon />
@@ -68,38 +108,68 @@ function ShellInner({ children }: { children: ReactNode }) {
 
       {children}
 
-      <footer className="foot wrap">
-        <a className="foot-site" href="https://gustavonline.com" target="_blank" rel="noopener noreferrer">
-          <span className="g-mark" aria-hidden="true">
-            <img className="g-light" src="/assets/brand/gustav-g.svg" width={28} height={28} alt="" />
-            <img className="g-dark" src="/assets/brand/gustav-g-dark.svg" width={28} height={28} alt="" />
-          </span>
-          <span>gustavonline</span>
-          <Chevron />
-          <span className="vh"> (opens in a new tab)</span>
-        </a>
+      <footer className="closing">
+        <nav className="directory" aria-label="Explore the site">
+          <div>
+            <h3>About</h3>
+            <a href="/#about">About me</a>
+            <a href="/#inside">Inside my business</a>
+            <a href="/#letter">A note from Gustav</a>
+            <a href="/#newsletter">Newsletter</a>
+          </div>
+          <div>
+            <h3>Try it yourself</h3>
+            <a href="https://resources.onlinesourdough.com/">
+              Browse the library
+            </a>
+            <a href="/#method">The method</a>
+            <a href="https://resources.onlinesourdough.com/in-practice/">
+              In practice
+            </a>
+            <a href="https://resources.onlinesourdough.com/architecture/">
+              My architecture
+            </a>
+          </div>
+          <div>
+            <h3>Work one-on-one</h3>
+            <a href="/fermentary/">The Fermentary</a>
+            <a href="/fermentary/#investment">Pricing and terms</a>
+            <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
+              Complete Bakes
+            </a>
+            <a href="mailto:hello@gustavonline.com">Email me</a>
+          </div>
+        </nav>
+        <div className="foot">
+          <a
+            className="foot-site"
+            href="https://gustavonline.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="g-mark" aria-hidden="true">
+              <img
+                className="g-light"
+                src="/assets/brand/gustav-g.svg"
+                width={28}
+                height={28}
+                alt=""
+              />
+              <img
+                className="g-dark"
+                src="/assets/brand/gustav-g-dark.svg"
+                width={28}
+                height={28}
+                alt=""
+              />
+            </span>
+            <span>gustavonline</span>
+            <Chevron />
+            <span className="vh"> (opens in a new tab)</span>
+          </a>
 
-        <p className="foot-credit">
-          {isFermentary ? (
-            <>
-              Thanks{" "}
-              <a href="https://www.youtube.com/@AndreasElmstrom" target="_blank" rel="noopener noreferrer">
-                Andreas Elmstrøm<span className="vh"> (opens in a new tab)</span>
-              </a>{" "}
-              for the inspiration
-            </>
-          ) : (
-            <>
-              Inspired by{" "}
-              <a href="https://www.youtube.com/@FrederikPahuus" target="_blank" rel="noopener noreferrer">
-                Frederik Pahuus<span className="vh"> (opens in a new tab)</span>
-              </a>
-              ’ menu card
-            </>
-          )}
-        </p>
-
-        <SocialNav />
+          <SocialNav />
+        </div>
       </footer>
     </div>
   );

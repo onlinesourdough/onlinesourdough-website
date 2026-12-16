@@ -1,6 +1,6 @@
 # onlinesourdough
 
-> Gustav helps founders and small teams use their data and context to build software, automate workflows and delegate work to AI agents.
+> Gustav is an IT architect who helps founders and small teams use their data and context to automate work, cut costs and develop software and services to sell. His main offer is The Fermentary, a 1:1 collaboration.
 
 ## How does The Onlinesourdough Method work?
 
