@@ -1,10 +1,10 @@
 # onlinesourdough
 
-> Helping founders and small teams get valuable work out of data and context to transform their business.
+> Not the bread kind. An online starter for how your business actually works. Helping founders and small teams turn valuable data and context into real work.
 
 ## Start here
 
-- [Online bakery](https://onlinesourdough.com/)
+- [onlinesourdough homepage](https://onlinesourdough.com/)
 - [Starters](https://starters.onlinesourdough.com/) and [The Onlinesourdough Method](https://starters.onlinesourdough.com/the-method/)
 - [The Fermentary](https://onlinesourdough.com/fermentary/) – Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build an AI Operating Model you own.
 - [Monday newsletter](https://onlinesourdough.com/#newsletter)

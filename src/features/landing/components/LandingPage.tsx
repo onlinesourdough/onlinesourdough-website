@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { NewsletterForm } from "../../../family/NewsletterPage";
 import { localReview, resourcesOrigin } from "../../../family/preview";
 import { WalkInCounter } from "../../../bakery/WalkInCounter";
@@ -12,36 +12,9 @@ export function LandingPage() {
   const media = useMedia();
   const { theme } = useBakeryTheme();
   const [subscribed, setSubscribed] = useState(false);
-  const [active, setActive] = useState(0);
-  const hero = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    let timer: number | undefined;
-    function update() {
-      window.clearInterval(timer);
-      if (motion.matches) setActive(0);
-      else if (visible && !document.hidden)
-        timer = window.setInterval(() => setActive((n) => (n + 1) % 4), 5700);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    if (hero.current) observer.observe(hero.current);
-    document.addEventListener("visibilitychange", update);
-    motion.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", update);
-      motion.removeEventListener("change", update);
-    };
-  }, []);
   return (
     <>
       <section
-        ref={hero}
         className="hero wrap"
         aria-labelledby="h1"
         data-layout="a"
@@ -49,30 +22,12 @@ export function LandingPage() {
       >
         <Studio />
         <div className="hero-title">
-          <h1 id="h1" aria-label="My business runs on sourdough.">
+          <h1 id="h1" aria-label="My business runs on a sourdough starter.">
             <span className="lines">
-              <span className={active === 0 ? "line active" : "line"}>
-                My business runs{" "}
+              <span className="line active">
+                My business runs on{" "}
                 <span className="finish">
-                  on <em>sourdough.</em>
-                </span>
-              </span>
-              <span className={active === 1 ? "line active" : "line"}>
-                Rent the oven.{" "}
-                <span className="finish">
-                  Own the <em>starter.</em>
-                </span>
-              </span>
-              <span className={active === 2 ? "line active" : "line"}>
-                Make more time for{" "}
-                <span className="finish">
-                  the <em>work you love.</em>
-                </span>
-              </span>
-              <span className={active === 3 ? "line active" : "line"}>
-                Build a business{" "}
-                <span className="finish">
-                  you <em>love running.</em>
+                  a <em>sourdough starter.</em>
                 </span>
               </span>
             </span>
@@ -93,15 +48,15 @@ export function LandingPage() {
           </a>
         </div>
         <p className="lede">
-          Welcome to my online bakery. I help founders and small teams turn what
-          they know about their business into leverage they own.
+          Not the bread kind. An online starter for how your business actually
+          works. Scroll down and I’ll show you.
         </p>
         <div className="actions">
-          <a className="btn" href="/fermentary/">
-            Work with me
+          <a className="btn" href="#about">
+            Show me
           </a>
-          <a className="plain" href="#method">
-            Why sourdough?
+          <a className="plain" href="/fermentary/">
+            Work with me
           </a>
         </div>
       </section>
@@ -348,9 +303,10 @@ export function LandingPage() {
               find our agreement? Would it know if it still applied?
             </p>
             <p>
-              That’s the part I love working on with small businesses today.
-              You already know so much about your business. I want to help you
-              put that knowledge to work.
+              I believe the small businesses that get their valuable data and
+              context in order now are the ones that will thrive in what’s
+              coming next. You already know so much about your business. I want
+              to help you put that knowledge to work.
             </p>
             <p>Gustav</p>
           </article>
@@ -416,8 +372,9 @@ export function LandingPage() {
               </h2>
             </div>
             <p>
-              At least one letter every Monday about running my business,
-              working with clients, what I am learning and life away from my desk.{" "}
+              At least one letter every Monday with real notes from running my
+              business, working with clients, what I’m learning and life away
+              from my desk. Take what’s useful and leave the rest.{" "}
               <a href="https://gustavonline.com/newsletter/">
                 Browse the letters
               </a>

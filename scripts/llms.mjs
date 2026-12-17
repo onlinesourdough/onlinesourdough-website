@@ -11,7 +11,7 @@ export function contextFiles(pages, library) {
 
 ## Start here
 
-- [Online bakery](${home.url})
+- [onlinesourdough homepage](${home.url})
 - [Starters](${library}/) and [The Onlinesourdough Method](${library}/the-method/)
 - [The Fermentary](${fermentary.url}) – ${fermentary.names.description}
 - [Monday newsletter](${home.url}#newsletter)

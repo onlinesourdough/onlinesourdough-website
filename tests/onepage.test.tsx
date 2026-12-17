@@ -4,26 +4,23 @@ import { LandingPage } from "../src/features/landing/components/LandingPage";
 describe("The bakery homepage", () => {
   const page = renderToStaticMarkup(<LandingPage />);
   const hero = page.split("</section>")[0];
-  it("keeps the portrait, rotating headline and two links together", () => {
+  it("keeps the portrait, static headline and two links together", () => {
     expect(hero).toContain('class="studio-view"');
     expect(hero).toContain(
-      'aria-label="My business runs on sourdough."',
+      'aria-label="My business runs on a sourdough starter."',
     );
-    expect(hero.match(/class="line( active)?"/g)).toHaveLength(4);
+    expect(hero.match(/class="line( active)?"/g)).toHaveLength(1);
     expect(hero).toContain('class="hero-portrait" href="#about"');
     expect(hero).toContain('src="/assets/gustav-natural-480.webp"');
+    expect(hero).toContain('href="#about">Show me</a>');
     expect(hero).toContain('href="/fermentary/">Work with me</a>');
-    expect(hero).toContain('href="#method">Why sourdough?');
     expect(hero).toContain(
-      "Welcome to my online bakery. I help founders and small teams turn what they know about their business into leverage they own.",
+      "Not the bread kind. An online starter for how your business actually works. Scroll down and I’ll show you.",
     );
     expect(hero).not.toMatch(/\bAI\b/);
     expect([...hero.matchAll(/class="line(?: active)?">(.+?) <span class="finish">(.+?) <em>(.+?)<\/em>/g)]
       .map(match => match.slice(1))).toEqual([
-      ["My business runs", "on", "sourdough."],
-      ["Rent the oven.", "Own the", "starter."],
-      ["Make more time for", "the", "work you love."],
-      ["Build a business", "you", "love running."],
+      ["My business runs on", "a", "sourdough starter."],
     ]);
     const method = page.split('id="method"')[1].split("</section>")[0];
     expect(method).toContain("What is your <em>starter?</em>");

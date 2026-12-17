@@ -40,9 +40,9 @@ export type StudioOffer = {
 };
 
 const homeHero = {
-  title: "My business runs on sourdough.",
+  title: "My business runs on a sourdough starter.",
   description:
-    "Helping founders and small teams get valuable work out of data and context to transform their business.",
+    "Not the bread kind. An online starter for how your business actually works. Helping founders and small teams turn valuable data and context into real work.",
 };
 
 export const siteData = {
