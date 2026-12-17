@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { Chevron } from "../bakery/BakeryIcons";
+import { Chevron, SocialNav } from "../bakery/BakeryIcons";
 import { Architecture } from "./Architecture";
 import { FermentaryVideo } from "../features/landing/components/FermentaryVideo";
 import offer from "../config/fermentary-offer.json";
@@ -11,113 +10,54 @@ const steps = [
   [
     MapScene,
     "01",
-    "Pick one outcome",
-    "In our 60-minute kickoff, we look at how you work today. We agree on what you want to change, how we’ll know it worked and what to try first. I put that in your roadmap.",
+    "Our first session",
+    "In our 60-minute kickoff, we map how your business works, choose one change that matters to you and agree on how to test it.",
   ],
   [
     LayerScene,
     "02",
-    "Try it together",
-    "In our 90-minute sessions we open your tools, connect the right data and try a first version on real work. You decide what an agent can do and where you want it to stop.",
+    "Build together",
+    "We structure your data and context, write down the rules behind your work and build tools you own. Together we decide where AI agents fit in.",
   ],
   [
     LoopScene,
     "03",
     "Run it on your own",
-    "Between sessions you try it without me. We compare the result with your starting point, fix the parts you still have to redo and save the reasons for those changes.",
+    "Try the setup on your own between sessions. Bring back what didn’t work. We’ll adjust it and record why, so you can keep improving it yourself.",
   ],
 ];
-const examples = [
-  {
-    name: "Save time",
-    question: "My Friday report takes all morning. Can we automate it?",
-    answer:
-      "Send me last Friday’s report and the three numbers you checked twice. Let’s see whether we can trace each one back to its source.",
-    test: "Run both reports on Friday. Compare the numbers and time how long the review takes.",
-  },
-  {
-    name: "Cut costs",
-    question:
-      "We pay for a whole platform just to approve changes. Can we drop it?",
-    answer:
-      "Show me the last change that needed a second opinion. Who signed off, and where would you look for that decision a month later?",
-    test: "Try one approval in a tool you already pay for. Check the history and compare the cost of keeping it running.",
-  },
-  {
-    name: "Offer a service",
-    question:
-      "People keep asking for help after my workshops. What could I offer them?",
-    answer:
-      "Let’s take the last group. Which parts of their weekly updates could an agent pull together, and which questions would you want to answer yourself?",
-    test: "Offer one group a follow-up review. Find out what they’d pay for and how much of your time it takes.",
-  },
-];
+
 function WorkingTogether() {
-  const [chosen, select] = useState(0);
-  const example = examples[chosen];
   return (
     <section id="included" className="pair">
       <div>
         <span className="period">Between sessions</span>
         <h2>
-          A direct line to <em>me</em>
+          Private <em>communication</em>
         </h2>
         <p>
-          You can send me the spreadsheet you’re tired of fixing, a screen
-          recording of an agent getting stuck or a rough idea for something
-          you’d like to sell.
+          Send me a note or a short screen recording while the problem is still
+          in front of you. I’ll look at it myself and suggest what to try next.
         </p>
-        <p>
-          I’ll look at the work myself. I aim to reply within two business days,
-          Monday to Friday. If we need to sit down and build, we’ll do that in a
-          session.
-        </p>
-        <div
-          className="case-picker"
-          role="group"
-          aria-label="Choose an example"
-        >
-          {examples.map(({ name }, i) => (
-            <button
-              type="button"
-              key={name}
-              onClick={() => select(i)}
-              aria-pressed={i === chosen}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+        <p>{offer.practicalTerms[1].detail}</p>
       </div>
-      <div className="exchange" aria-live="polite" aria-atomic="true">
-        <div className="channel">
-          <b>Private 1:1 channel</b>
-          <small>Example</small>
-        </div>
-        <div className="message">
-          <span className="initial">Y</span>
-          <div>
-            <b>You</b>
-            <p>{example.question}</p>
-          </div>
-        </div>
-        <div className="message">
-          <img
-            width="34"
-            height="34"
-            alt=""
-            src="/assets/gustav-natural-192.webp"
-          />
-          <div>
-            <b>Gustav</b>
-            <p>{example.answer}</p>
-          </div>
-        </div>
-        <div className="test">
-          <b>First thing to try</b>
-          <p>{example.test}</p>
-        </div>
-      </div>
+      <dl className="examples-list">
+        <dt>Shape your data and context architecture</dt>
+        <dd>
+          Decide which systems your team can trust for each figure, which
+          decisions belong in your starter and how everyone stays up to date.
+        </dd>
+        <dt>Turn recurring deliverables into systems</dt>
+        <dd>
+          Turn work you deliver every week into a reusable agentic system.
+          Set the rules for each step and decide who approves the result.
+        </dd>
+        <dt>Keep your starter ready for what comes next</dt>
+        <dd>
+          Step back from daily operations, simplify how the business runs and
+          build an architecture ready for new offers, tools or personal models.
+        </dd>
+      </dl>
     </section>
   );
 }
@@ -136,15 +76,14 @@ function Setup() {
           <span className="period">What you keep</span>
           <h2>Your AI Operating Model</h2>
           <p>
-            Say a client asks for a change. Your team knows which agreement
-            applies, where the latest version lives and who can approve an
-            exception. How would a new colleague or an AI agent find out?
+            You get one blueprint for your business. It shows where your data
+            lives, which rules guide the work and who makes each decision.
           </p>
           <p>
-            We write those rules in a form your team can read and your agents
-            can follow. We connect them to your systems and test the permissions
-            in your own accounts. You keep the setup and the decisions behind
-            it.
+            We map how people, software and AI agents work together so each
+            can pick up where the last left off. We build it all in your own
+            accounts. You keep the tools, the data and the decisions behind
+            them.
           </p>
           <a className="text-link" href={library + "/architecture/"}>
             See my own architecture <Chevron />
@@ -153,25 +92,25 @@ function Setup() {
       </section>
       <section className="pair" id="resources">
         <div>
-          <span className="period">Included with every plan</span>
+          <span className="period">Included every time</span>
           <h2>
-            Resources and the <em>OSM Loop</em>
+            What’s <em>included</em>
           </h2>
           <p>
-            We set up The Onlinesourdough Method together. At the start of a
-            task your agent reads the relevant notes. When you change a
-            decision, you save why. A regular review catches old rules before
-            they get in the way.
+            We meet 1:1 and use The Onlinesourdough Method to build your
+            starter. Between sessions, you can message me privately. I reply
+            within one working day, Monday to Friday.
           </p>
           <p>
-            You get the full Resources library, including new guides, while we
-            work together and for 30 days afterwards.
+            You get the full Resources library while we work together and for
+            30 days afterwards, plus early access to Levain and personal
+            fine-tuned models as they roll out.
           </p>
           <a className="text-link" href={library + "/"}>
             Browse Resources <Chevron />
           </a>
         </div>
-        <nav className="guide-list" aria-label="Guides from Resources">
+        <ul className="guide-list">
           {[
             [
               "notebook",
@@ -187,69 +126,67 @@ function Setup() {
             ],
             [
               "loom",
-              "Keep it current",
+              "Keep it useful",
               "Review the decisions your agent relies on",
               "onlinesourdough-method/keep-it-current",
             ],
-          ].map(([icon, title, description, path]) => (
-            <a key={path} href={library + "/collection/" + path + "/"}>
-              <img
-                src={"/assets/bakery/" + icon + ".png"}
-                alt=""
-                width="58"
-                height="44"
-                loading="lazy"
-              />
-              <span>
-                <b>{title}</b>
-                <small>{description}</small>
-              </span>
-              <Chevron />
-            </a>
-          ))}
-        </nav>
-      </section>
-      <section id="local" className="local">
-        <div>
-          <span className="period">Optional setup</span>
-          <h2>Running AI on your own hardware</h2>
-          <p>
-            I run local models on my ROG Flow Z13 with Pi. If you’re curious
-            about doing the same, we can test a real task and compare speed,
-            quality and cost before you buy anything.
-          </p>
-          <p>
-            I’ll help you choose the hardware and set it up. We agree on the
-            equipment cost separately.
-          </p>
-        </div>
-        <div className="development">
-          <span className="period">
-            In development · Outside the monthly plan
-          </span>
-          <h3>Levain</h3>
-          <p>
-            I’m building a shared workspace where you, your team and your agents
-            can work together with access to local AI. I’m also exploring
-            hosting it for you.
-          </p>
-          <h3>Personal models with LoRA</h3>
-          <p>
-            I’m testing whether fine-tuning a model on examples you approve
-            helps it follow your style and judgement more closely.
-          </p>
-        </div>
+            [
+              "levain",
+              "Levain",
+              "One workspace for your team, clients and AI agents",
+            ],
+            [
+              "personal-model",
+              "Personal fine-tuned models",
+              "Models tuned to your style and judgement, hosted on my hardware",
+            ],
+          ].map(([icon, title, description, path]) => {
+            const content = (
+              <>
+                <img
+                  src={"/assets/bakery/" + icon + ".png"}
+                  alt=""
+                  width="58"
+                  height="44"
+                  loading="lazy"
+                />
+                <span>
+                  <b>{title}</b>
+                  <small>{description}</small>
+                </span>
+              </>
+            );
+            return (
+              <li key={icon}>
+                {path ? (
+                  <a href={library + "/collection/" + path + "/"}>
+                    {content}
+                    <Chevron />
+                  </a>
+                ) : (
+                  <div>{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </>
   );
 }
-const questions = [
-  "What do you do, and which tools do you use?",
-  "What would you like to change over the next 60–90 days?",
-  "How often would you like to meet?",
-  "Anything else I should know?",
-];
 const faq = [
+  [
+    "Is this just AI automation?",
+    "No. Automation is one piece. We look at your whole business, the data behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know.",
+  ],
+  [
+    "How much time does it take each week?",
+    "Set aside 90 minutes on weeks when we meet. The first month also includes a separate one-hour kickoff. Between sessions, try what we built on work you already have to do. We’ll agree on a test that fits your week.",
+  ],
+  [
+    "What about Levain and personal fine-tuned models?",
+    "You get early access to both as they roll out. Levain brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace you can share with your team, clients and AI agents. We can also tune a personal model with examples you approve. I run it on my hardware for you and your agents.",
+  ],
   [
     "Can you build it for me?",
     <>
@@ -263,7 +200,7 @@ const faq = [
   ],
   [
     "How do we get started?",
-    "Send me an email. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date.",
+    "Send me a note by email, on X or on LinkedIn. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date.",
   ],
   [
     "What should I bring?",
@@ -275,7 +212,7 @@ const faq = [
   ],
   [
     "Can I start with one month?",
-    "Yes. You can stop before the next renewal or change how often we meet. The 60–90 days are a planning horizon.",
+    "Yes. You can stop before the next renewal or change how often we meet.",
   ],
   [
     "Do I need to switch tools?",
@@ -291,54 +228,17 @@ const faq = [
   ],
 ];
 function Contact() {
-  const [status, set] = useState("");
-  useEffect(() => {
-    if (!status) return;
-    const timer = setTimeout(() => set(""), 3000);
-    return () => clearTimeout(timer);
-  }, [status]);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(questions.join("\n\n"));
-      set("Copied");
-    } catch {
-      set("Select the questions above to copy them.");
-    }
-  };
-  const body = ["Hi Gustav,", ...questions].join("\n\n");
   return (
     <section id="join" className="narrow">
       <h2>How to get started</h2>
       <p>
-        Tell me what you’re working on and where you’re stuck. I’ll reply with
-        what I’d try first. If it feels like a fit, we’ll agree on a start date
-        and how often to meet.
+        Send me a note by email, on X or on LinkedIn. Mention The Fermentary and
+        tell me a bit about your business.
       </p>
       <div className="contact-actions">
-        <a
-          className="btn"
-          href={
-            "mailto:" +
-            offer.contactEmail +
-            "?subject=The%20Fermentary&body=" +
-            encodeURIComponent(body)
-          }
-        >
-          Write to me <Chevron />
-        </a>
         <CopyEmail address={offer.contactEmail} />
+        <SocialNav contact />
       </div>
-      <details>
-        <summary>Prefer to copy the questions?</summary>
-        <ol>
-          {questions.map((q) => (
-            <li key={q}>{q}</li>
-          ))}
-        </ol>
-        <button onClick={copy} type="button" aria-live="polite">
-          {status || "Copy the questions"}
-        </button>
-      </details>
     </section>
   );
 }
@@ -346,13 +246,11 @@ export function FermentaryPage() {
   return (
     <>
       <section className="opening">
-        <h1>
-          The Fermentary <em>1:1</em>
-        </h1>
+        <h1>The Fermentary</h1>
         <p>
-          I work 1:1 with founders and small teams. Bring a part of your
-          business you’d like to run differently or a service you’ve been
-          wanting to offer. We’ll test where AI can help, using your own tools.
+          We work 1:1 to turn what you know about running your business
+          into your starter. Together we design your data and context
+          architecture and build an AI Operating Model you own.
         </p>
         <div className="actions">
           <a className="btn" href="#join">
@@ -364,23 +262,19 @@ export function FermentaryPage() {
         </div>
         <FermentaryVideo />
         <nav className="topics" aria-label="Explore the collaboration">
-          <a href="#included">Private 1:1 channel</a>
-          <a href="#plan">Your roadmap</a>
+          <a href="#plan">How we work</a>
+          <a href="#included">Private communication</a>
           <a href="#model">AI Operating Model</a>
-          <a href="#resources">Resources &amp; OSM</a>
-          <a href="#local">Local AI · Optional</a>
+          <a href="#resources">What’s included</a>
+          <a href="#investment">Pricing</a>
         </nav>
       </section>
-      <WorkingTogether />
       <section className="process" id="plan">
         <div className="section-lead">
           <h2>
-            Our first <em>60–90 days</em>
+            From our first <em>session</em>
           </h2>
-          <p>
-            We plan far enough ahead to see a change in your day-to-day work.
-            You can start with one month and decide from there.
-          </p>
+          <p>You can start with one month and decide from there.</p>
         </div>
         <ol>
           {steps.map(([Scene, period, title, text]) => (
@@ -395,11 +289,12 @@ export function FermentaryPage() {
           ))}
         </ol>
       </section>
+      <WorkingTogether />
       <Setup />
       <section id="investment">
         <div className="section-lead">
           <h2>
-            Monthly <em>pricing</em>
+            What does it <em>cost?</em>
           </h2>
           <p>
             Choose how often we sit down together. Every session lasts 90
@@ -429,7 +324,9 @@ export function FermentaryPage() {
           ))}
         </ul>
         <p className="terms">
-          No minimum term. Prices exclude VAT, hardware, AI usage and hosting.
+          No minimum term. Prices exclude VAT. You pay separately for AI usage
+          and hosting on your own accounts, and I share partner perks where
+          available.
         </p>
         <details>
           <summary>Payment, rescheduling and other costs</summary>

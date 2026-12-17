@@ -153,7 +153,8 @@
   margin-top: 0;
 }
 .open-shop .offer p {
-  max-width: 20ch;
+  max-width: 100%;
+  font-size: clamp(13px, 1.34cqw, 15px);
   margin: 0 auto 14px;
   line-height: 1.42;
   text-wrap: balance;

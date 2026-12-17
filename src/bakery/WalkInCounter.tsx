@@ -103,7 +103,7 @@ const BAYS = [
   {
     title: "Videos",
     mode: "Follow along",
-    description: "My first video is in the works.",
+    description: "See how I build and run my small business, step by step.",
     cta: "Visit channel",
     compact: "Channel",
     href: "https://www.youtube.com/@gustavonline",
@@ -111,7 +111,7 @@ const BAYS = [
   {
     title: "Resources",
     mode: "Do it yourself",
-    description: "Try a guide on your own work.",
+    description: "Use my guides, setups and lessons in your own business.",
     cta: "Browse guides",
     compact: "Browse guides",
     href: resourcesOrigin + "/",
@@ -119,7 +119,7 @@ const BAYS = [
   {
     title: "The Fermentary",
     mode: "Done with you",
-    description: "Work 1:1 with me on your setup.",
+    description: "Work 1:1 with me on your starter, your architecture and your business.",
     cta: "Work with me",
     compact: "Work with me",
     href: "/fermentary/",
@@ -127,7 +127,7 @@ const BAYS = [
   {
     title: "Complete Bakes",
     mode: "Done for you",
-    description: "I build a tool or workflow for you.",
+    description: "I build your starter and architecture for you, from scope to rollout.",
     cta: "Describe a project",
     compact: "Start a project",
     href: siteData.offers[3].href,

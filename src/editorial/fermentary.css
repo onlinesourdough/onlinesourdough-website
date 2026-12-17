@@ -7,7 +7,7 @@ main.fermentary {
   padding-top: clamp(48px, 6vw, 82px);
   text-align: center;
   align-self: center;
-  max-width: 660px;
+  max-width: 760px;
 }
 .fermentary .opening p {
   max-width: 50ch;
@@ -94,7 +94,7 @@ main.fermentary {
 main.fermentary {
   --olive: var(--accent-ink);
   --rim: var(--glass-hi);
-  gap: clamp(94px, 10vw, 148px);
+  gap: clamp(118px, 12.5vw, 176px);
 }
 main.fermentary > section {
   scroll-margin-top: calc(var(--nav) + 32px);
@@ -103,20 +103,15 @@ main.fermentary > section {
   width: min(100%, 276px);
   margin: 36px auto 0;
 }
-.fermentary .topics,
-.fermentary .case-picker {
+.fermentary .topics {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-}
-.fermentary .topics {
   justify-content: center;
-  max-width: 540px;
   margin: 26px auto 0;
 }
-.fermentary .topics a,
-.fermentary .case-picker button {
+.fermentary .topics a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -129,18 +124,11 @@ main.fermentary > section {
   color: var(--soft);
   cursor: pointer;
 }
-.fermentary .topics a:hover,
-.fermentary .case-picker button:hover {
+.fermentary .topics a:hover {
   background: var(--glass-hover);
   border-color: var(--line-strong);
 }
-.fermentary .topics a:last-child {
-  color: var(--muted);
-  background: none;
-  border-style: dashed;
-}
-.fermentary .pair,
-.fermentary .local {
+.fermentary .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(36px, 6.6vw, 92px);
@@ -154,18 +142,25 @@ main.fermentary > section {
 .fermentary .period + h3 {
   margin-top: 12px;
 }
-.fermentary .case-picker {
-  margin-top: 24px;
+.fermentary .examples-list dt {
+  color: var(--text);
+  font-weight: 560;
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
-.fermentary .case-picker button[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+.fermentary .examples-list dd {
+  margin: 6px 0 0;
+  line-height: 1.55;
+  font-size: 16px;
+  text-wrap: pretty;
 }
-.fermentary .exchange,
+.fermentary .examples-list dd + dt {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
 .fermentary .guide-list,
-.fermentary .prices li,
-.fermentary .development {
+.fermentary .prices li {
   background: var(--glass);
   border-radius: 20px;
   box-shadow:
@@ -173,56 +168,9 @@ main.fermentary > section {
     var(--shadow);
   border: 1px solid var(--glass-line);
 }
-.fermentary .exchange {
-  padding: 0 24px 24px;
-  font-size: 15px;
-}
-.fermentary .exchange b,
 .fermentary .guide-list b {
   font-weight: 550;
   color: var(--text);
-}
-.fermentary .channel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-.fermentary .channel small,
-.fermentary .test b {
-  font: 500 12px/1.35 var(--mono);
-  color: var(--accent-ink);
-}
-.fermentary .message {
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 12px;
-  margin: 22px 0;
-}
-.fermentary .message img,
-.fermentary .initial {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-.fermentary .initial {
-  display: grid;
-  place-items: center;
-  background: var(--band);
-  font: 500 16px var(--pixel);
-  color: var(--accent-ink);
-}
-.fermentary .exchange p {
-  font-size: 15px;
-  line-height: 1.55;
-  margin-top: 3px;
-}
-.fermentary .test {
-  background: var(--band);
-  padding: 14px 18px;
-  border-radius: 12px;
 }
 .fermentary .section-lead {
   text-align: center;
@@ -269,8 +217,7 @@ main.fermentary > section {
 .fermentary .process h3 span {
   margin-right: 10px;
 }
-.fermentary .process li p,
-.fermentary .local p {
+.fermentary .process li p {
   font-size: 16px;
 }
 .fermentary .text-link {
@@ -290,46 +237,35 @@ main.fermentary > section {
   text-underline-offset: 4px;
 }
 .fermentary .guide-list {
+  margin: 0;
+  list-style: none;
   padding: 4px 22px;
 }
-.fermentary .guide-list a {
+.fermentary .guide-list :is(a, div) {
   display: grid;
   grid-template-columns: 58px 1fr 16px;
   align-items: center;
   gap: 18px;
   text-decoration: none;
-  padding: 24px 0;
+  padding: 18px 0;
+}
+.fermentary .guide-list div span {
+  grid-column: 2 / -1;
 }
 .fermentary .guide-list img {
   object-fit: contain;
   image-rendering: pixelated;
 }
-.fermentary .guide-list a + a {
+.fermentary .guide-list li + li {
   border-top: 1px solid var(--line);
 }
 .fermentary .guide-list small {
   display: block;
+  text-wrap: pretty;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
   margin-top: 4px;
-}
-.fermentary .local {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-block: clamp(52px, 6vw, 84px);
-}
-.fermentary .development {
-  padding: clamp(22px, 3vw, 34px);
-  box-shadow: none;
-  background: var(--band);
-}
-.fermentary .development h3 {
-  font-size: 19px;
-  margin: 20px 0 7px;
-}
-.fermentary .development p {
-  font-size: 15px;
 }
 .fermentary .own-setup {
   margin: 0;
@@ -371,28 +307,67 @@ main.fermentary > section {
   color: var(--muted);
 }
 .fermentary .terms {
-  margin: 22px 0 10px;
+  margin: clamp(26px, 3vw, 40px) auto 16px;
+  max-width: 630px;
   font-size: 14px;
   color: var(--muted);
   text-align: center;
+  text-wrap: balance;
 }
 .fermentary #investment details {
   max-width: 630px;
   margin: auto;
 }
-.fermentary #join h2 {
-  margin-bottom: 16px;
+.fermentary #join {
+  padding-block: clamp(36px, 4vw, 60px);
+  text-align: center;
+}
+.fermentary #join p {
+  max-width: 48ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.fermentary .contact-actions,
+.fermentary .contact-social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .fermentary .contact-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px 24px;
-  flex-wrap: wrap;
-  margin: 24px 0 14px;
+  position: relative;
+  margin-top: clamp(32px, 3vw, 44px);
 }
-.fermentary #join .copy-email {
-  font-size: 15px;
-  color: var(--soft);
+.fermentary .contact-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 48px;
+  padding: 0 18px;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  box-shadow:
+    inset 0 1px var(--glass-hi),
+    var(--shadow);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+}
+.fermentary .contact-actions :is(button, a):is(:hover, :focus-visible) {
+  background: var(--glass-strong);
+  border-color: var(--line-strong);
+  color: var(--accent-ink);
+}
+.fermentary .contact-actions :is(button, a):active {
+  transform: translateY(1px);
+}
+.fermentary .contact-social svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 .fermentary .another {
   margin-top: 26px;
@@ -432,23 +407,12 @@ main.fermentary > section {
   margin: 14px 0 6px;
   font-size: 16px;
 }
-.fermentary #join details button {
-  min-height: 44px;
-  font: inherit;
-  color: var(--accent-ink);
-  background: none;
-  border: 0;
-  padding: 6px 0;
-  text-decoration: underline;
-  cursor: pointer;
-}
 @media (max-width: 790px) {
   main.fermentary {
     max-width: 510px;
-    gap: 86px;
+    gap: clamp(88px, 12vw, 110px);
   }
   .fermentary .pair,
-  .fermentary .local,
   .fermentary .process ol,
   .fermentary .prices {
     grid-template-columns: 1fr;
@@ -456,8 +420,7 @@ main.fermentary > section {
   .fermentary .process ol {
     gap: 48px;
   }
-  .fermentary .pair,
-  .fermentary .local {
+  .fermentary .pair {
     gap: 26px;
   }
   .fermentary .opening p {
@@ -501,14 +464,6 @@ main.fermentary > section {
   .fermentary .prices h3 {
     font-size: 17px;
   }
-  .fermentary .case-picker {
-    gap: 5px;
-  }
-  .fermentary .case-picker button {
-    font-size: 13px;
-    padding-inline: 10px;
-    min-height: 42px;
-  }
   .fermentary .actions {
     gap: 4px 14px;
   }
@@ -520,13 +475,17 @@ main.fermentary > section {
   main.fermentary {
     width: calc(100% - 36px);
   }
-  .fermentary .exchange {
-    padding: 0 15px 15px;
+  .fermentary .contact-actions,
+  .fermentary .contact-social {
+    gap: 12px;
+  }
+  .fermentary .contact-actions :is(button, a) {
+    padding-inline: 12px;
   }
   .fermentary .guide-list {
     padding: 0 16px;
   }
-  .fermentary .guide-list a {
+  .fermentary .guide-list :is(a, div) {
     gap: 10px;
     grid-template-columns: 44px 1fr 16px;
   }
@@ -558,10 +517,6 @@ main.fermentary > section {
   }
   .fermentary .nav nav a {
     padding: 0 6px;
-  }
-  .fermentary .case-picker button {
-    padding-inline: 7px;
-    font-size: 12px;
   }
   .fermentary .prices strong {
     font-size: 20px;

@@ -4,11 +4,12 @@ import { localReview } from "../../../family/preview";
 import { WalkInCounter } from "../../../bakery/WalkInCounter";
 import { Studio } from "../../../bakery/Studio";
 import { useBakeryTheme } from "../../../bakery/ThemeContext";
-import { media } from "../../../editorial/media";
+import { useMedia } from "../../../editorial/media";
 import "./onepage.css";
 import "./editorial.css";
 
 export function LandingPage() {
+  const media = useMedia();
   const { theme } = useBakeryTheme();
   const [subscribed, setSubscribed] = useState(false);
   const [active, setActive] = useState(0);
@@ -57,7 +58,7 @@ export function LandingPage() {
                 </span>
               </span>
               <span className={active === 1 ? "line active" : "line"}>
-                Cut software costs{" "}
+                Keep things simple{" "}
                 <span className="finish">
                   with <em>tools you own.</em>
                 </span>
@@ -83,6 +84,8 @@ export function LandingPage() {
           >
             <img
               src="/assets/gustav-natural-480.webp"
+              srcSet="/assets/gustav-natural-192.webp 192w, /assets/gustav-natural-480.webp 480w"
+              sizes="(max-width: 530px) 60px, 96px"
               width="96"
               height="96"
               alt="Gustav Anderson"
@@ -90,13 +93,13 @@ export function LandingPage() {
           </a>
         </div>
         <p className="lede">
-          You bring your business, your ideas and the things you haven’t quite
-          figured out yet. In The Fermentary, we work 1:1 to rethink how people,
-          software and AI agents work together in your business.
+          Together, we turn your data and context into valuable work by
+          rethinking how people, software, and AI agents transform your
+          business.
         </p>
         <div className="actions">
           <a className="btn" href="/fermentary/">
-            Work with me 1:1
+            Work with me
           </a>
           <a className="plain" href="#start">
             Explore
@@ -111,14 +114,15 @@ export function LandingPage() {
             </h2>
             <p>
               I live in Denmark with my family. I’m a dad of two and I study IT
-              architecture. When I was 12, I was already messing with our router
-              so my friends could join my Minecraft server. If my dad wasn’t
-              home to help, there was always Google.
+              architecture. When I was 12 or 13, I livestreamed Minecraft on
+              Twitch and set up our Wi-Fi router so my friends could join my
+              server. If my dad wasn’t home to help, there was always Google
+              and YouTube.
             </p>
             <p>
-              In 2022 I wanted to build a big IT consultancy. These days I’m
-              much more curious about{" "}
-              <strong>how far I can take a small business.</strong>
+              These days I’m curious about{" "}
+              <strong>how far I can take my small business.</strong> I share
+              what I try and what I learn along the way.
             </p>
             <p>
               I recently drove two hours to pick up this 30-inch Apple Cinema
@@ -151,23 +155,23 @@ export function LandingPage() {
               those hours at my desk.
             </p>
             <p>
-              Take that monitor. I can give an AI agent the photo, the price and
-              the length of the drive. That’s the <strong>data.</strong> It
-              might still open a post with “I upgraded my office setup.”
+              Your <strong>data</strong> tells you what happened. It’s there in
+              your customer records, past projects, emails and files.
             </p>
             <p>
-              I’d start with the two-hour drive for a 300-kroner monitor. That’s
-              the part I’d tell a friend first.
+              <strong>Context</strong> is what makes your business yours. How
+              do you decide what to charge? What does good work look like to
+              your clients? Why did you change the way you work last month?
             </p>
             <p>
-              So I save both versions and a note about why I changed the
-              opening. That’s <strong>context.</strong> Next time I sit down to
-              write, my agent has a real example of what sounds like me.
+              Organize those answers alongside your data and you have your{" "}
+              <strong>starter.</strong> Every new colleague, piece of software
+              and AI agent can work from the same understanding instead of
+              having to guess.
             </p>
             <p>
-              Those notes, examples and decisions are my{" "}
-              <strong>starter.</strong> The AI model is the oven. I can switch
-              ovens and take my starter with me.
+              The AI model is the <strong>oven.</strong> You can switch ovens
+              tomorrow and take your starter with you.
             </p>
             <a
               className="ink-link"
@@ -196,8 +200,9 @@ export function LandingPage() {
               />
               <h3>The letter comes first</h3>
               <p>
-                On Mondays I write about the whole week. When I sit down to
-                write a short post, I have the details in front of me.
+                Every Monday I write about what worked in my business and what
+                I changed. Those notes feed my starter, so when I write a post
+                or film a video, the details are right there.
               </p>
               <a className="ink-link" href="#newsletter">
                 Get the next letter
@@ -213,9 +218,9 @@ export function LandingPage() {
               />
               <h3>One plan for me and Loom</h3>
               <p>
-                Loom reads the same notes I do, drafts posts and suggests when
-                to share them. We both use the same plan in Notion. I decide
-                what goes out.
+                I share my rough ideas with Loom, my day-to-day AI agent. We
+                plan the week together. Loom gets my other agents started on
+                the work and I decide what goes out and when.
               </p>
               <a
                 className="ink-link"
@@ -232,17 +237,14 @@ export function LandingPage() {
                 height="48"
                 loading="lazy"
               />
-              <h3>A client I made up</h3>
+              <h3>Owning my personal models</h3>
               <p>
-                To test my plugin, I gave an agent its own workspace on a second
-                laptop and asked it to try the setup as a new client. It could
-                break things without touching my business.
+                I use my starter and my own models for research and video
+                editing. For me, the future is owning your setup, keeping
+                sensitive data private and tuning models to how you work.
               </p>
-              <a
-                className="ink-link"
-                href="https://github.com/onlinesourdough/OSM-plugin"
-              >
-                Look inside the plugin
+              <a className="ink-link" href="/fermentary/#resources">
+                Explore Levain and personal models
               </a>
             </article>
           </div>
@@ -257,34 +259,34 @@ export function LandingPage() {
           </h2>
           <div className="outcomes">
             <article>
-              <h3>Get a morning back</h3>
+              <h3>Turn know-how into a new offer</h3>
               <p>
-                If you spend Friday morning pulling numbers from three places,
-                we could automate the report. You’d open it over coffee and see
-                what needs your attention.
+                Take the method you only deliver 1:1 today and turn it into a
+                tool, an app or a recurring service built on your own data
+                and expertise.
               </p>
             </article>
             <article>
-              <h3>Spend less on software</h3>
+              <h3>Build a leaner business</h3>
               <p>
-                You pay for a whole platform to use one feature. We can work out
-                what it would cost to make a small tool of your own, including
-                the time it takes to look after it.
+                Let sales and delivery share the same data and tools. You can
+                grow without adding a new subscription or a messy handoff at
+                every step.
               </p>
             </article>
             <article>
-              <h3>Try a new way to earn</h3>
+              <h3>Systematize recurring deliverables</h3>
               <p>
-                You’ve spent years refining a spreadsheet you use with clients.
-                Could it become a small app they’d pay to use on their own?
+                Turn work you do each week into an agentic system. Set the
+                rules once, use them for each new client and approve what
+                goes out.
               </p>
             </article>
             <article>
-              <h3>Hand over the work</h3>
+              <h3>Work on your business, not in it</h3>
               <p>
-                If you love filming but put off editing, a few clips and notes
-                on your favourite cuts can help an editor or an AI agent take
-                the first pass.
+                Put your data and decisions in one place so you can get them
+                out of your head. Then step back and steer what comes next.
               </p>
             </article>
           </div>
@@ -297,7 +299,7 @@ export function LandingPage() {
             A little of what I’ve shared and what I’m working on next.
           </p>
           <div className="reading-links">
-            <a hrefLang="da" href={media[0].link}>
+            <a hrefLang={media[0].language} href={media[0].link}>
               <span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                   <rect x="2" y="2" width="20" height="20" rx="4"></rect>
@@ -306,7 +308,7 @@ export function LandingPage() {
                     d="M5 10h3v9H5zm1.5-5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2M10 10h3v1.2C15 8.6 19 9 19 14v5h-3v-4.8c0-2.6-3-2.6-3 0V19h-3z"
                   ></path>
                 </svg>
-                LinkedIn · Danish
+                {media[0].label}
               </span>
               <strong>{media[0].title}</strong>
               <small>{media[0].action}</small>
@@ -321,7 +323,7 @@ export function LandingPage() {
                   ></path>
                   <path className="x-logo" d="M19 3h2.5L5 21H2.5z"></path>
                 </svg>
-                X · English
+                {media[1].label}
               </span>
               <strong>{media[1].title}</strong>
               <small>{media[1].action}</small>
@@ -339,7 +341,7 @@ export function LandingPage() {
                   ></rect>
                   <path fill="white" d="M10 8v8l6-4z"></path>
                 </svg>
-                YouTube · In the works
+                {media[2].label}
               </span>
               <strong>{media[2].title}</strong>
               <small>{media[2].action}</small>
@@ -368,24 +370,30 @@ export function LandingPage() {
               much more curious about how much you can do on your own.
             </p>
             <p>
-              You can sit down with an AI agent after breakfast and try out an
-              idea for a piece of software you used to need a whole team to
-              build.
+              Technology has changed what it takes to run a company. A small
+              team with the right mix of people, software and agents can now
+              build and deliver what used to take a large organization and
+              a major project.
             </p>
             <p>
-              That’s made me look at the data in a small business differently.
-              Take the online shop I ran with my friend Victor. We sold phone
-              cases. We also had a deal with a recycling company so people could
-              send their old cases back.
+              Back in 2022, I was running Organic Universe, an online shop
+              with my friend Victor. We sold phone cases and had a deal with
+              MAKEEN Energy so people could send their old cases back for
+              recycling.
             </p>
             <p>
-              Now imagine asking an agent to answer a customer who wants to know
-              what to do with their old case. Where would it find that
-              agreement? Would it know if it still applied?
+              In 2023 I joined the IT team at MAKEEN Energy. I could follow a
+              data source all the way back to its origin and still have to ask
+              someone what it meant and what its context was.
             </p>
             <p>
-              That’s the part I love working on. You already know so much about
-              your business. I want to help you put that knowledge to work.
+              An agent could find the order for a phone case. Where would it
+              find our agreement? Would it know if it still applied?
+            </p>
+            <p>
+              That’s the part I love working on with small businesses today.
+              You already know so much about your business. I want to help you
+              put that knowledge to work.
             </p>
             <p>Gustav</p>
           </article>
@@ -462,8 +470,8 @@ export function LandingPage() {
               </h2>
             </div>
             <p>
-              I write about running my business with AI, and life away from my
-              desk.{" "}
+              At least one letter every Monday about running my business,
+              working with clients, what I am learning and life away from my desk.{" "}
               <a href="https://gustavonline.com/newsletter/">
                 Browse the letters
               </a>

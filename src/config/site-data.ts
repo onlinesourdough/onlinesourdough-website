@@ -161,7 +161,7 @@ export const heroVariations = [
 const homeHero = {
   title: "Make more time for the work you love.",
   description:
-    "In The Fermentary, I work 1:1 with founders and small teams to rethink how people, software and AI agents work together.",
+    "Helping founders and small teams get valuable work out of data and context to transform their business.",
 };
 
 export const siteData = {
@@ -635,7 +635,7 @@ export const pageSeo = {
   fermentary: {
     path: "/fermentary/",
     title: "The Fermentary | onlinesourdough",
-    description: "Work 1:1 with Gustav on a task you want to automate or a new product or service you want to test. Keep the tools and the AI Operating Model you develop together.",
+    description: "Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build an AI Operating Model you own.",
     image: "fermentary",
     alt: "The Fermentary 1:1. Build your AI Operating Model. Two chairs at a table with a laptop.",
   },

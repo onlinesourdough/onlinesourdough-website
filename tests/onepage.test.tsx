@@ -12,8 +12,11 @@ describe("The bakery homepage", () => {
     expect(hero.match(/class="line( active)?"/g)).toHaveLength(4);
     expect(hero).toContain('class="hero-portrait" href="#about"');
     expect(hero).toContain('src="/assets/gustav-natural-480.webp"');
-    expect(hero).toContain('href="/fermentary/">Work with me 1:1');
+    expect(hero).toContain('href="/fermentary/">Work with me</a>');
     expect(hero).toContain('href="#start">Explore');
+    expect(hero).toContain(
+      "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
+    );
     expect(hero.split('class="actions"')[1]).not.toContain("<svg");
   });
   it("targets the heading above the counter with four choices", () => {
@@ -39,7 +42,21 @@ describe("The bakery homepage", () => {
     const pos = ids.map((id) => page.indexOf('id="' + id + '"'));
     expect(pos.every((x, i) => x >= 0 && (!i || x > pos[i - 1]))).toBe(true);
     expect(page).toContain("One plan for me and Loom");
-    expect(page).toContain("Spend less on software");
+    expect(page).toContain("Owning my personal models");
+    expect(page).toContain("Minecraft on Twitch");
+    expect(page).toContain("set up our Wi-Fi router");
+    expect(page).toContain("customer records, past projects, emails and files");
+    expect(page).toContain("How do you decide what to charge?");
+    expect(page).toContain("switch ovens tomorrow and take your starter with you");
+    expect(page).toContain("Turn know-how into a new offer");
+    expect(page).toContain("Build a leaner business");
+    expect(page).toContain("Systematize recurring deliverables");
+    expect(page).toContain("Work on your business, not in it");
+    expect(page).toContain("MAKEEN Energy");
+    expect(page).toContain("Back in 2022, I was running Organic Universe");
+    expect(page).toContain("Coming soon on YouTube");
+    expect(page).not.toContain("·");
+    expect(page).not.toContain("Notion");
     expect(page).toContain("https://gustavonline.com/newsletter/");
     expect(page.match(/<h1 /g)).toHaveLength(1);
     expect(page.match(/type="email"/g)).toHaveLength(1);

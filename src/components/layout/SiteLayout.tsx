@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BouleMark,
-  Chevron,
   MoonIcon,
   SocialNav,
   SunIcon,
@@ -50,20 +49,20 @@ function ShellInner({ children }: { children: ReactNode }) {
         <nav aria-label="Main">
           {isHome ? (
             <a href="#start" data-nav="menu">
-              Ways to start
+              Resources
             </a>
           ) : (
             <Link to="/" hash="start" data-nav="menu">
-              Ways to start
+              Resources
             </Link>
           )}
-          <Link
-            to="/fermentary"
+          <a
+            href="/fermentary/"
             data-nav="fermentary"
             aria-current={isFermentary ? "page" : undefined}
           >
-            Work 1:1
-          </Link>
+            Work with me
+          </a>
           {isHome ? (
             <a href="#about" data-nav="about">
               About
@@ -131,7 +130,7 @@ function ShellInner({ children }: { children: ReactNode }) {
             </a>
           </div>
           <div>
-            <h3>Work one-on-one</h3>
+            <h3>Work with me</h3>
             <a href="/fermentary/">The Fermentary</a>
             <a href="/fermentary/#investment">Pricing and terms</a>
             <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
@@ -164,7 +163,6 @@ function ShellInner({ children }: { children: ReactNode }) {
               />
             </span>
             <span>gustavonline</span>
-            <Chevron />
             <span className="vh"> (opens in a new tab)</span>
           </a>
 
