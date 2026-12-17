@@ -1,11 +1,12 @@
 import { Chevron, SocialNav } from "../bakery/BakeryIcons";
 import { Architecture } from "./Architecture";
 import { FermentaryVideo } from "../features/landing/components/FermentaryVideo";
+import { resourcesOrigin as library } from "../family/preview";
 import offer from "../config/fermentary-offer.json";
 import { MapScene, LayerScene, LoopScene } from "./scenes";
 import { CopyEmail } from "./copy-email";
 import "./fermentary.css";
-const library = "https://resources.onlinesourdough.com";
+
 const steps = [
   [
     MapScene,
@@ -41,23 +42,26 @@ function WorkingTogether() {
         </p>
         <p>{offer.practicalTerms[1].detail}</p>
       </div>
-      <dl className="examples-list">
-        <dt>Shape your data and context architecture</dt>
-        <dd>
-          Decide which systems your team can trust for each figure, which
-          decisions belong in your starter and how everyone stays up to date.
-        </dd>
-        <dt>Turn recurring deliverables into systems</dt>
-        <dd>
-          Turn work you deliver every week into a reusable agentic system.
-          Set the rules for each step and decide who approves the result.
-        </dd>
-        <dt>Keep your starter ready for what comes next</dt>
-        <dd>
-          Step back from daily operations, simplify how the business runs and
-          build an architecture ready for new offers, tools or personal models.
-        </dd>
-      </dl>
+      <div>
+        <span className="period" id="work-label">What we work on</span>
+        <dl className="examples-list" aria-labelledby="work-label">
+          <dt>Shape your data and context architecture</dt>
+          <dd>
+            Decide which systems your team can trust for each figure, which
+            decisions belong in your starter and how everyone stays up to date.
+          </dd>
+          <dt>Turn recurring deliverables into systems</dt>
+          <dd>
+            Turn work you deliver every week into a reusable agentic system.
+            Set the rules for each step and decide who approves the result.
+          </dd>
+          <dt>Keep your starter ready for what comes next</dt>
+          <dd>
+            Step back from daily operations, simplify how the business runs and
+            build an architecture ready for new offers, tools or personal models.
+          </dd>
+        </dl>
+      </div>
     </section>
   );
 }
@@ -92,7 +96,7 @@ function Setup() {
       </section>
       <section className="pair" id="resources">
         <div>
-          <span className="period">Included every time</span>
+          <span className="period">Available now</span>
           <h2>
             What’s <em>included</em>
           </h2>
@@ -102,12 +106,14 @@ function Setup() {
             within one working day, Monday to Friday.
           </p>
           <p>
-            You get the full Resources library while we work together and for
-            30 days afterwards, plus early access to Levain and personal
-            fine-tuned models as they roll out.
+            You get the full Starters library while we work together and for
+            30 days afterwards, plus hands-on setup of the OSM Plugin and MCP
+            server in your AI tools with every future update. You’ll also get
+            early access to Levain and personal fine-tuned models as they roll
+            out.
           </p>
           <a className="text-link" href={library + "/"}>
-            Browse Resources <Chevron />
+            Browse Starters <Chevron />
           </a>
         </div>
         <ul className="guide-list">
@@ -120,8 +126,8 @@ function Setup() {
             ],
             [
               "laptop",
-              "Set up OSM",
-              "Connect an agent to your own workspace",
+              "OSM Plugin & MCP server",
+              "Installed in your AI tools with all future updates",
               "in-practice/osm-setup-guide",
             ],
             [
@@ -151,6 +157,7 @@ function Setup() {
                   loading="lazy"
                 />
                 <span>
+                  {!path && <span className="period upcoming">Upcoming early access</span>}
                   <b>{title}</b>
                   <small>{description}</small>
                 </span>
@@ -174,59 +181,6 @@ function Setup() {
     </>
   );
 }
-const faq = [
-  [
-    "Is this just AI automation?",
-    "No. Automation is one piece. We look at your whole business, the data behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know.",
-  ],
-  [
-    "How much time does it take each week?",
-    "Set aside 90 minutes on weeks when we meet. The first month also includes a separate one-hour kickoff. Between sessions, try what we built on work you already have to do. We’ll agree on a test that fits your week.",
-  ],
-  [
-    "What about Levain and personal fine-tuned models?",
-    "You get early access to both as they roll out. Levain brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace you can share with your team, clients and AI agents. We can also tune a personal model with examples you approve. I run it on my hardware for you and your agents.",
-  ],
-  [
-    "Can you build it for me?",
-    <>
-      In The Fermentary we work on it together. If you have a defined project
-      you want me to deliver,{" "}
-      <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
-        tell me about it through Complete Bakes
-      </a>
-      .
-    </>,
-  ],
-  [
-    "How do we get started?",
-    "Send me a note by email, on X or on LinkedIn. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date.",
-  ],
-  [
-    "What should I bring?",
-    "A recent example. A report, the last proposal you wrote or a sketch of a product you want to test is enough.",
-  ],
-  [
-    "Do I need to write code?",
-    "No. You know how the business works. We can build together during sessions, or you can do more of the technical work yourself.",
-  ],
-  [
-    "Can I start with one month?",
-    "Yes. You can stop before the next renewal or change how often we meet.",
-  ],
-  [
-    "Do I need to switch tools?",
-    "We start with what you use today. If you switch later, the connections will need testing again.",
-  ],
-  [
-    "Who owns the work?",
-    "You do. We build in your accounts and you decide what an agent can read or change.",
-  ],
-  [
-    "What happens if I stop?",
-    "You keep the setup, the notes and the work we did together. You have another 30 days of access to Resources.",
-  ],
-];
 function Contact() {
   return (
     <section id="join" className="narrow">
@@ -297,24 +251,15 @@ export function FermentaryPage() {
             What does it <em>cost?</em>
           </h2>
           <p>
-            Choose how often we sit down together. Every session lasts 90
-            minutes. Your first month includes an extra 60-minute kickoff.
+            Choose how often we sit down together. Each session lasts {offer.practicalTerms[0].detail}
           </p>
         </div>
         <ul className="prices">
-          {offer.tiers.map((t, i) => (
+          {offer.tiers.map((t) => (
             <li key={t.id} className={t.featured ? "featured" : ""}>
               <div>
                 <h3>{t.label}</h3>
-                <p>
-                  {
-                    [
-                      "You do the building. We work through the part you’re stuck on.",
-                      "We build together, then review what happened when you tried it.",
-                      "We meet most weeks to build, test and bring your team into the work.",
-                    ][i]
-                  }
-                </p>
+                <p>{t.summary}</p>
               </div>
               <div>
                 <strong>{t.usd}</strong>
@@ -340,12 +285,17 @@ export function FermentaryPage() {
         </details>
       </section>
       <Contact />
-      <section className="narrow questions">
+      <section className="narrow questions" id="faq">
         <h2>Questions before you start</h2>
-        {faq.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
+        {offer.faqs.map(({ question, answer, linkLabel, linkUrl }) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>
+              {answer}
+              {linkUrl && (
+                <>{" "}<a href={linkUrl}>{linkLabel}</a>.</>
+              )}
+            </p>
           </details>
         ))}
         <p className="another">

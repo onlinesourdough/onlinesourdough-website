@@ -1,4 +1,8 @@
-import { runnerImport } from "vite";
+import { createServer } from "vite";
+import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { contextFiles } from "./llms.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -7,55 +11,48 @@ const distUrl = new URL(isReview ? "../output/family-preview/" : "../dist/", imp
 const indexPath = fileURLToPath(new URL("index.html", distUrl));
 const notFoundPath = fileURLToPath(new URL("404.html", distUrl));
 const noJekyllPath = fileURLToPath(new URL(".nojekyll", distUrl));
-const { module: { pageMetadata } } = await runnerImport("./src/config/page-metadata.ts");
-const pages = [
-  {
-    ...pageMetadata("home"),
-    body: `<section><h1>Make more time for the work you love.</h1><p>Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.</p><h2>Rent the oven. Own the starter.</h2><p>When you hire someone, you show them where to find the numbers, which ones to trust and when to ask you before acting. An AI agent needs that context too.</p><p>With <strong>The Onlinesourdough Method</strong>, you connect that knowledge to your data. The result is an AI Operating Model you own. The same rules can guide an internal tool you build today and an agent you bring in next month.</p><nav aria-label="Explore onlinesourdough"><ul><li><a href="https://www.youtube.com/@gustavonline">Videos on YouTube</a></li><li><a href="https://resources.onlinesourdough.com/">Browse Resources</a></li><li><a href="/fermentary/">Work with me</a></li><li><a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">Complete Bakes</a></li><li><a href="/about/">About the method</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav></section>`,
-  },
-  {
-    ...pageMetadata("brochure"),
-    body: `<section><h1>Get the Fermentary brochure</h1><p>Ongoing 1:1 sessions to build your AI Operating Model. Get the brochure with our approach, session levels, pricing and terms.</p><p><a href="/fermentary/">Read the full Fermentary overview</a> or return to <a href="/">onlinesourdough</a>.</p></section>`,
-  },
-  {
-    ...pageMetadata("fermentary"),
-    body: `<section><h1>The Fermentary</h1><p>Work 1:1 with me to transform how your business runs, build technical maturity and shape your data and context architecture.</p><h2>Your AI Operating Model</h2>
-      <p>You own the blueprint for how people, software and AI agents work together. It shows where your data lives, which rules guide the work and who makes each decision.</p>
-      <h2>How we work together</h2>
-      <ol>
-        <li>Map your business. We find where your data and context live across your tools and see what is missing.</li>
-        <li>Build your architecture. We connect your tools, decide what agents can access and test the setup on a real task.</li>
-        <li>Keep it useful. Try the setup between sessions. We decide what to change and record the reason for the next person who uses it.</li>
-      </ol>
-      <p><a href="https://resources.onlinesourdough.com/architecture/">See the full architecture</a></p><p><a href="/fermentary/brochure/">Get the Fermentary brochure</a> · <a href="/about/">About the method</a></p></section>`,
-  },
-  {
-    ...pageMetadata("newsletter"),
-    body: `<section><h1>Newsletter</h1><p>I write about the tools I build, the decisions behind them and what happens when I use them in my business.</p><p>Personally written by <a href="https://gustavonline.com/">Gustav</a>. Unsubscribe anytime.</p><p><a href="/">Explore onlinesourdough</a> · <a href="/about/">About the method</a></p></section>`,
-  },
-  {
-    ...pageMetadata("thanks"),
-    body: `<section><h1>Newsletter signup</h1><p>Return to <a href="/">onlinesourdough</a> or revisit <a href="/newsletter/">the newsletter page</a>.</p></section>`,
-  },
-  {
-    ...pageMetadata("about"),
-    body: `<section><h1>Why sourdough?</h1>
-      <p>I am Gustav. I help founders and small teams build software and AI agents around the way their business works.</p>
-      <p>My starter is what I keep from one project for the next. When I change an offer, for example, I save the new terms and why I changed them. The next time I draft a proposal, I have both.</p>
-      <h2>The Onlinesourdough Method</h2>
-      <p>Start with one task. Find the information you rely on, write down the decisions behind it and check what AI produces against your own work.</p>
-      <p>My invoicing software holds the numbers. I keep the rules for when to send a reminder and when to call someone myself. I can use those rules to automate reminders or delegate follow-ups to an agent.</p>
-      <p><a href="https://resources.onlinesourdough.com/the-method/">Try the method</a> or work with me in <a href="/fermentary/">The Fermentary</a>.</p></section>`,
-  },
-];
-// The old details URL remains accessible with the same canonical and noindex as the brochure.
-const brochure = pages.find(page => page.url.endsWith("/fermentary/brochure/"));
 const indexHtml = await readFile(indexPath, "utf8");
-for (const page of [...pages, { ...brochure, alias: "/fermentary/details/" }]) {
-  const path = page.alias ?? new URL(page.url).pathname;
+const server = await createServer({
+  mode: "production",
+  appType: "custom",
+  server: { middlewareMode: true, hmr: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+  define: { "import.meta.env.VITE_REVIEW_PREVIEW": JSON.stringify(String(isReview)) },
+});
+const pages = [];
+try {
+  const { router } = await server.ssrLoadModule("/src/router.tsx");
+  const { pageMetadata } = await server.ssrLoadModule("/src/config/page-metadata.ts");
+  const { resourcesOrigin } = await server.ssrLoadModule("/src/family/preview.ts");
+  const routes = ["home", "brochure", "fermentary", "newsletter", "thanks", "about"];
+  for (const key of routes) {
+    const page = pageMetadata(key);
+    const path = new URL(page.url).pathname;
+    // The router matches slashless paths. GitHub Pages serves their directory URLs.
+    const history = createMemoryHistory({ initialEntries: [path.slice(0, -1) || "/"] });
+    router.update({ history });
+    await router.load();
+    if (router.state.statusCode !== 200) throw new Error("Failed to render " + path);
+    const body = renderToStaticMarkup(createElement(RouterProvider, { router }));
+    const html = withPage(indexHtml, { ...page, body });
+    pages.push({ ...page, key, body });
+    await writePage(path, html);
+    // The retired details URL keeps the brochure canonical and noindex.
+    if (key === "brochure") await writePage("/fermentary/details/", html);
+  }
+  const files = contextFiles(pages, resourcesOrigin);
+  for (const [file, content] of Object.entries(files)) {
+    await writeFile(new URL(file, distUrl), content);
+    if (!isReview) await writeFile(new URL("../public/" + file, import.meta.url), content);
+  }
+} finally {
+  await server.close();
+}
+
+async function writePage(path, html) {
   const directory = new URL("." + path, distUrl);
   await mkdir(directory, { recursive: true });
-  await writeFile(new URL("index.html", directory), withPage(indexHtml, page));
+  await writeFile(new URL("index.html", directory), html);
 }
 
 const sitemapEntries = pages.filter(page => !page.noindex).map(page => `  <url><loc>${page.url}</loc></url>`);
@@ -68,7 +65,7 @@ await writeFile(noJekyllPath, "");
 
 function withPage(html, page) {
   let result = replaceRequired(html, /<title>.*?<\/title>/is, `<title>${escapeHtml(page.title)}</title>`, "<title>");
-  result = replaceRequired(result, /<main id="seo-prerender"[^>]*>[\s\S]*?<\/main>/i, `<main id="seo-prerender" aria-label="Site content">${page.body}</main>`, "#seo-prerender");
+  result = replaceRequired(result, /<div id="seo-prerender">[\s\S]*?<\/div>/i, `<div id="seo-prerender">${page.body}</div>`, "#seo-prerender");
   for (const [name, content] of Object.entries(page.names)) result = replaceMeta(result, "name", name, content);
   for (const [property, content] of Object.entries(page.properties)) result = replaceMeta(result, "property", property, content);
   result = replaceOrInsert(result, /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, `<link rel="canonical" href="${escapeAttribute(page.url)}" />`, "canonical link");

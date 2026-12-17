@@ -1,4 +1,3 @@
-import { resourcesOrigin } from "../family/preview";
 import { useEffect, useRef } from "react";
 
 import { siteData } from "../config/site-data";
@@ -109,12 +108,12 @@ const BAYS = [
     href: "https://www.youtube.com/@gustavonline",
   },
   {
-    title: "Resources",
+    title: siteData.offers[1].title,
     mode: "Do it yourself",
-    description: "Use my guides, setups and lessons in your own business.",
+    description: siteData.offers[1].description,
     cta: "Browse guides",
     compact: "Browse guides",
-    href: resourcesOrigin + "/",
+    href: siteData.offers[1].href,
   },
   {
     title: "The Fermentary",

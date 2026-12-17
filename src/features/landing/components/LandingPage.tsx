@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NewsletterForm } from "../../../family/NewsletterPage";
-import { localReview } from "../../../family/preview";
+import { localReview, resourcesOrigin } from "../../../family/preview";
 import { WalkInCounter } from "../../../bakery/WalkInCounter";
 import { Studio } from "../../../bakery/Studio";
 import { useBakeryTheme } from "../../../bakery/ThemeContext";
@@ -49,30 +49,30 @@ export function LandingPage() {
       >
         <Studio />
         <div className="hero-title">
-          <h1 id="h1" aria-label="Make more time for the work you love.">
+          <h1 id="h1" aria-label="My business runs on sourdough.">
             <span className="lines">
               <span className={active === 0 ? "line active" : "line"}>
+                My business runs{" "}
+                <span className="finish">
+                  on <em>sourdough.</em>
+                </span>
+              </span>
+              <span className={active === 1 ? "line active" : "line"}>
+                Rent the AI oven.{" "}
+                <span className="finish">
+                  Own your <em>starter.</em>
+                </span>
+              </span>
+              <span className={active === 2 ? "line active" : "line"}>
                 Make more time for{" "}
                 <span className="finish">
                   the <em>work you love.</em>
                 </span>
               </span>
-              <span className={active === 1 ? "line active" : "line"}>
+              <span className={active === 3 ? "line active" : "line"}>
                 Keep things simple{" "}
                 <span className="finish">
                   with <em>tools you own.</em>
-                </span>
-              </span>
-              <span className={active === 2 ? "line active" : "line"}>
-                Turn what you know{" "}
-                <span className="finish">
-                  into <em>a new offer.</em>
-                </span>
-              </span>
-              <span className={active === 3 ? "line active" : "line"}>
-                Build a business{" "}
-                <span className="finish">
-                  you <em>love running.</em>
                 </span>
               </span>
             </span>
@@ -93,16 +93,15 @@ export function LandingPage() {
           </a>
         </div>
         <p className="lede">
-          Together, we turn your data and context into valuable work by
-          rethinking how people, software, and AI agents transform your
-          business.
+          Welcome to my online bakery. I help founders and small teams use AI
+          without explaining their business from scratch every Monday.
         </p>
         <div className="actions">
           <a className="btn" href="/fermentary/">
             Work with me
           </a>
-          <a className="plain" href="#start">
-            Explore
+          <a className="plain" href="#method">
+            Why sourdough?
           </a>
         </div>
       </section>
@@ -143,7 +142,7 @@ export function LandingPage() {
         <section id="method" className="sec" aria-labelledby="method-h">
           <div className="prose">
             <h2 id="method-h">
-              Rent the oven. Own the <em>starter.</em>
+              What is your <em>starter?</em>
             </h2>
             <p>
               At home, my girlfriend bakes sourdough. She feeds her starter with
@@ -173,10 +172,12 @@ export function LandingPage() {
               The AI model is the <strong>oven.</strong> You can switch ovens
               tomorrow and take your starter with you.
             </p>
-            <a
-              className="ink-link"
-              href="https://resources.onlinesourdough.com/the-method/"
-            >
+            <p>
+              Together, we turn your data and context into valuable work by
+              rethinking how people, software, and AI agents transform your
+              business.
+            </p>
+            <a className="ink-link" href={resourcesOrigin + "/the-method/"}>
               The Onlinesourdough Method
             </a>
           </div>
@@ -224,7 +225,7 @@ export function LandingPage() {
               </p>
               <a
                 className="ink-link"
-                href="https://resources.onlinesourdough.com/guide/agentic-systems/"
+                href={resourcesOrigin + "/guide/agentic-systems/"}
               >
                 How agentic systems work
               </a>
@@ -244,7 +245,7 @@ export function LandingPage() {
                 sensitive data private and tuning models to how you work.
               </p>
               <a className="ink-link" href="/fermentary/#resources">
-                Explore Levain and personal models
+                Included in The Fermentary
               </a>
             </article>
           </div>
@@ -291,63 +292,19 @@ export function LandingPage() {
             </article>
           </div>
         </section>
-        <section className="reading" aria-labelledby="reading-title">
-          <h2 id="reading-title">
-            From my <em>messy desk</em>
-          </h2>
-          <p className="section-note">
-            A little of what I’ve shared and what I’m working on next.
-          </p>
-          <div className="reading-links">
-            <a hrefLang={media[0].language} href={media[0].link}>
-              <span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="2" y="2" width="20" height="20" rx="4"></rect>
-                  <path
-                    fill="white"
-                    d="M5 10h3v9H5zm1.5-5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2M10 10h3v1.2C15 8.6 19 9 19 14v5h-3v-4.8c0-2.6-3-2.6-3 0V19h-3z"
-                  ></path>
-                </svg>
-                {media[0].label}
-              </span>
-              <strong>{media[0].title}</strong>
-              <small>{media[0].action}</small>
-            </a>
-            <a href={media[1].link}>
-              <span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    className="x-logo"
-                    d="M2 3h6.3L22 21h-6.3zM5.2 4.6l11.3 14.8h2.3L7.5 4.6z"
-                    fillRule="evenodd"
-                  ></path>
-                  <path className="x-logo" d="M19 3h2.5L5 21H2.5z"></path>
-                </svg>
-                {media[1].label}
-              </span>
-              <strong>{media[1].title}</strong>
-              <small>{media[1].action}</small>
-            </a>
-            <a href={media[2].link}>
-              <span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                  <rect
-                    className="yt-logo"
-                    x="1"
-                    y="4"
-                    width="22"
-                    height="16"
-                    rx="5"
-                  ></rect>
-                  <path fill="white" d="M10 8v8l6-4z"></path>
-                </svg>
-                {media[2].label}
-              </span>
-              <strong>{media[2].title}</strong>
-              <small>{media[2].action}</small>
-            </a>
-          </div>
-        </section>
+      </div>
+      <div className="menu-title wrap">
+        <h2 id="start">
+          Four ways to get <em>started</em>
+        </h2>
+        <p className="section-note">
+          You can follow along at your own pace or work with me directly.
+        </p>
+      </div>
+      <div className="open-shop">
+        <WalkInCounter theme={theme} />
+      </div>
+      <div className="wrap">
         <div className="monday-letter">
           <figure>
             <img
@@ -398,17 +355,6 @@ export function LandingPage() {
             <p>Gustav</p>
           </article>
         </div>
-      </div>
-      <div className="menu-title wrap">
-        <h2 id="start">
-          Four ways to get <em>started</em>
-        </h2>
-        <p className="section-note">
-          You can follow along at your own pace or work with me directly.
-        </p>
-      </div>
-      <div className="open-shop">
-        <WalkInCounter theme={theme} />
       </div>
       <section id="newsletter" className="invite">
         <div className="invite-card">
@@ -489,7 +435,66 @@ export function LandingPage() {
             )}
           </div>
         </div>
-      </section>{" "}
+      </section>
+      <div className="wrap">
+        <section className="reading" aria-labelledby="reading-title">
+          <h2 id="reading-title">
+            From my <em>messy desk</em>
+          </h2>
+          <p className="section-note">
+            A little of what I’ve shared and what I’m working on next.
+          </p>
+          <div className="reading-links">
+            <a hrefLang={media[0].language} href={media[0].link}>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                  <path
+                    fill="white"
+                    d="M5 10h3v9H5zm1.5-5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2M10 10h3v1.2C15 8.6 19 9 19 14v5h-3v-4.8c0-2.6-3-2.6-3 0V19h-3z"
+                  ></path>
+                </svg>
+                {media[0].label}
+              </span>
+              <strong>{media[0].title}</strong>
+              <small>{media[0].action}</small>
+            </a>
+            <a href={media[1].link}>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    className="x-logo"
+                    d="M2 3h6.3L22 21h-6.3zM5.2 4.6l11.3 14.8h2.3L7.5 4.6z"
+                    fillRule="evenodd"
+                  ></path>
+                  <path className="x-logo" d="M19 3h2.5L5 21H2.5z"></path>
+                </svg>
+                {media[1].label}
+              </span>
+              <strong>{media[1].title}</strong>
+              <small>{media[1].action}</small>
+            </a>
+            <a href={media[2].link}>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <rect
+                    className="yt-logo"
+                    x="1"
+                    y="4"
+                    width="22"
+                    height="16"
+                    rx="5"
+                  ></rect>
+                  <path fill="white" d="M10 8v8l6-4z"></path>
+                </svg>
+                {media[2].label}
+              </span>
+              <strong>{media[2].title}</strong>
+              <small>{media[2].action}</small>
+            </a>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

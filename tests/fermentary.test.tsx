@@ -12,7 +12,12 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("<h1>The Fermentary</h1>");
     expect(html).toContain("Private <em>communication</em>");
     expect(html).toContain("one working day, Monday to Friday");
-    expect(html).toContain("Included every time");
+    expect(html).toContain("Available now");
+    expect(html).toContain("What we work on");
+    expect(html.match(/Upcoming early access/g)).toHaveLength(2);
+    expect(html).toContain('alt="Loom" title="Loom"');
+    expect(html).not.toContain("GrokBot");
+    expect(html).toContain("Browse Starters");
     expect(html).toContain("partner perks where available");
     expect(html).toContain("My AI Operating Model");
     expect(html.replace(/<[^>]*>/g, "")).not.toContain("Notion");
@@ -54,7 +59,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     const ids = ["plan", "included", "model", "resources", "investment"];
     expect([...topics.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual(ids);
     expect([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map((m) => m[1]))
-      .toEqual([...ids, "join"]);
+      .toEqual([...ids, "join", "faq"]);
     expect(html.indexOf("Questions before you start")).toBeGreaterThan(
       html.indexOf('id="join"'),
     );
@@ -62,7 +67,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("What’s <em>included</em>");
   });
 
-  it("shows all three workbench steps, architecture layers and Resources links", () => {
+  it("shows all three workbench steps, architecture layers and Starters links", () => {
     const html = renderToStaticMarkup(<FermentaryPage />);
     expect(html).toContain("Map your business");
     expect(html).toContain("Build together");
@@ -75,15 +80,15 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain("/assets/architecture/");
     expect(html).toContain("Our first session");
     expect(html).toContain(
-      'href="https://resources.onlinesourdough.com/collection/onlinesourdough-method/map-your-business/"',
+      'href="https://starters.onlinesourdough.com/collection/onlinesourdough-method/map-your-business/"',
     );
     expect(html).toContain("See my own architecture");
     expect(html).toContain(
-      'href="https://resources.onlinesourdough.com/architecture/"',
+      'href="https://starters.onlinesourdough.com/architecture/"',
     );
     expect(html).toContain("Keep it useful");
     expect(html).toContain(
-      'href="https://resources.onlinesourdough.com/collection/onlinesourdough-method/keep-it-current/"',
+      'href="https://starters.onlinesourdough.com/collection/onlinesourdough-method/keep-it-current/"',
     );
   });
 

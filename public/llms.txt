@@ -1,24 +1,23 @@
 # onlinesourdough
 
-> Gustav is an IT architect who helps founders and small teams use their data and context to automate work, cut costs and develop software and services to sell. His main offer is The Fermentary, a 1:1 collaboration.
+> Helping founders and small teams get valuable work out of data and context to transform their business.
 
-## How does The Onlinesourdough Method work?
+## Start here
 
-Start with one task. Find the information you rely on, write down the decisions behind it and check what AI produces against your own work. Your starter is what you keep for the next project. For example, when an offer changes, keep the new terms and the reason for the change.
+- [Online bakery](https://onlinesourdough.com/)
+- [Starters](https://starters.onlinesourdough.com/) and [The Onlinesourdough Method](https://starters.onlinesourdough.com/the-method/)
+- [The Fermentary](https://onlinesourdough.com/fermentary/) – Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build an AI Operating Model you own.
+- [Monday newsletter](https://onlinesourdough.com/#newsletter)
+- [Full homepage and Fermentary text](https://onlinesourdough.com/llms-full.txt)
 
-## Where can I start?
+## Tools
 
-- [onlinesourdough](https://onlinesourdough.com/) explains how an AI Operating Model connects your business data with rules for using it.
-- [Why sourdough?](https://onlinesourdough.com/about/) explains the starter and shows how to decide when an agent can act and when to step in.
-- [Try the method](https://resources.onlinesourdough.com/the-method/) or browse [Resources](https://resources.onlinesourdough.com/) for practical guides.
-- [The Fermentary](https://onlinesourdough.com/fermentary/) offers ongoing 1:1 work with Gustav in your own tools.
-- [Complete Bakes](https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105) is for commissioning a project.
-- [Notes from Gustav](https://onlinesourdough.com/newsletter/) covers the tools Gustav builds and how they work in his business.
+- [OSM-plugin](https://github.com/onlinesourdough/OSM-plugin)
+- [OSM MCP server](https://mcp.onlinesourdough.com/mcp)
 
-## Profiles
+## [Gustav Anderson](https://gustavonline.com/)
 
-- [Gustav](https://gustavonline.com/)
-- [YouTube](https://www.youtube.com/@gustavonline)
-- [LinkedIn](https://www.linkedin.com/in/gustavandersonn/)
-- [X](https://x.com/gustavonline)
-- [GitHub](https://github.com/onlinesourdough)
+- [youtube.com](https://www.youtube.com/@gustavonline)
+- [linkedin.com](https://www.linkedin.com/in/gustavandersonn/)
+- [x.com](https://x.com/gustavonline)
+- [github.com](https://github.com/gustavonline)

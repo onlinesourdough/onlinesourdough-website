@@ -6,7 +6,7 @@ import { familyHref, localReview, type FamilyBrand } from "./preview";
 
 import { newsletterReceipt, submitNewsletter } from "./newsletter";
 
-const labels = { onlinesourdough: "onlinesourdough", arcitai: "Arc’IT AI", gustavonline: "gustavonline" };
+const labels = { onlinesourdough: "onlinesourdough", gustavonline: "gustavonline" };
 const social = [
   ["YouTube", "https://www.youtube.com/@gustavonline", "youtube"],
   ["X", "https://x.com/gustavonline", "x"],
@@ -21,7 +21,7 @@ export function FamilyFooter({ brand, credit }: { brand: FamilyBrand; credit?: F
   return (
     <div className="family-footer">
       <nav className="family-sites" aria-label="My other sites">
-        {(Object.keys(labels) as FamilyBrand[])
+        {(Object.keys(labels) as (keyof typeof labels)[])
           .filter((key) => key !== brand)
           .map((key) => (
             <a key={key} href={familyHref(key)} target="_blank" rel="noopener noreferrer">
@@ -52,7 +52,7 @@ export function FamilyFooter({ brand, credit }: { brand: FamilyBrand; credit?: F
 export function NewsletterContent({ brand, children }: { brand: FamilyBrand; children?: ReactNode }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const thanks = window.location.pathname.replace(/\/$/, "").endsWith("/thank-you");
+  const thanks = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "").endsWith("/thank-you");
   const subscribed = thanks && newsletterReceipt();
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -64,7 +64,7 @@ export function NewsletterContent({ brand, children }: { brand: FamilyBrand; chi
       await submitNewsletter(email, brand);
       window.location.assign("/newsletter/thank-you/");
     } catch {
-      setError("The signup could not be completed. Your email is still here — please try again.");
+      setError("The signup could not be completed. Your email is still here. Please try again.");
       setPending(false);
     }
   };
@@ -72,9 +72,9 @@ export function NewsletterContent({ brand, children }: { brand: FamilyBrand; chi
     <h1>{subscribed ? "You are on the list" : "Notes from the work"}</h1>
     <p>{subscribed ? "You will hear from me when the next note is ready." : "Sign up to receive my next note."}</p>
     <a className="family-button" href={subscribed ? (brand === "onlinesourdough" ? "/#start" : "/") : "/newsletter"}>
-      {subscribed ? (brand === "onlinesourdough" ? "See your options" : `Back to ${labels[brand]}`) : "Subscribe"} <span aria-hidden="true"><ArrowIcon /></span>
+      {subscribed ? (brand === "onlinesourdough" ? "See your options" : `Back to ${brand}`) : "Subscribe"} <span aria-hidden="true"><ArrowIcon /></span>
     </a>
-    {localReview && <p className="review-notice">Local preview — no email has been subscribed.</p>}
+    {localReview && <p className="review-notice">Local preview. No email has been subscribed.</p>}
   </section>;
   return <>
     <section className="family-newsletter" aria-labelledby="newsletter-title">
@@ -89,7 +89,7 @@ export function NewsletterContent({ brand, children }: { brand: FamilyBrand; chi
         </div>
         <p id="newsletter-consent">One newsletter from gustavonline. Unsubscribe anytime.</p>
         <p id="newsletter-status" role="status">{error}</p>
-        {localReview && <p className="review-notice">Local preview — this form does not send your email.</p>}
+        {localReview && <p className="review-notice">Local preview. This form does not send your email.</p>}
       </form>
     </section>
     {children}

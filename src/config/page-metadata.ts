@@ -1,3 +1,4 @@
+import offer from "./fermentary-offer.json";
 import { pageSeo, siteData } from "./site-data";
 
 export type PageKey = keyof typeof pageSeo;
@@ -39,9 +40,9 @@ export function pageMetadata(key: PageKey) {
   };
   const graph = [
     {
-      "@type": "Person", ...person, name: "Gustav",
-      alternateName: ["gustavonline", "Gustav Online"], url: "https://gustavonline.com/",
-      email: "hello@gustavonline.com", jobTitle: "Founder",
+      "@type": "Person", ...person, name: "Gustav Anderson",
+      alternateName: ["Gustav", "gustavonline"], url: "https://gustavonline.com/",
+      email: offer.contactEmail, jobTitle: "Founder",
       sameAs: ["https://www.youtube.com/@gustavonline", "https://www.linkedin.com/in/gustavandersonn/", "https://x.com/gustavonline", "https://github.com/gustavonline"],
       worksFor: [publisher],
     },
@@ -60,9 +61,35 @@ export function pageMetadata(key: PageKey) {
     ...(key === "fermentary" ? [{
       "@type": "Service", ...service, name: "The Fermentary", url, description, provider: publisher,
       audience: { "@type": "BusinessAudience", audienceType: "Founders and small teams" },
+      offers: offer.tiers.map(tier => ({
+        "@type": "Offer", name: tier.label, url: url + "#investment",
+        priceSpecification: [
+          priceSpecification("USD", tier.usd),
+          priceSpecification("DKK", tier.dkk),
+        ],
+      })),
+    }, {
+      "@type": "FAQPage", "@id": url + "#faq", isPartOf: { "@id": url + "#webpage" },
+      mainEntity: offer.faqs.map(({ question, answer, linkLabel }) => ({
+        "@type": "Question", name: question,
+        acceptedAnswer: {
+          "@type": "Answer", text: linkLabel ? answer + " " + linkLabel + "." : answer,
+        },
+      })),
     }] : []),
   ];
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     .replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
   return { title, url, noindex, names, properties, jsonLd };
+}
+
+function priceSpecification(priceCurrency: string, formatted: string) {
+  const match = formatted.match(/^\$?([\d,]+(?:\.\d+)?)(?: kr\.)?$/);
+  if (!match) throw new Error("Invalid Fermentary price: " + formatted);
+  return {
+    "@type": "PriceSpecification",
+    priceCurrency,
+    price: Number(match[1].replaceAll(",", "")),
+    valueAddedTaxIncluded: false,
+  };
 }

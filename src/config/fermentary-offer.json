@@ -11,7 +11,7 @@
       "usd": "$1,000",
       "dkk": "6,800 kr.",
       "cadence": "/month",
-      "summary": "Regular direction and feedback while you work independently.",
+      "summary": "You do the building. We work through the part you’re stuck on.",
       "featured": false
     },
     {
@@ -20,7 +20,7 @@
       "usd": "$1,500",
       "dkk": "10,300 kr.",
       "cadence": "/month",
-      "summary": "More frequent input and time to work through the next step together.",
+      "summary": "We build together, then review what happened when you tried it.",
       "featured": true
     },
     {
@@ -29,7 +29,7 @@
       "usd": "$2,300",
       "dkk": "15,700 kr.",
       "cadence": "/month",
-      "summary": "Close collaboration during an active build with frequent decisions and testing.",
+      "summary": "We meet most weeks to build, test and bring your team into the work.",
       "featured": false
     }
   ],
@@ -55,6 +55,54 @@
     {
       "label": "Rescheduling & holidays",
       "detail": "Need to move a session? Let me know ideally the day before. Unused sessions can carry into the next month, and planned time off never costs you a session."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is this just AI automation?",
+      "answer": "No. Automation is one piece. We look at your whole business, the data behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know."
+    },
+    {
+      "question": "How much time does it take each week?",
+      "answer": "Set aside 90 minutes on weeks when we meet. The first month also includes a separate one-hour kickoff. Between sessions, try what we built on work you already have to do. We’ll agree on a test that fits your week."
+    },
+    {
+      "question": "What about Levain and personal fine-tuned models?",
+      "answer": "You get early access to both as they roll out. Levain brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace you can share with your team, clients and AI agents. We can also tune a personal model with examples you approve. I run it on my hardware for you and your agents."
+    },
+    {
+      "question": "Can you build it for me?",
+      "answer": "In The Fermentary we work on it together. If you have a defined project you want me to deliver,",
+      "linkLabel": "tell me about it through Complete Bakes",
+      "linkUrl": "https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105"
+    },
+    {
+      "question": "How do we get started?",
+      "answer": "Send me a note by email, on X or on LinkedIn. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date."
+    },
+    {
+      "question": "What should I bring?",
+      "answer": "A recent example. A report, the last proposal you wrote or a sketch of a product you want to test is enough."
+    },
+    {
+      "question": "Do I need to write code?",
+      "answer": "No. You know how the business works. We can build together during sessions, or you can do more of the technical work yourself."
+    },
+    {
+      "question": "Can I start with one month?",
+      "answer": "Yes. You can stop before the next renewal or change how often we meet."
+    },
+    {
+      "question": "Do I need to switch tools?",
+      "answer": "We start with what you use today. If you switch later, the connections will need testing again."
+    },
+    {
+      "question": "Who owns the work?",
+      "answer": "You do. We build in your accounts and you decide what an agent can read or change."
+    },
+    {
+      "question": "What happens if I stop?",
+      "answer": "You keep the setup, the notes and the work we did together. You have another 30 days of access to Starters."
     }
   ]
 }

@@ -1,6 +1,9 @@
 /** Local review only. A production build never uses local destinations or mock writes. */
 export const reviewPreview = import.meta.env.VITE_REVIEW_PREVIEW === "true";
-export const resourcesOrigin = (reviewPreview && import.meta.env.VITE_RESOURCES_PREVIEW_ORIGIN) || "https://resources.onlinesourdough.com";
+export const resourcesOrigin = (
+  (reviewPreview && import.meta.env.VITE_RESOURCES_PREVIEW_ORIGIN) ||
+  "https://starters.onlinesourdough.com"
+).replace(/\/+$/, "");
 export function isLocalReview(enabled: boolean, hostname: string) {
   return enabled && ["127.0.0.1", "localhost"].includes(hostname);
 }

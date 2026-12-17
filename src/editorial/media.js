@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { retiredCopy, retiredProse } from "../config/public-copy";
 import fallback from "./media.json";
 
 const endpoint = "https://gustavonline-api.gustavonline.workers.dev/media";
@@ -25,7 +26,7 @@ export function latestMedia(posts, now = Date.now()) {
         typeof post.title !== "string" ||
         !post.title.trim() ||
         typeof post.date !== "string" ||
-        /\b(?:notion|lora)\b|60.?90 days/i.test(post.title)
+        retiredCopy.test(post.title) || retiredProse.test(post.title) || /60.?90 days/i.test(post.title)
       )
         continue;
       const date = Date.parse(post.date);

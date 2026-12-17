@@ -7,14 +7,27 @@ describe("The bakery homepage", () => {
   it("keeps the portrait, rotating headline and two links together", () => {
     expect(hero).toContain('class="studio-view"');
     expect(hero).toContain(
-      'aria-label="Make more time for the work you love."',
+      'aria-label="My business runs on sourdough."',
     );
     expect(hero.match(/class="line( active)?"/g)).toHaveLength(4);
     expect(hero).toContain('class="hero-portrait" href="#about"');
     expect(hero).toContain('src="/assets/gustav-natural-480.webp"');
     expect(hero).toContain('href="/fermentary/">Work with me</a>');
-    expect(hero).toContain('href="#start">Explore');
+    expect(hero).toContain('href="#method">Why sourdough?');
     expect(hero).toContain(
+      "Welcome to my online bakery. I help founders and small teams use AI without explaining their business from scratch every Monday.",
+    );
+    expect([...hero.matchAll(/class="line(?: active)?">(.+?) <span class="finish">(.+?) <em>(.+?)<\/em>/g)]
+      .map(match => match.slice(1))).toEqual([
+      ["My business runs", "on", "sourdough."],
+      ["Rent the AI oven.", "Own your", "starter."],
+      ["Make more time for", "the", "work you love."],
+      ["Keep things simple", "with", "tools you own."],
+    ]);
+    const method = page.split('id="method"')[1].split("</section>")[0];
+    expect(method).toContain("What is your <em>starter?</em>");
+    expect(method.split("</p>").at(-1)).toContain("https://starters.onlinesourdough.com/the-method/");
+    expect(method.split("</p>").at(-2)).toContain(
       "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
     );
     expect(hero.split('class="actions"')[1]).not.toContain("<svg");
@@ -35,9 +48,10 @@ describe("The bakery homepage", () => {
       "method",
       "inside",
       "build",
-      "letter",
       "start",
+      "letter",
       "newsletter",
+      "reading-title",
     ];
     const pos = ids.map((id) => page.indexOf('id="' + id + '"'));
     expect(pos.every((x, i) => x >= 0 && (!i || x > pos[i - 1]))).toBe(true);

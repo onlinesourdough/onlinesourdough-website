@@ -139,7 +139,8 @@ main.fermentary > section {
   color: var(--accent-ink);
 }
 .fermentary .period + h2,
-.fermentary .period + h3 {
+.fermentary .period + h3,
+.fermentary .period + .examples-list {
   margin-top: 12px;
 }
 .fermentary .examples-list dt {
@@ -249,7 +250,11 @@ main.fermentary > section {
   text-decoration: none;
   padding: 18px 0;
 }
-.fermentary .guide-list div span {
+.fermentary .guide-list .upcoming {
+  display: block;
+  margin-bottom: 4px;
+}
+.fermentary .guide-list div > span {
   grid-column: 2 / -1;
 }
 .fermentary .guide-list img {

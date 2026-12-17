@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+
+import { parse } from "parse5";
+import { retiredCopy, retiredProse } from "../src/config/public-copy.js";
 
 const distUrl = new URL("../dist/", import.meta.url);
 const expectedFiles = [
   "index.html",
+  "llms.txt",
+  "llms-full.txt",
   "about/index.html",
   "fermentary/index.html",
   "fermentary/brochure/index.html",
@@ -48,6 +53,60 @@ const expectedFiles = [
 ];
 
 await Promise.all(expectedFiles.map((path) => access(fileURLToPath(new URL(path, distUrl)))));
+
+const offer = JSON.parse(await readFile(new URL("../src/config/fermentary-offer.json", import.meta.url), "utf8"));
+const prerender = new Map();
+for (const file of await readdir(distUrl, { recursive: true })) {
+  if (!file.endsWith(".html") && !["llms.txt", "llms-full.txt"].includes(file)) continue;
+  const raw = await readFile(new URL(file, distUrl), "utf8");
+  assert.ok(raw.trim(), file + " is empty");
+  assert.doesNotMatch(raw, retiredCopy, file + " contains retired copy or links");
+  if (file.endsWith(".txt")) {
+    assert.equal(raw, await readFile(new URL("../public/" + file, import.meta.url), "utf8"));
+    assert.doesNotMatch(raw.replace(/\]\([^)]+\)/g, "]"), retiredProse);
+    continue;
+  }
+  const doc = parse(raw);
+  const prose = textContent(doc);
+  assert.doesNotMatch(prose, retiredCopy, file + " contains retired copy");
+  assert.doesNotMatch(prose, retiredProse, file + " contains retired prose");
+  if (file === "index.html" || file === "fermentary/index.html") {
+    const root = findId(doc, "seo-prerender");
+    assert.ok(root, file + " lacks #seo-prerender");
+    const main = findId(root, "main");
+    assert.ok(main, file + " lacks prerendered page content");
+    prerender.set(file, textContent(main));
+  }
+}
+
+function findId(node, id) {
+  if (node.attrs?.some(attr => attr.name === "id" && attr.value === id)) return node;
+  for (const child of node.childNodes ?? []) {
+    const match = findId(child, id);
+    if (match) return match;
+  }
+}
+
+function textContent(node) {
+  if (node.nodeName === "#text") return node.value;
+  if (["style", "script"].includes(node.tagName)) return "";
+  return (node.childNodes ?? []).map(textContent).join("");
+}
+
+const full = await readFile(new URL("llms-full.txt", distUrl), "utf8");
+for (const text of ["My business runs", "online bakery", "Starters", "What is your starter?"]) {
+  assertIncludes(prerender.get("index.html"), text);
+  assertIncludes(full, text);
+}
+for (const text of [
+  "What we work on", "Upcoming early access", "Starters", "Questions before you start",
+  ...offer.tiers.flatMap(tier => [tier.label, tier.summary, tier.usd, tier.dkk]),
+  ...offer.practicalTerms.map(term => term.detail),
+  ...offer.faqs.flatMap(faq => [faq.question, faq.answer]),
+]) {
+  assertIncludes(prerender.get("fermentary/index.html"), text);
+  assertIncludes(full, text);
+}
 
 const [indexHtml, aboutHtml, sitemap, cname] = await Promise.all([
   readFile(new URL("index.html", distUrl), "utf8"),
@@ -131,6 +190,13 @@ for (const [path, card, privatePage] of routes) {
   assert.equal(page.url, url);
   assert.equal(graph.find(node => node["@id"] === page.primaryImageOfPage["@id"]).url, image);
   assert.equal(graph.some(node => node["@type"] === "Service"), path === "fermentary/");
+  assert.equal(graph.some(node => node["@type"] === "FAQPage"), path === "fermentary/");
+  assertIncludes(html, 'rel="alternate" type="text/plain" href="/llms.txt"');
+  if (path === "fermentary/") {
+    assert.equal(graph.find(node => node["@type"] === "Service").offers.length, offer.tiers.length);
+    assert.deepEqual(graph.find(node => node["@type"] === "FAQPage").mainEntity.map(q => q.name),
+      offer.faqs.map(faq => faq.question));
+  }
 }
 assert.equal(images.size, 5);
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), [...publicUrls].sort());
