@@ -2,13 +2,13 @@ Source: https://onlinesourdough.com/
 
 # My business runs on sourdough.
 
-Rent the AI oven. Own your starter.
+Rent the oven. Own the starter.
 
 Make more time for the work you love.
 
-Keep things simple with tools you own.
+Build a business you love running.
 
-Welcome to my online bakery. I help founders and small teams use AI without explaining their business from scratch every Monday.
+Welcome to my online bakery. I help founders and small teams turn what they know about their business into leverage they own.
 
 [Work with me](https://onlinesourdough.com/fermentary/)
 
@@ -210,29 +210,61 @@ We map how people, software and AI agents work together so each can pick up wher
 
 [See my own architecture](https://starters.onlinesourdough.com/architecture/)
 
-Available now
+Available with every plan
 
 ## What’s included
 
-We meet 1:1 and use The Onlinesourdough Method to build your starter. Between sessions, you can message me privately. I reply within one working day, Monday to Friday.
+Every plan includes the full 1:1 collaboration, hands-on architecture work and ongoing access to the method, tools and updates.
 
-You get the full Starters library while we work together and for 30 days afterwards, plus hands-on setup of the OSM Plugin and MCP server in your AI tools with every future update. You’ll also get early access to Levain and personal fine-tuned models as they roll out.
+### 60-minute onboarding & business map
+
+We map how your business runs, where your data and context live and leave with a shared roadmap.
+
+Included
+
+### 90-minute 1:1 working sessions
+
+Hands-on architecture, software, AI agent workflows and testing directly in your own tools and accounts.
+
+Included
+
+### Direct private communication
+
+Message me or send a quick screen recording between sessions. I reply personally within one working day, Monday to Friday.
+
+Included
+
+### [Your AI Operating Model & starter](https://starters.onlinesourdough.com/the-method/)
+
+A documented data and context architecture, memory buckets and reusable agent rules built in your own accounts that you own and keep.
+
+Included
+
+### [OSM Plugin & MCP server setup](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
+
+Installed and configured in your AI tools and agent workflows, including every future update to The Onlinesourdough Method.
+
+Included
+
+### [Full access to Starters](https://starters.onlinesourdough.com/)
+
+Every guide, setup, workflow and template at starters.onlinesourdough.com throughout our work and for 30 days afterwards.
+
+Included
+
+### Levain workspace
+
+Early access to the AI-native workspace uniting your Collaboration, Agent and Context layers for your team, clients and AI agents.
+
+Early access
+
+### Personal fine-tuned models
+
+Early access to private AI models tuned to your voice, standards and judgement, hosted on dedicated hardware.
+
+Early access
 
 [Browse Starters](https://starters.onlinesourdough.com/)
-
-[Map your business · What you sell and how you deliver it](https://starters.onlinesourdough.com/collection/onlinesourdough-method/map-your-business/)
-
-[OSM Plugin & MCP server · Installed in your AI tools with all future updates](https://starters.onlinesourdough.com/collection/in-practice/osm-setup-guide/)
-
-[Keep it useful · Review the decisions your agent relies on](https://starters.onlinesourdough.com/collection/onlinesourdough-method/keep-it-current/)
-
-Upcoming early access
-Levain
-One workspace for your team, clients and AI agents
-
-Upcoming early access
-Personal fine-tuned models
-Models tuned to your style and judgement, hosted on my hardware
 
 ## What does it cost?
 

@@ -15,14 +15,15 @@ describe("The bakery homepage", () => {
     expect(hero).toContain('href="/fermentary/">Work with me</a>');
     expect(hero).toContain('href="#method">Why sourdough?');
     expect(hero).toContain(
-      "Welcome to my online bakery. I help founders and small teams use AI without explaining their business from scratch every Monday.",
+      "Welcome to my online bakery. I help founders and small teams turn what they know about their business into leverage they own.",
     );
+    expect(hero).not.toMatch(/\bAI\b/);
     expect([...hero.matchAll(/class="line(?: active)?">(.+?) <span class="finish">(.+?) <em>(.+?)<\/em>/g)]
       .map(match => match.slice(1))).toEqual([
       ["My business runs", "on", "sourdough."],
-      ["Rent the AI oven.", "Own your", "starter."],
+      ["Rent the oven.", "Own the", "starter."],
       ["Make more time for", "the", "work you love."],
-      ["Keep things simple", "with", "tools you own."],
+      ["Build a business", "you", "love running."],
     ]);
     const method = page.split('id="method"')[1].split("</section>")[0];
     expect(method).toContain("What is your <em>starter?</em>");

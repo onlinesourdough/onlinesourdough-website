@@ -99,7 +99,7 @@ for (const text of ["My business runs", "online bakery", "Starters", "What is yo
   assertIncludes(full, text);
 }
 for (const text of [
-  "What we work on", "Upcoming early access", "Starters", "Questions before you start",
+  "What we work on", "Early access", "OSM Plugin & MCP server setup", "Starters", "Questions before you start",
   ...offer.tiers.flatMap(tier => [tier.label, tier.summary, tier.usd, tier.dkk]),
   ...offer.practicalTerms.map(term => term.detail),
   ...offer.faqs.flatMap(faq => [faq.question, faq.answer]),

@@ -94,89 +94,108 @@ function Setup() {
           </a>
         </div>
       </section>
-      <section className="pair" id="resources">
-        <div>
-          <span className="period">Available now</span>
+      <section className="value-stack-section" id="resources">
+        <div className="section-lead">
+          <span className="period">Available with every plan</span>
           <h2>
             What’s <em>included</em>
           </h2>
           <p>
-            We meet 1:1 and use The Onlinesourdough Method to build your
-            starter. Between sessions, you can message me privately. I reply
-            within one working day, Monday to Friday.
+            Every plan includes the full 1:1 collaboration, hands-on
+            architecture work and ongoing access to the method, tools and
+            updates.
           </p>
-          <p>
-            You get the full Starters library while we work together and for
-            30 days afterwards, plus hands-on setup of the OSM Plugin and MCP
-            server in your AI tools with every future update. You’ll also get
-            early access to Levain and personal fine-tuned models as they roll
-            out.
-          </p>
+        </div>
+        <ol className="value-stack">
+          {[
+            [
+              "01",
+              "60-minute onboarding & business map",
+              "We map how your business runs, where your data and context live and leave with a shared roadmap.",
+              "Included",
+            ],
+            [
+              "02",
+              "90-minute 1:1 working sessions",
+              "Hands-on architecture, software, AI agent workflows and testing directly in your own tools and accounts.",
+              "Included",
+            ],
+            [
+              "03",
+              "Direct private communication",
+              "Message me or send a quick screen recording between sessions. I reply personally within one working day, Monday to Friday.",
+              "Included",
+            ],
+            [
+              "04",
+              "Your AI Operating Model & starter",
+              "A documented data and context architecture, memory buckets and reusable agent rules built in your own accounts that you own and keep.",
+              "Included",
+              library + "/the-method/",
+            ],
+            [
+              "05",
+              "OSM Plugin & MCP server setup",
+              "Installed and configured in your AI tools and agent workflows, including every future update to The Onlinesourdough Method.",
+              "Included",
+              library + "/guide/osm-setup-guide/",
+            ],
+            [
+              "06",
+              "Full access to Starters",
+              "Every guide, setup, workflow and template at starters.onlinesourdough.com throughout our work and for 30 days afterwards.",
+              "Included",
+              library + "/",
+            ],
+            [
+              "07",
+              "Levain workspace",
+              "Early access to the AI-native workspace uniting your Collaboration, Agent and Context layers for your team, clients and AI agents.",
+              "Early access",
+            ],
+            [
+              "08",
+              "Personal fine-tuned models",
+              "Early access to private AI models tuned to your voice, standards and judgement, hosted on dedicated hardware.",
+              "Early access",
+            ],
+          ].map(([num, title, description, status, href]) => (
+            <li
+              key={num}
+              className={status === "Early access" ? "is-upcoming" : undefined}
+            >
+              <span className="stack-num" aria-hidden="true">
+                {num}
+              </span>
+              <div className="stack-body">
+                <h3>
+                  {href ? (
+                    <a href={href}>
+                      {title} <Chevron />
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                <p>{description}</p>
+              </div>
+              <span
+                className={
+                  status === "Early access"
+                    ? "stack-tag is-upcoming"
+                    : "stack-tag"
+                }
+              >
+                {status}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div className="value-stack-foot">
           <a className="text-link" href={library + "/"}>
             Browse Starters <Chevron />
           </a>
         </div>
-        <ul className="guide-list">
-          {[
-            [
-              "notebook",
-              "Map your business",
-              "What you sell and how you deliver it",
-              "onlinesourdough-method/map-your-business",
-            ],
-            [
-              "laptop",
-              "OSM Plugin & MCP server",
-              "Installed in your AI tools with all future updates",
-              "in-practice/osm-setup-guide",
-            ],
-            [
-              "loom",
-              "Keep it useful",
-              "Review the decisions your agent relies on",
-              "onlinesourdough-method/keep-it-current",
-            ],
-            [
-              "levain",
-              "Levain",
-              "One workspace for your team, clients and AI agents",
-            ],
-            [
-              "personal-model",
-              "Personal fine-tuned models",
-              "Models tuned to your style and judgement, hosted on my hardware",
-            ],
-          ].map(([icon, title, description, path]) => {
-            const content = (
-              <>
-                <img
-                  src={"/assets/bakery/" + icon + ".png"}
-                  alt=""
-                  width="58"
-                  height="44"
-                  loading="lazy"
-                />
-                <span>
-                  {!path && <span className="period upcoming">Upcoming early access</span>}
-                  <b>{title}</b>
-                  <small>{description}</small>
-                </span>
-              </>
-            );
-            return (
-              <li key={icon}>
-                {path ? (
-                  <a href={library + "/collection/" + path + "/"}>
-                    {content}
-                    <Chevron />
-                  </a>
-                ) : (
-                  <div>{content}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
       </section>
     </>
   );

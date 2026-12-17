@@ -58,9 +58,9 @@ export function LandingPage() {
                 </span>
               </span>
               <span className={active === 1 ? "line active" : "line"}>
-                Rent the AI oven.{" "}
+                Rent the oven.{" "}
                 <span className="finish">
-                  Own your <em>starter.</em>
+                  Own the <em>starter.</em>
                 </span>
               </span>
               <span className={active === 2 ? "line active" : "line"}>
@@ -70,9 +70,9 @@ export function LandingPage() {
                 </span>
               </span>
               <span className={active === 3 ? "line active" : "line"}>
-                Keep things simple{" "}
+                Build a business{" "}
                 <span className="finish">
-                  with <em>tools you own.</em>
+                  you <em>love running.</em>
                 </span>
               </span>
             </span>
@@ -93,8 +93,8 @@ export function LandingPage() {
           </a>
         </div>
         <p className="lede">
-          Welcome to my online bakery. I help founders and small teams use AI
-          without explaining their business from scratch every Monday.
+          Welcome to my online bakery. I help founders and small teams turn what
+          they know about their business into leverage they own.
         </p>
         <div className="actions">
           <a className="btn" href="/fermentary/">

@@ -12,9 +12,12 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("<h1>The Fermentary</h1>");
     expect(html).toContain("Private <em>communication</em>");
     expect(html).toContain("one working day, Monday to Friday");
-    expect(html).toContain("Available now");
+    expect(html).toContain("Available with every plan");
     expect(html).toContain("What we work on");
-    expect(html.match(/Upcoming early access/g)).toHaveLength(2);
+    expect(html.match(/class="stack-tag is-upcoming"/g)).toHaveLength(2);
+    expect(html.match(/class="stack-num"/g)).toHaveLength(8);
+    expect(html).toContain("OSM Plugin &amp; MCP server setup");
+    expect(html).toContain("Full access to Starters");
     expect(html).toContain('alt="Loom" title="Loom"');
     expect(html).not.toContain("GrokBot");
     expect(html).toContain("Browse Starters");
@@ -41,14 +44,8 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("No minimum term");
     expect(html).toContain("What does it <em>cost?</em>");
     expect(html).toContain("What about Levain and personal fine-tuned models?");
-    for (const icon of [
-      "notebook",
-      "laptop",
-      "loom",
-      "levain",
-      "personal-model",
-    ])
-      expect(html).toContain(`src="/assets/bakery/${icon}.png"`);
+    expect(html).toContain("Levain workspace");
+    expect(html).toContain("Personal fine-tuned models");
     expect(html).not.toContain("macro.com");
     expect(html).not.toContain("Open the Notion brochure");
   });
@@ -69,7 +66,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
 
   it("shows all three workbench steps, architecture layers and Starters links", () => {
     const html = renderToStaticMarkup(<FermentaryPage />);
-    expect(html).toContain("Map your business");
+    expect(html).toContain("Our first session");
     expect(html).toContain("Build together");
     expect(html).toContain("Run it on your own");
     expect(html.match(/class="step-viz"/g)).toHaveLength(3);
@@ -78,17 +75,15 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toMatch(/Collaboration Layer.*Agent Layer.*Context Layer/);
     expect(html).not.toContain("step-02-");
     expect(html).not.toContain("/assets/architecture/");
-    expect(html).toContain("Our first session");
     expect(html).toContain(
-      'href="https://starters.onlinesourdough.com/collection/onlinesourdough-method/map-your-business/"',
+      'href="https://starters.onlinesourdough.com/the-method/"',
     );
     expect(html).toContain("See my own architecture");
     expect(html).toContain(
       'href="https://starters.onlinesourdough.com/architecture/"',
     );
-    expect(html).toContain("Keep it useful");
     expect(html).toContain(
-      'href="https://starters.onlinesourdough.com/collection/onlinesourdough-method/keep-it-current/"',
+      'href="https://starters.onlinesourdough.com/guide/osm-setup-guide/"',
     );
   });
 
