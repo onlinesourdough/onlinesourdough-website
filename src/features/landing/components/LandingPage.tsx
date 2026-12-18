@@ -149,9 +149,9 @@ export function LandingPage() {
             </p>
             <p>
               <strong>Context</strong> is the meaning, relationships and rules
-              wrapped around that data. Your system can show a client, their
-              last project and two weeks of silence. Context is knowing they are
-              a long-term partner, what good work looks like to them, who signs
+              wrapped around it. Your system can show a client, their last
+              project and two weeks of silence. Context is knowing they are a
+              long-term partner, what good work looks like to them, who signs
               off and why you paused last month. It enriches your data and
               turns raw facts into real understanding.
             </p>

@@ -34,7 +34,7 @@ That made me realize the knowledge inside a business works the exact same way. I
 
 Data is the raw facts your business creates every day: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
 
-Context is the meaning, relationships and rules wrapped around that data. Your system can show a client, their last project and two weeks of silence. Context is knowing they are a long-term partner, what good work looks like to them, who signs off and why you paused last month. It enriches your data and turns raw facts into real understanding.
+Context is the meaning, relationships and rules wrapped around it. Your system can show a client, their last project and two weeks of silence. Context is knowing they are a long-term partner, what good work looks like to them, who signs off and why you paused last month. It enriches your data and turns raw facts into real understanding.
 
 Mix your data and context together and you have your online sourdough starter. Keep feeding it with what you learn from each project and it stays alive. Every new colleague, piece of software and AI agent can work from the same understanding instead of having to guess.
 
