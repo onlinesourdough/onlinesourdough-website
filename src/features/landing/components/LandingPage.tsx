@@ -108,7 +108,7 @@ export function LandingPage() {
             <p>
               At home, my girlfriend bakes sourdough bread. Being as curious as
               I am, I started asking her how it actually works. What is a
-              sourdough starter? How do you bake loaves this good?
+              sourdough starter? How do you get bakes this good?
             </p>
             <p>
               For Christmas I bought her a new cast-iron pot in a nice green
