@@ -137,8 +137,8 @@ export function LandingPage() {
               If you forget about it, it dies.
             </p>
             <p>
-              That made me realize a business works the exact same way. Your
-              business has two ingredients too:{" "}
+              That made me realize the knowledge inside a business works the
+              exact same way. It starts with two ingredients too:{" "}
               <strong>data and context.</strong>
             </p>
             <p>
