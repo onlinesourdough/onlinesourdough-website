@@ -108,7 +108,7 @@ Around the same time, I was running Organic Universe, an online shop with my fri
 
 In 2023 I joined the IT team at MAKEEN Energy. I could follow a data source all the way back to its origin and still have to ask someone what it meant and what its context was.
 
-An agent could find the order for a phone case. Where would it find our agreement? Would it know if it still applied? That’s when it clicked for me: the hard part is never the data or the tools. It’s the context that only lives in people’s heads.
+Think about that phone case order. A computer can easily find the order, the date and the price. That’s just data. But how would it know about our recycling deal with MAKEEN Energy, or whether that deal was still active? That only lived in our heads. That’s when it clicked for me: the hard part is never the data or the tools. It’s the context that only lives in people’s heads.
 
 I believe the small businesses that get their valuable data and context in order now are the ones that will thrive in what’s coming next. You already know so much about your business. I want to help you put that knowledge to work.
 

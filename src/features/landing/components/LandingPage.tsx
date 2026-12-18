@@ -349,10 +349,12 @@ export function LandingPage() {
               someone what it meant and what its context was.
             </p>
             <p>
-              An agent could find the order for a phone case. Where would it
-              find our agreement? Would it know if it still applied? That’s
-              when it clicked for me: the hard part is never the data or the
-              tools. It’s the context that only lives in people’s heads.
+              Think about that phone case order. A computer can easily find the
+              order, the date and the price. That’s just data. But how would it
+              know about our recycling deal with MAKEEN Energy, or whether that
+              deal was still active? That only lived in our heads. That’s when
+              it clicked for me: the hard part is never the data or the tools.
+              It’s the context that only lives in people’s heads.
             </p>
             <p>
               I believe the small businesses that get their valuable data and
