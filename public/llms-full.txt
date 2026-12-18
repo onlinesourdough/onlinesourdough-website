@@ -62,7 +62,7 @@ I share my rough ideas with Loom, my day-to-day AI agent. We plan the week toget
 
 I use my starter and my own models for research and video editing. For me, the future is owning your setup, keeping sensitive data private and tuning models to how you work.
 
-[Included in The Fermentary](https://onlinesourdough.com/fermentary/#resources)
+[Included in The Fermentary](https://onlinesourdough.com/fermentary/#early-access)
 
 ## How would you use your starter?
 
@@ -144,7 +144,7 @@ We work 1:1 to turn what you know about running your business into your sourdoug
 
 [How we work](https://onlinesourdough.com/fermentary/#plan)
 
-[Communication](https://onlinesourdough.com/fermentary/#included)
+[Communication](https://onlinesourdough.com/fermentary/#communication)
 
 [Operating Model](https://onlinesourdough.com/fermentary/#model)
 
@@ -152,7 +152,7 @@ We work 1:1 to turn what you know about running your business into your sourdoug
 
 [Early access](https://onlinesourdough.com/fermentary/#early-access)
 
-[Included](https://onlinesourdough.com/fermentary/#resources)
+[Included](https://onlinesourdough.com/fermentary/#included)
 
 [Pricing](https://onlinesourdough.com/fermentary/#investment)
 
@@ -280,50 +280,33 @@ Because your data and context architecture is already structured and owned by yo
 
 ## Included with every plan
 
-Every tier gives you the same setup, architecture, tools and access. You only choose how fast your monthly build loop runs.
+You get the same architecture, OSM setup, Starters access and early releases on every plan. The only difference is how many working sessions we sit down for each month.
 
-When you start
-Included once up front on every plan
+Working together
+Only the number of 90-minute sessions changes with your plan
 
 ### 60-minute onboarding & business map
 
 Map how your business runs, locate your data and context and agree on a shared roadmap.
 
-First month
-
-### [OSM Plugin installation & updates](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
-
-Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.
-
-### OSM MCP server setup
-
-Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.
-
-Your monthly build loop
-Repeats each month at the pace you choose
+When we start
 
 ### 90-minute 1:1 working sessions
 
 Hands-on architecture, agentic workflows and live building directly in your own accounts.
 
-1× / 2× / 4× monthly
+1, 2 or 4 / month
 
 ### Direct 1:1 communication
 
 Notes or screen recordings between sessions, with a personal reply within one working day.
 
-Ongoing
-
 ### Shared Fermentary learning room
 
 Exchange setups, agent patterns and real lessons openly with the other founders in the room.
 
-### Agentic systems & custom workflows
-
-Turn recurring deliverables into repeatable agent workflows with clear human approval gates.
-
-Included on every tier
-Yours regardless of how many sessions you pick
+What we build & install together
+The same architecture and tooling on every plan
 
 ### Your data & context architecture
 
@@ -333,9 +316,24 @@ Business ontology, memory buckets and rules documenting how your company actuall
 
 One clear three-layer blueprint connecting people, software and AI agents across your company.
 
+### [OSM Plugin installation & updates](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
+
+Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.
+
+### OSM MCP server setup
+
+Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.
+
+### Agentic systems & custom workflows
+
+Turn recurring deliverables into repeatable agent workflows with clear human approval gates.
+
 ### Full documentation & handover notes
 
 Every architectural decision, schema and workflow documented so your team owns it completely.
+
+Access & early releases
+Included regardless of how many sessions you pick
 
 ### [Full access to Starters](https://starters.onlinesourdough.com/)
 
@@ -369,12 +367,10 @@ Early access
 
 ## What does it cost?
 
-We build together on every plan. Choose your monthly pace below. Each session lasts 90 minutes. You always get an extra 60-minute onboarding session when you start.
+We build together on every plan. Select how often we meet below. Each session lasts 90 minutes. You always get an extra 60-minute onboarding session when you start.
 
 $1,000
 6,800 DKK / month
-
-Steady pace
 
 ### 1 session / month
 
@@ -383,16 +379,12 @@ Steady pace. We build together once a month while you apply and test between ses
 $1,500
 10,300 DKK / month
 
-Most popular
-
 ### 2 sessions / month
 
 Balanced momentum. We build together every other week, review real results and ship faster.
 
 $2,300
 15,700 DKK / month
-
-High momentum
 
 ### 4 sessions / month
 
@@ -402,13 +394,13 @@ First month
 
 60-min onboarding + 2 × 90-min sessions (4 hrs)
 
-Monthly rhythm
+Each month after
 
-Biweekly loop: 2 build sessions + rapid between-call feedback
+2 × 90-min 1:1 sessions, direct channel & shared room
 
-Best fit
+Included
 
-Founders actively shipping workflows and building their starter fast.
+Same architecture, OSM setup, Starters & early access
 
 [Get started with 2 sessions / month](https://onlinesourdough.com/fermentary/#join)
 

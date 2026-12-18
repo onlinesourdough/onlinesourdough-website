@@ -240,7 +240,7 @@ export function LandingPage() {
                 editing. For me, the future is owning your setup, keeping
                 sensitive data private and tuning models to how you work.
               </p>
-              <a className="ink-link" href="/fermentary/#resources">
+              <a className="ink-link" href="/fermentary/#early-access">
                 Included in The Fermentary
               </a>
             </article>

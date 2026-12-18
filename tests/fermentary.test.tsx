@@ -21,13 +21,14 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html.match(/class="stack-num"/g)).toHaveLength(14);
     expect(html.match(/class="stack-group"/g)).toHaveLength(3);
     expect(html.match(/class="stack-tag is-upcoming"/g)).toHaveLength(2);
-    expect(html.match(/class="stack-tag is-loop"/g)).toHaveLength(2);
-    expect(html).toContain("When you start");
-    expect(html).toContain("Your monthly build loop");
-    expect(html).toContain("Included on every tier");
+    expect(html).toContain("Working together");
+    expect(html).toContain("What we build &amp; install together");
+    expect(html).toContain("Access &amp; early releases");
     expect(html).toContain("Under development");
     expect(html).toContain("Early access");
-    expect(html).toContain("First month");
+    expect(html).toContain("When we start");
+    expect(html).not.toContain("Most popular");
+    expect(html).not.toContain("#resources");
     expect(html).toContain("OSM Plugin installation &amp; updates");
     expect(html).toContain("OSM MCP server setup");
     expect(html).toContain("Full access to Starters");
@@ -63,7 +64,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("What does it <em>cost?</em>");
     expect(html).toContain('href="#join">Get started with 2 sessions / month');
     expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain("Biweekly loop");
+    expect(html).toContain("2 × 90-min 1:1 sessions, direct channel &amp; shared room");
     expect(html).toContain("What about Levain and personal fine-tuned models?");
     expect(html).toContain("Levain workspace");
     expect(html).toContain("Personal fine-tuned models");
@@ -77,11 +78,11 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     const topics = html.split('class="topics"')[1].split("</nav>")[0];
     const ids = [
       "plan",
-      "included",
+      "communication",
       "model",
       "osm",
       "early-access",
-      "resources",
+      "included",
       "investment",
     ];
     expect([...topics.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual(

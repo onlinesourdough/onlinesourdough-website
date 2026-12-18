@@ -8,26 +8,6 @@ import { MapScene, LayerScene, LoopScene } from "./scenes";
 import { CopyEmail } from "./copy-email";
 import "./fermentary.css";
 
-function LoopIcon() {
-  return (
-    <svg
-      className="loop-icon"
-      viewBox="0 0 16 16"
-      width="12"
-      height="12"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M13.2 8a5.2 5.2 0 1 1-1.3-3.4" />
-      <path d="M13.2 2.8v2.7h-2.7" />
-    </svg>
-  );
-}
-
 const steps = [
   [
     MapScene,
@@ -51,84 +31,74 @@ const steps = [
 
 const stackGroups = [
   {
-    id: "start",
-    heading: "When you start",
-    note: "Included once up front on every plan",
+    id: "collaboration",
+    heading: "Working together",
+    note: "Only the number of 90-minute sessions changes with your plan",
     items: [
       {
         num: "01",
         title: "60-minute onboarding & business map",
         description:
           "Map how your business runs, locate your data and context and agree on a shared roadmap.",
-        badge: "First month",
+        badge: "When we start",
       },
       {
         num: "02",
+        title: "90-minute 1:1 working sessions",
+        description:
+          "Hands-on architecture, agentic workflows and live building directly in your own accounts.",
+        badge: "1, 2 or 4 / month",
+      },
+      {
+        num: "03",
+        title: "Direct 1:1 communication",
+        description:
+          "Notes or screen recordings between sessions, with a personal reply within one working day.",
+      },
+      {
+        num: "04",
+        title: "Shared Fermentary learning room",
+        description:
+          "Exchange setups, agent patterns and real lessons openly with the other founders in the room.",
+      },
+    ],
+  },
+  {
+    id: "foundation",
+    heading: "What we build & install together",
+    note: "The same architecture and tooling on every plan",
+    items: [
+      {
+        num: "05",
+        title: "Your data & context architecture",
+        description:
+          "Business ontology, memory buckets and rules documenting how your company actually runs.",
+      },
+      {
+        num: "06",
+        title: "Your Business Operating Model",
+        description:
+          "One clear three-layer blueprint connecting people, software and AI agents across your company.",
+        href: library + "/the-method/",
+      },
+      {
+        num: "07",
         title: "OSM Plugin installation & updates",
         description:
           "Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.",
         href: library + "/guide/osm-setup-guide/",
       },
       {
-        num: "03",
+        num: "08",
         title: "OSM MCP server setup",
         description:
           "Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.",
       },
-    ],
-  },
-  {
-    id: "loop",
-    heading: "Your monthly build loop",
-    note: "Repeats each month at the pace you choose",
-    items: [
       {
-        num: "04",
-        title: "90-minute 1:1 working sessions",
-        description:
-          "Hands-on architecture, agentic workflows and live building directly in your own accounts.",
-        badge: "1× / 2× / 4× monthly",
-        loop: true,
-      },
-      {
-        num: "05",
-        title: "Direct 1:1 communication",
-        description:
-          "Notes or screen recordings between sessions, with a personal reply within one working day.",
-        badge: "Ongoing",
-        loop: true,
-      },
-      {
-        num: "06",
-        title: "Shared Fermentary learning room",
-        description:
-          "Exchange setups, agent patterns and real lessons openly with the other founders in the room.",
-      },
-      {
-        num: "07",
+        num: "09",
         title: "Agentic systems & custom workflows",
         description:
           "Turn recurring deliverables into repeatable agent workflows with clear human approval gates.",
-      },
-    ],
-  },
-  {
-    id: "always",
-    heading: "Included on every tier",
-    note: "Yours regardless of how many sessions you pick",
-    items: [
-      {
-        num: "08",
-        title: "Your data & context architecture",
-        description:
-          "Business ontology, memory buckets and rules documenting how your company actually runs.",
-      },
-      {
-        num: "09",
-        title: "Your Business Operating Model",
-        description:
-          "One clear three-layer blueprint connecting people, software and AI agents across your company.",
-        href: library + "/the-method/",
       },
       {
         num: "10",
@@ -136,6 +106,13 @@ const stackGroups = [
         description:
           "Every architectural decision, schema and workflow documented so your team owns it completely.",
       },
+    ],
+  },
+  {
+    id: "access",
+    heading: "Access & early releases",
+    note: "Included regardless of how many sessions you pick",
+    items: [
       {
         num: "11",
         title: "Full access to Starters",
@@ -175,30 +152,27 @@ const stackGroups = [
   },
 ];
 
-const tierRhythm = {
+const tierDetails = {
   "1-per-month": {
-    tag: "Steady pace",
     firstMonth: "60-min onboarding + 1 × 90-min session (2.5 hrs)",
-    loop: "Monthly loop: 1 build session + ongoing async reviews",
-    bestFor: "Solo founders making steady architectural upgrades month by month.",
+    monthly: "1 × 90-min 1:1 session, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
   },
   "2-per-month": {
-    tag: "Most popular",
     firstMonth: "60-min onboarding + 2 × 90-min sessions (4 hrs)",
-    loop: "Biweekly loop: 2 build sessions + rapid between-call feedback",
-    bestFor: "Founders actively shipping workflows and building their starter fast.",
+    monthly: "2 × 90-min 1:1 sessions, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
   },
   "4-per-month": {
-    tag: "High momentum",
     firstMonth: "60-min onboarding + 4 × 90-min sessions (7 hrs)",
-    loop: "Weekly loop: 4 build sessions + close team rollout support",
-    bestFor: "Small teams rolling out shared systems and iterating every week.",
+    monthly: "4 × 90-min 1:1 sessions, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
   },
 };
 
 function WorkingTogether() {
   return (
-    <section id="included" className="pair">
+    <section id="communication" className="pair">
       <div>
         <span className="period">Between sessions</span>
         <h2>
@@ -380,14 +354,15 @@ function ArchitectureAndStack() {
           </p>
         </div>
       </section>
-      <section className="value-stack-section" id="resources">
+      <section className="value-stack-section" id="included">
         <div className="section-lead">
           <h2>
             Included with <em>every plan</em>
           </h2>
           <p>
-            Every tier gives you the same setup, architecture, tools and access.
-            You only choose how fast your monthly build loop runs.
+            You get the same architecture, OSM setup, Starters access and early
+            releases on every plan. The only difference is how many working
+            sessions we sit down for each month.
           </p>
         </div>
         <div className="value-stack-shell">
@@ -405,7 +380,6 @@ function ArchitectureAndStack() {
                     description,
                     badge,
                     upcoming,
-                    loop,
                     href,
                     subitems,
                   }) => (
@@ -441,14 +415,9 @@ function ArchitectureAndStack() {
                       {badge && (
                         <span
                           className={
-                            upcoming
-                              ? "stack-tag is-upcoming"
-                              : loop
-                                ? "stack-tag is-loop"
-                                : "stack-tag"
+                            upcoming ? "stack-tag is-upcoming" : "stack-tag"
                           }
                         >
-                          {loop && <LoopIcon />}
                           {badge}
                         </span>
                       )}
@@ -473,7 +442,7 @@ function PricingSection() {
   const [selectedId, setSelectedId] = useState("2-per-month");
   const selectedTier =
     offer.tiers.find((t) => t.id === selectedId) ?? offer.tiers[1];
-  const rhythm = tierRhythm[selectedTier.id];
+  const detail = tierDetails[selectedTier.id];
 
   return (
     <section id="investment">
@@ -482,14 +451,13 @@ function PricingSection() {
           What does it <em>cost?</em>
         </h2>
         <p>
-          We build together on every plan. Choose your monthly pace below. Each
+          We build together on every plan. Select how often we meet below. Each
           session lasts {offer.practicalTerms[0].detail}
         </p>
       </div>
       <ul className="prices" role="list">
         {offer.tiers.map((t) => {
           const isSelected = t.id === selectedTier.id;
-          const meta = tierRhythm[t.id];
           return (
             <li key={t.id} className={isSelected ? "featured" : ""}>
               <button
@@ -499,13 +467,8 @@ function PricingSection() {
                 onClick={() => setSelectedId(t.id)}
               >
                 <div className="price-top">
-                  <div>
-                    <strong>{t.usd}</strong>
-                    <small>{t.dkk} / month</small>
-                  </div>
-                  <span className={isSelected ? "tier-badge is-active" : "tier-badge"}>
-                    {meta.tag}
-                  </span>
+                  <strong>{t.usd}</strong>
+                  <small>{t.dkk} / month</small>
                 </div>
                 <div className="price-copy">
                   <h3>{t.label}</h3>
@@ -519,18 +482,15 @@ function PricingSection() {
       <div className="pace-preview" aria-live="polite">
         <div>
           <span className="period">First month</span>
-          <p>{rhythm.firstMonth}</p>
+          <p>{detail.firstMonth}</p>
         </div>
         <div>
-          <span className="period">Monthly rhythm</span>
-          <p className="loop-line">
-            <LoopIcon />
-            <span>{rhythm.loop}</span>
-          </p>
+          <span className="period">Each month after</span>
+          <p>{detail.monthly}</p>
         </div>
         <div>
-          <span className="period">Best fit</span>
-          <p>{rhythm.bestFor}</p>
+          <span className="period">Included</span>
+          <p>{detail.included}</p>
         </div>
       </div>
       <div className="investment-cta">
@@ -593,11 +553,11 @@ export function FermentaryPage() {
         </div>
         <nav className="topics" aria-label="Explore the collaboration">
           <a href="#plan">How we work</a>
-          <a href="#included">Communication</a>
+          <a href="#communication">Communication</a>
           <a href="#model">Operating Model</a>
           <a href="#osm">OSM &amp; MCP</a>
           <a href="#early-access">Early access</a>
-          <a href="#resources">Included</a>
+          <a href="#included">Included</a>
           <a href="#investment">Pricing</a>
         </nav>
       </section>

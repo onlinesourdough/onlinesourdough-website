@@ -368,7 +368,6 @@ main.fermentary > section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   padding: 3px 9px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
@@ -378,20 +377,7 @@ main.fermentary > section {
   white-space: nowrap;
   margin-top: 1px;
 }
-.fermentary .loop-icon {
-  flex: none;
-  color: var(--accent-ink);
-}
-.fermentary .pace-preview .loop-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-.fermentary .pace-preview .loop-line .loop-icon {
-  margin-top: 4px;
-}
-.fermentary .stack-tag.is-upcoming,
-.fermentary .stack-tag.is-loop {
+.fermentary .stack-tag.is-upcoming {
   border-color: var(--line-strong);
   color: var(--accent-ink);
 }
@@ -454,23 +440,7 @@ main.fermentary > section {
   cursor: pointer;
 }
 .fermentary .prices .price-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-.fermentary .prices .tier-badge {
-  padding: 3px 9px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--line);
-  background: var(--glass);
-  font: 500 11px/1.3 var(--mono);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.fermentary .prices .tier-badge.is-active {
-  border-color: var(--accent-ink);
-  color: var(--accent-ink);
+  display: block;
 }
 .fermentary .prices h3 {
   margin: 0;
