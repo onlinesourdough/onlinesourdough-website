@@ -104,7 +104,7 @@ Technology has changed what it takes to run a company. A small team with the rig
 
 I learned a lot of this the practical way. Back in 2020 I started in customer support at Deco Group. I kept asking questions about clumsy processes until a great boss gave me a chance to move into the IT team. Working on webshops and internal business systems was where I first saw how a company actually runs on software.
 
-Around the same time, I was running Organic Universe, an online shop with my friend Victor. We sold phone cases and had a deal with MAKEEN Energy so people could send their old cases back for recycling.
+Around the same time, I was running Organic Universe, an online shop with my friend Victor. The idea was everyday products made more responsibly, starting with phone cases, and we had a deal with MAKEEN Energy so customers could send their old cases back to be recycled.
 
 In 2023 I joined the IT team at MAKEEN Energy. I could follow a data source all the way back to its origin and still have to ask someone what it meant and what its context was.
 

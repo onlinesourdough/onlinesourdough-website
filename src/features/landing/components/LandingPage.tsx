@@ -338,9 +338,10 @@ export function LandingPage() {
             </p>
             <p>
               Around the same time, I was running Organic Universe, an online
-              shop with my friend Victor. We sold phone cases and had a deal
-              with MAKEEN Energy so people could send their old cases back for
-              recycling.
+              shop with my friend Victor. The idea was everyday products made
+              more responsibly, starting with phone cases, and we had a deal
+              with MAKEEN Energy so customers could send their old cases back to
+              be recycled.
             </p>
             <p>
               In 2023 I joined the IT team at MAKEEN Energy. I could follow a
