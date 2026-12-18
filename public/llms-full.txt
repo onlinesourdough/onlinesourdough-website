@@ -60,7 +60,7 @@ I share my rough ideas with Loom, my day-to-day AI agent. We plan the week toget
 
 ### Owning my personal models
 
-I use my starter and my own models for research and video editing. For me, the future is owning your setup, keeping sensitive data private and tuning models to how you work.
+I use my starter and personal models for research and video editing. For me, the future is owning your intelligence instead of renting it, keeping data private and tuning models to how you work.
 
 [Included in The Fermentary](https://onlinesourdough.com/fermentary/#early-access)
 

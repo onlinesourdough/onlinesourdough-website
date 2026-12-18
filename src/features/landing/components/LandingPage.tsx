@@ -236,9 +236,10 @@ export function LandingPage() {
               />
               <h3>Owning my personal models</h3>
               <p>
-                I use my starter and my own models for research and video
-                editing. For me, the future is owning your setup, keeping
-                sensitive data private and tuning models to how you work.
+                I use my starter and personal models for research and video
+                editing. For me, the future is owning your intelligence instead
+                of renting it, keeping data private and tuning models to how you
+                work.
               </p>
               <a className="ink-link" href="/fermentary/#early-access">
                 Included in The Fermentary
