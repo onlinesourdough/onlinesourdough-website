@@ -286,8 +286,10 @@ export function LandingPage() {
           <article className="personal-letter" id="letter">
             <h2>What a time to run a small business.</h2>
             <p>
-              In 2022 I wanted to build a big IT consultancy. These days I’m
-              much more curious about how much you can do on your own.
+              In 2022 I wanted to build a big IT consultancy. Somewhere along
+              the way I realized I didn’t want to grow by hiring a big team and
+              chasing more projects. I keep my Sundays screen-free and want a
+              lean business built around my family, not the other way around.
             </p>
             <p>
               Technology has changed what it takes to run a company. A small
@@ -308,7 +310,9 @@ export function LandingPage() {
             </p>
             <p>
               An agent could find the order for a phone case. Where would it
-              find our agreement? Would it know if it still applied?
+              find our agreement? Would it know if it still applied? That’s
+              when it clicked for me: the hard part is never the data or the
+              tools. It’s the context that only lives in people’s heads.
             </p>
             <p>
               I believe the small businesses that get their valuable data and
