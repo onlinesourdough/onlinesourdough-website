@@ -113,7 +113,7 @@ export function LandingPage() {
             <p>
               For Christmas I bought her a new cast-iron pot in a nice green
               color because her old one is worn out (shhh, don’t tell her, it’s
-              not the 24th yet).
+              not the 24th yet as I’m writing this).
             </p>
             <figure className="method-photo">
               <img
