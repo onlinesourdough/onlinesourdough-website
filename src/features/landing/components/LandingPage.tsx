@@ -115,6 +115,18 @@ export function LandingPage() {
               color because her old one is worn out (shhh, don’t tell her, it’s
               not the 24th yet).
             </p>
+            <figure className="method-photo">
+              <img
+                src="/assets/letters/sourdough-pots.webp"
+                alt="A brand-new green cast-iron pot beside the worn-out black one on an oak desk next to a laptop and leather notebook"
+                width="1280"
+                height="736"
+                loading="lazy"
+              />
+              <figcaption>
+                New green pot on the left. Worn-out veteran on the right.
+              </figcaption>
+            </figure>
             <p>
               She taught me it’s really simple. You start with two things:{" "}
               <strong>flour and water.</strong> Flour on its own is just dry

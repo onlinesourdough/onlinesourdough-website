@@ -25,6 +25,7 @@ const expectedFiles = [
   "apple-touch-icon.png",
   "assets/onlinesourdough-mark-large-pixel-v3.svg",
   "assets/gustav-natural-480.webp", "assets/gustav-natural-192.webp",
+  "assets/letters/sourdough-pots.webp",
   "assets/prep-light.webp", "assets/prep-dark.webp",
   "assets/counter-light.webp", "assets/counter-dark.webp",
   "assets/brand/gustav-g.svg",

@@ -639,7 +639,11 @@
   max-width: 432px;
   margin: clamp(36px, 5vw, 64px) auto 0;
 }
-.revision.editorial #about figcaption {
+.revision.editorial #method figure.method-photo {
+  margin: clamp(28px, 4vw, 44px) auto;
+}
+.revision.editorial #about figcaption,
+.revision.editorial #method figcaption {
   text-align: center;
 }
 .revision.editorial #about h2 {
