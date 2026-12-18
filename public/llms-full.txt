@@ -195,8 +195,9 @@ See how other founders structure their Context Layer, wire up agentic systems an
 How data & context flow
 
 Collaboration Layer
+Humans & agents
 
-Where people and agents plan, review and decide together.
+Where you plan, review drafts and make decisions together.
 
 Shared workspace
 
@@ -205,8 +206,9 @@ Projects & docs
 Reviews & approvals
 
 Agent Layer
+Work in the middle
 
-Where personal, custom and external agents execute the work.
+Personal, custom and external agents running tasks between context and people.
 
 Personal & custom agents
 
@@ -215,14 +217,18 @@ Skills & MCPs
 Cloud & local models
 
 Context Layer
+Your sourdough starter
 
-Your Business Operating Model: data, rules, ontology and memory.
+Structured data, business ontology, rules and memory you own.
 
 Structured data
 
-Decisions & rules
+Business ontology
+
+Rules & memory
 
 Connected systems
+CRM, email, docs, finance, code
 
 Inspired by Notion’s [A New Shape for Work](https://www.notion.com/a-new-shape-for-work) and [Talk Notion Ep. 31](https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s).
 
