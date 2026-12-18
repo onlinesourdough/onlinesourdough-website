@@ -59,7 +59,7 @@ describe("The bakery homepage", () => {
     expect(page).toContain("setting up our Wi-Fi router");
     expect(page).toContain("Apple products from the US");
     expect(page).toContain("300 DKK");
-    expect(page).toContain("raw facts your tools record");
+    expect(page).toContain("raw facts your business creates every day");
     expect(page).toContain("meaning, relationships and rules");
     expect(page).toContain("switch tomorrow and take everything with you");
     expect(page).toContain("Turn know-how into a new offer");

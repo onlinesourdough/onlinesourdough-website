@@ -142,10 +142,10 @@ export function LandingPage() {
               <strong>data and context.</strong>
             </p>
             <p>
-              <strong>Data</strong> is the raw facts your tools record: your
-              clients, past projects, emails, numbers and files. On its own,
-              data is like dry flour. It sits there, but it doesn’t explain
-              itself.
+              <strong>Data</strong> is the raw facts your business creates every
+              day: your clients, past projects, emails, numbers and files. On
+              its own, data is like dry flour. It sits there, but it doesn’t
+              explain itself.
             </p>
             <p>
               <strong>Context</strong> is the meaning, relationships and rules

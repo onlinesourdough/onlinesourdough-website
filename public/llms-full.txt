@@ -32,7 +32,7 @@ She taught me it’s really simple. You start with two things: flour and water. 
 
 That made me realize the knowledge inside a business works the exact same way. It starts with two ingredients too: data and context.
 
-Data is the raw facts your tools record: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
+Data is the raw facts your business creates every day: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
 
 Context is the meaning, relationships and rules wrapped around that data. Your system can show a client, their last project and two weeks of silence. Context is knowing they are a long-term partner, what good work looks like to them, who signs off and why you paused last month. It enriches your data and turns raw facts into real understanding.
 
