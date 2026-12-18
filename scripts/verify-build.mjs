@@ -163,7 +163,7 @@ const routes = [
 for (const [path, card, privatePage] of routes) {
   const html = await readFile(new URL(path + "index.html", distUrl), "utf8");
   const url = "https://onlinesourdough.com/" + (path === "fermentary/details/" ? "fermentary/brochure/" : path);
-  const image = "https://onlinesourdough.com/assets/share/" + card + ".png";
+  const image = "https://onlinesourdough.com/assets/share/" + card + ".png?v=20261218";
   if (!privatePage) publicUrls.add(url);
   const meta = (key) => {
     const tags = [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)];

@@ -7,12 +7,14 @@ const person = { "@id": "https://gustavonline.com/#person" };
 const publisher = { "@id": origin + "/#organization" };
 const site = { "@id": origin + "/#website" };
 
+const shareVersion = "20261218";
+
 export function pageMetadata(key: PageKey) {
   const page = pageSeo[key];
   const { title, description, alt } = page;
   const url = origin + page.path;
   const noindex = "noindex" in page && page.noindex;
-  const image = origin + "/assets/share/" + page.image + ".png";
+  const image = origin + "/assets/share/" + page.image + ".png?v=" + shareVersion;
   const imageId = { "@id": image + "#image" };
   const service = { "@id": origin + "/fermentary/#service" };
   const names = {
