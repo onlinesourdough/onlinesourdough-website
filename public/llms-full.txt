@@ -280,33 +280,16 @@ Because your data and context architecture is already structured and owned by yo
 
 ## Included with every plan
 
-Every tier gives you the same hands-on 1:1 collaboration, technical architecture work and full access to the method, tools and updates.
+Every tier gives you the same setup, architecture, tools and access. You only choose how fast your monthly build loop runs.
+
+When you start
+Included once up front on every plan
 
 ### 60-minute onboarding & business map
 
 Map how your business runs, locate your data and context and agree on a shared roadmap.
 
 First month
-
-### 90-minute 1:1 working sessions
-
-Hands-on architecture, agentic workflows and live building directly in your own accounts.
-
-### Direct 1:1 communication
-
-Notes or screen recordings between sessions, with a personal reply within one working day.
-
-### Shared Fermentary learning room
-
-Exchange setups, agent patterns and real lessons openly with the other founders in the room.
-
-### Your data & context architecture
-
-Business ontology, memory buckets and rules documenting how your company actually runs.
-
-### [Your Business Operating Model](https://starters.onlinesourdough.com/the-method/)
-
-One clear three-layer blueprint connecting people, software and AI agents across your company.
 
 ### [OSM Plugin installation & updates](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
 
@@ -316,9 +299,39 @@ Setup, Prime, Log and Dreaming routines installed in your stack, plus every futu
 
 Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.
 
+Your monthly build loop
+Repeats each month at the pace you choose
+
+### 90-minute 1:1 working sessions
+
+Hands-on architecture, agentic workflows and live building directly in your own accounts.
+
+1× / 2× / 4× monthly
+
+### Direct 1:1 communication
+
+Notes or screen recordings between sessions, with a personal reply within one working day.
+
+Ongoing
+
+### Shared Fermentary learning room
+
+Exchange setups, agent patterns and real lessons openly with the other founders in the room.
+
 ### Agentic systems & custom workflows
 
 Turn recurring deliverables into repeatable agent workflows with clear human approval gates.
+
+Included on every tier
+Yours regardless of how many sessions you pick
+
+### Your data & context architecture
+
+Business ontology, memory buckets and rules documenting how your company actually runs.
+
+### [Your Business Operating Model](https://starters.onlinesourdough.com/the-method/)
+
+One clear three-layer blueprint connecting people, software and AI agents across your company.
 
 ### Full documentation & handover notes
 
@@ -356,30 +369,48 @@ Early access
 
 ## What does it cost?
 
-Choose how often we sit down together. Each session lasts 90 minutes. You always get an extra 60-minute onboarding session when you start.
+We build together on every plan. Choose your monthly pace below. Each session lasts 90 minutes. You always get an extra 60-minute onboarding session when you start.
+
+$1,000
+6,800 DKK / month
+
+Steady pace
 
 ### 1 session / month
 
-You do the building. We work through the part you’re stuck on.
+Steady pace. We build together once a month while you apply and test between sessions.
 
-$1,000
-6,800 DKK
+$1,500
+10,300 DKK / month
+
+Most popular
 
 ### 2 sessions / month
 
-We build together, then review what happened when you tried it.
+Balanced momentum. We build together every other week, review real results and ship faster.
 
-$1,500
-10,300 DKK
+$2,300
+15,700 DKK / month
+
+High momentum
 
 ### 4 sessions / month
 
-We meet most weeks to build, test and bring your team into the work.
+Weekly cadence. We build together most weeks for rapid iteration and team rollout.
 
-$2,300
-15,700 DKK
+First month
 
-[Get started](https://onlinesourdough.com/fermentary/#join)
+60-min onboarding + 2 × 90-min sessions (4 hrs)
+
+Monthly rhythm
+
+Biweekly loop: 2 build sessions + rapid between-call feedback
+
+Best fit
+
+Founders actively shipping workflows and building their starter fast.
+
+[Get started with 2 sessions / month](https://onlinesourdough.com/fermentary/#join)
 
 No minimum term. Prices exclude VAT. You pay separately for AI usage and hosting on your own accounts, and I share partner perks where available.
 

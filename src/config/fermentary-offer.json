@@ -11,7 +11,7 @@
       "usd": "$1,000",
       "dkk": "6,800 DKK",
       "cadence": "/month",
-      "summary": "You do the building. We work through the part you’re stuck on.",
+      "summary": "Steady pace. We build together once a month while you apply and test between sessions.",
       "featured": false
     },
     {
@@ -20,7 +20,7 @@
       "usd": "$1,500",
       "dkk": "10,300 DKK",
       "cadence": "/month",
-      "summary": "We build together, then review what happened when you tried it.",
+      "summary": "Balanced momentum. We build together every other week, review real results and ship faster.",
       "featured": true
     },
     {
@@ -29,7 +29,7 @@
       "usd": "$2,300",
       "dkk": "15,700 DKK",
       "cadence": "/month",
-      "summary": "We meet most weeks to build, test and bring your team into the work.",
+      "summary": "Weekly cadence. We build together most weeks for rapid iteration and team rollout.",
       "featured": false
     }
   ],

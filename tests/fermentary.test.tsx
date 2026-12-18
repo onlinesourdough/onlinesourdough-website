@@ -19,7 +19,12 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain("What we work on");
     expect(html).not.toContain("Available with every plan");
     expect(html.match(/class="stack-num"/g)).toHaveLength(14);
+    expect(html.match(/class="stack-group"/g)).toHaveLength(3);
     expect(html.match(/class="stack-tag is-upcoming"/g)).toHaveLength(2);
+    expect(html.match(/class="stack-tag is-loop"/g)).toHaveLength(2);
+    expect(html).toContain("When you start");
+    expect(html).toContain("Your monthly build loop");
+    expect(html).toContain("Included on every tier");
     expect(html).toContain("Under development");
     expect(html).toContain("Early access");
     expect(html).toContain("First month");
@@ -56,7 +61,9 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("How we <em>work</em>");
     expect(html).toContain("No minimum term");
     expect(html).toContain("What does it <em>cost?</em>");
-    expect(html).toContain('href="#join">Get started');
+    expect(html).toContain('href="#join">Get started with 2 sessions / month');
+    expect(html).toContain('aria-pressed="true"');
+    expect(html).toContain("Biweekly loop");
     expect(html).toContain("What about Levain and personal fine-tuned models?");
     expect(html).toContain("Levain workspace");
     expect(html).toContain("Personal fine-tuned models");
