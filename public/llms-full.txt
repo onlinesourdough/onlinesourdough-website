@@ -2,7 +2,7 @@ Source: https://onlinesourdough.com/
 
 # My business runs on a sourdough starter.
 
-Not the bread kind. An online starter for how your business actually works. Scroll down and I’ll show you.
+Not the bread kind. An online starter for how my business actually works. Scroll down and I’ll show you.
 
 [Show me](https://onlinesourdough.com/#about)
 
@@ -10,25 +10,29 @@ Not the bread kind. An online starter for how your business actually works. Scro
 
 ## Hey, I’m Gustav.
 
-I live in Denmark with my family. I’m a dad of two and I study IT architecture. When I was 12 or 13, I livestreamed Minecraft on Twitch and set up our Wi-Fi router so my friends could join my server. If my dad wasn’t home to help, there was always Google and YouTube.
+I live in Denmark with my family. I’m a dad of two and I study IT architecture.
 
-These days I’m curious about how far I can take my small business. I share what I try and what I learn along the way.
+My curiosity about computers started early. My dad traveled a lot for work and came home with new Apple products from the US. By 12 or 13, I was livestreaming Minecraft on Twitch and setting up our Wi-Fi router with IP addresses and port forwarding so my friends could join my server. If my dad wasn’t home to help, there was always Google and YouTube. Not long after, I built my first gaming PC.
 
-I recently drove two hours to pick up this 30-inch Apple Cinema Display for 300 kroner. It’s on my desk at the office now.
+That same curiosity is still with me. These days I’m curious about how far I can take my small business. I share what I try and what I learn along the way.
+
+I recently drove two hours to pick up this 30-inch Apple Cinema Display for 300 DKK. It’s on my desk at the office now.
 
 Very heavy. Worth the drive.
 
-## What is your sourdough starter?
+## Exactly what an online sourdough starter is
 
-At home, my girlfriend bakes sourdough. You start a sourdough starter with two simple things: flour and water.
+At home, my girlfriend bakes sourdough bread. Being as curious as I am, I started asking her how it actually works. What is a sourdough starter? How do you bake loaves this good?
 
-Once you mix flour and water together, it comes alive. You use part of it to bake and keep the rest for next time. To keep it alive, you have to keep feeding it. If you forget about it, it dies.
+For Christmas I bought her a new cast-iron pot in a nice green color because her old one is worn out (shhh, don’t tell her, it’s not the 24th yet).
 
-Watching her do that made me realize a business works the exact same way. Your business has two ingredients too: data and context.
+She taught me it’s really simple. You start with two things: flour and water. Flour on its own is just dry powder. Mix them together and it comes alive. You use part of it to bake and keep the rest for next time. To keep it alive, you have to keep feeding it. If you forget about it, it dies.
 
-Data is what happened. It’s there in your customer records, past projects, emails and files.
+That made me realize a business works the exact same way. Your business has two ingredients too: data and context.
 
-Context is how you actually run things. How do you decide what to charge? What does good work look like to your clients? Why did you change the way you work last month?
+Data is the raw facts your tools record: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
+
+Context is the meaning, relationships and rules wrapped around that data. Your system can show a client, their last project and two weeks of silence. Context is knowing they are a long-term partner, what good work looks like to them, who signs off and why you paused last month. It enriches your data and turns raw facts into real understanding.
 
 Mix your data and context together and you have your online sourdough starter. Keep feeding it with what you learn from each project and it stays alive. Every new colleague, piece of software and AI agent can work from the same understanding instead of having to guess.
 
@@ -96,7 +100,9 @@ In 2022 I wanted to build a big IT consultancy. Somewhere along the way I realiz
 
 Technology has changed what it takes to run a company. A small team with the right mix of people, software and agents can now build and deliver what used to take a large organization and a major project.
 
-Back in 2022, I was running Organic Universe, an online shop with my friend Victor. We sold phone cases and had a deal with MAKEEN Energy so people could send their old cases back for recycling.
+I learned a lot of this the practical way. Back in 2020 I started in customer support at Deco Group. I kept asking questions about clumsy processes until a great boss gave me a chance to move into the IT team. Working on webshops and internal business systems was where I first saw how a company actually runs on software.
+
+Around the same time, I was running Organic Universe, an online shop with my friend Victor. We sold phone cases and had a deal with MAKEEN Energy so people could send their old cases back for recycling.
 
 In 2023 I joined the IT team at MAKEEN Energy. I could follow a data source all the way back to its origin and still have to ask someone what it meant and what its context was.
 
@@ -104,7 +110,7 @@ An agent could find the order for a phone case. Where would it find our agreemen
 
 I believe the small businesses that get their valuable data and context in order now are the ones that will thrive in what’s coming next. You already know so much about your business. I want to help you put that knowledge to work.
 
-Gustav
+December 2026
 
 ## A letter every Monday.
 

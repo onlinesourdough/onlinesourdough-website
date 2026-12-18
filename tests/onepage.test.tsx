@@ -15,7 +15,7 @@ describe("The bakery homepage", () => {
     expect(hero).toContain('href="#about">Show me</a>');
     expect(hero).toContain('href="/fermentary/">Work with me</a>');
     expect(hero).toContain(
-      "Not the bread kind. An online starter for how your business actually works. Scroll down and I’ll show you.",
+      "Not the bread kind. An online starter for how my business actually works. Scroll down and I’ll show you.",
     );
     expect(hero).not.toMatch(/\bAI\b/);
     expect([...hero.matchAll(/class="line(?: active)?">(.+?) <span class="finish">(.+?) <em>(.+?)<\/em>/g)]
@@ -23,7 +23,7 @@ describe("The bakery homepage", () => {
       ["My business runs on", "a", "sourdough starter."],
     ]);
     const method = page.split('id="method"')[1].split("</section>")[0];
-    expect(method).toContain("What is your <em>sourdough starter?</em>");
+    expect(method).toContain("Exactly what an <em>online sourdough starter</em> is");
     expect(method.split("</p>").at(-1)).toContain("https://starters.onlinesourdough.com/the-method/");
     expect(method.split("</p>").at(-2)).toContain(
       "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
@@ -56,16 +56,19 @@ describe("The bakery homepage", () => {
     expect(page).toContain("One plan for me and Loom");
     expect(page).toContain("Owning my personal models");
     expect(page).toContain("Minecraft on Twitch");
-    expect(page).toContain("set up our Wi-Fi router");
-    expect(page).toContain("customer records, past projects, emails and files");
-    expect(page).toContain("How do you decide what to charge?");
+    expect(page).toContain("setting up our Wi-Fi router");
+    expect(page).toContain("Apple products from the US");
+    expect(page).toContain("300 DKK");
+    expect(page).toContain("raw facts your tools record");
+    expect(page).toContain("meaning, relationships and rules");
     expect(page).toContain("switch tomorrow and take everything with you");
     expect(page).toContain("Turn know-how into a new offer");
     expect(page).toContain("Build a leaner business");
     expect(page).toContain("Systematize recurring deliverables");
     expect(page).toContain("Work on your business, not in it");
+    expect(page).toContain("Deco Group");
     expect(page).toContain("MAKEEN Energy");
-    expect(page).toContain("Back in 2022, I was running Organic Universe");
+    expect(page).toContain("December 2026");
     expect(page).toContain("Coming soon on YouTube");
     expect(page).not.toContain("·");
     expect(page).not.toContain("Notion");

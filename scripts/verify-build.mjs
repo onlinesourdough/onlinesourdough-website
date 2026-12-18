@@ -97,9 +97,9 @@ const full = await readFile(new URL("llms-full.txt", distUrl), "utf8");
 for (const text of [
   "My business runs on a sourdough starter.",
   "Not the bread kind.",
-  "An online starter for how your business actually works.",
+  "An online starter for how my business actually works.",
   "Starters",
-  "What is your sourdough starter?",
+  "Exactly what an online sourdough starter is",
 ]) {
   assertIncludes(prerender.get("index.html"), text);
   assertIncludes(full, text);

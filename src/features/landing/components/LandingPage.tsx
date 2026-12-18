@@ -48,7 +48,7 @@ export function LandingPage() {
           </a>
         </div>
         <p className="lede">
-          Not the bread kind. An online starter for how your business actually
+          Not the bread kind. An online starter for how my business actually
           works. Scroll down and I’ll show you.
         </p>
         <div className="actions">
@@ -68,19 +68,25 @@ export function LandingPage() {
             </h2>
             <p>
               I live in Denmark with my family. I’m a dad of two and I study IT
-              architecture. When I was 12 or 13, I livestreamed Minecraft on
-              Twitch and set up our Wi-Fi router so my friends could join my
-              server. If my dad wasn’t home to help, there was always Google
-              and YouTube.
+              architecture.
             </p>
             <p>
-              These days I’m curious about{" "}
+              My curiosity about computers started early. My dad traveled a lot
+              for work and came home with new Apple products from the US. By 12
+              or 13, I was livestreaming Minecraft on Twitch and setting up our
+              Wi-Fi router with IP addresses and port forwarding so my friends
+              could join my server. If my dad wasn’t home to help, there was
+              always Google and YouTube. Not long after, I built my first gaming
+              PC.
+            </p>
+            <p>
+              That same curiosity is still with me. These days I’m curious about{" "}
               <strong>how far I can take my small business.</strong> I share
               what I try and what I learn along the way.
             </p>
             <p>
               I recently drove two hours to pick up this 30-inch Apple Cinema
-              Display for 300 kroner. It’s on my desk at the office now.
+              Display for 300 DKK. It’s on my desk at the office now.
             </p>
           </div>
           <figure>
@@ -97,31 +103,44 @@ export function LandingPage() {
         <section id="method" className="sec" aria-labelledby="method-h">
           <div className="prose">
             <h2 id="method-h">
-              What is your <em>sourdough starter?</em>
+              Exactly what an <em>online sourdough starter</em> is
             </h2>
             <p>
-              At home, my girlfriend bakes sourdough. You start a sourdough
-              starter with two simple things: <strong>flour and water.</strong>
+              At home, my girlfriend bakes sourdough bread. Being as curious as
+              I am, I started asking her how it actually works. What is a
+              sourdough starter? How do you bake loaves this good?
             </p>
             <p>
-              Once you mix flour and water together, it comes alive. You use
-              part of it to bake and keep the rest for next time.{" "}
+              For Christmas I bought her a new cast-iron pot in a nice green
+              color because her old one is worn out (shhh, don’t tell her, it’s
+              not the 24th yet).
+            </p>
+            <p>
+              She taught me it’s really simple. You start with two things:{" "}
+              <strong>flour and water.</strong> Flour on its own is just dry
+              powder. Mix them together and it comes alive. You use part of it
+              to bake and keep the rest for next time.{" "}
               <strong>To keep it alive, you have to keep feeding it.</strong>{" "}
               If you forget about it, it dies.
             </p>
             <p>
-              Watching her do that made me realize a business works the exact
-              same way. Your business has two ingredients too:{" "}
+              That made me realize a business works the exact same way. Your
+              business has two ingredients too:{" "}
               <strong>data and context.</strong>
             </p>
             <p>
-              <strong>Data</strong> is what happened. It’s there in your
-              customer records, past projects, emails and files.
+              <strong>Data</strong> is the raw facts your tools record: your
+              clients, past projects, emails, numbers and files. On its own,
+              data is like dry flour. It sits there, but it doesn’t explain
+              itself.
             </p>
             <p>
-              <strong>Context</strong> is how you actually run things. How do
-              you decide what to charge? What does good work look like to your
-              clients? Why did you change the way you work last month?
+              <strong>Context</strong> is the meaning, relationships and rules
+              wrapped around that data. Your system can show a client, their
+              last project and two weeks of silence. Context is knowing they are
+              a long-term partner, what good work looks like to them, who signs
+              off and why you paused last month. It enriches your data and
+              turns raw facts into real understanding.
             </p>
             <p>
               Mix your data and context together and you have your{" "}
@@ -269,21 +288,20 @@ export function LandingPage() {
       </div>
       <div className="wrap">
         <div className="monday-letter">
-          <figure>
-            <img
-              src="/assets/letters/forest-walk.jpg"
-              alt="A walker with a backpack follows a boardwalk through a sunlit forest"
-              width="1500"
-              height="2000"
-              loading="lazy"
-            />
-            <figcaption>
-              I love working at that old monitor. I also want more time out
-              here.
-            </figcaption>
-          </figure>
-
           <article className="personal-letter" id="letter">
+            <figure className="letter-photo">
+              <img
+                src="/assets/letters/forest-walk.jpg"
+                alt="A walker with a backpack follows a boardwalk through a sunlit forest"
+                width="1500"
+                height="2000"
+                loading="lazy"
+              />
+              <figcaption>
+                I love working at that old monitor. I also want more time out
+                here.
+              </figcaption>
+            </figure>
             <h2>What a time to run a small business.</h2>
             <p>
               In 2022 I wanted to build a big IT consultancy. Somewhere along
@@ -298,9 +316,16 @@ export function LandingPage() {
               a major project.
             </p>
             <p>
-              Back in 2022, I was running Organic Universe, an online shop
-              with my friend Victor. We sold phone cases and had a deal with
-              MAKEEN Energy so people could send their old cases back for
+              I learned a lot of this the practical way. Back in 2020 I started
+              in customer support at Deco Group. I kept asking questions about
+              clumsy processes until a great boss gave me a chance to move into
+              the IT team. Working on webshops and internal business systems was
+              where I first saw how a company actually runs on software.
+            </p>
+            <p>
+              Around the same time, I was running Organic Universe, an online
+              shop with my friend Victor. We sold phone cases and had a deal
+              with MAKEEN Energy so people could send their old cases back for
               recycling.
             </p>
             <p>
@@ -320,7 +345,7 @@ export function LandingPage() {
               coming next. You already know so much about your business. I want
               to help you put that knowledge to work.
             </p>
-            <p>Gustav</p>
+            <p className="letter-date">December 2026</p>
           </article>
         </div>
       </div>
