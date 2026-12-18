@@ -1,4 +1,3 @@
-import { resourcesOrigin } from "../family/preview";
 import { useEffect, useRef } from "react";
 
 import { siteData } from "../config/site-data";
@@ -103,23 +102,23 @@ const BAYS = [
   {
     title: "Videos",
     mode: "Follow along",
-    description: "My first video is in the works.",
+    description: "See how I build and run my small business, step by step.",
     cta: "Visit channel",
     compact: "Channel",
     href: "https://www.youtube.com/@gustavonline",
   },
   {
-    title: "Resources",
+    title: siteData.offers[1].title,
     mode: "Do it yourself",
-    description: "Try a guide on your own work.",
+    description: siteData.offers[1].description,
     cta: "Browse guides",
     compact: "Browse guides",
-    href: resourcesOrigin + "/",
+    href: siteData.offers[1].href,
   },
   {
     title: "The Fermentary",
     mode: "Done with you",
-    description: "Work 1:1 with me on your setup.",
+    description: "Work 1:1 with me on your starter, your architecture and your business.",
     cta: "Work with me",
     compact: "Work with me",
     href: "/fermentary/",
@@ -127,7 +126,7 @@ const BAYS = [
   {
     title: "Complete Bakes",
     mode: "Done for you",
-    description: "I build a tool or workflow for you.",
+    description: "I build your starter and architecture for you, from scope to rollout.",
     cta: "Describe a project",
     compact: "Start a project",
     href: siteData.offers[3].href,

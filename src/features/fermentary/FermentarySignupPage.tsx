@@ -20,7 +20,7 @@ export function FermentarySignupPage() {
           </Link>
           <h1 id="h1">Get the Fermentary brochure</h1>
           <p className="lede">
-            Want to work 1:1 with me? The Notion brochure covers how we work,
+            Want to work 1:1 with me? The brochure covers how we work,
             pricing and terms. There’s a short form inside to tell me about your project.
           </p>
           <BrochureForm idPrefix="brochure" variant="split" onDone={() => setDone(true)} />
@@ -35,10 +35,10 @@ export function FermentarySignupPage() {
             Thank you. Your brochure is ready.
           </h1>
           <p className="lede" role="status">
-            Taking you to the brochure in Notion. Check your inbox for the welcome email and a link back.
+            Taking you to the brochure. Check your inbox for the welcome email and a link back.
           </p>
           <a className="btn" href={fermentaryBrochureUrl} target="_blank" rel="noopener noreferrer">
-            <span>Open the brochure in Notion</span>
+            <span>Open the brochure</span>
             <Chevron />
             <span className="vh"> (opens in a new tab)</span>
           </a>

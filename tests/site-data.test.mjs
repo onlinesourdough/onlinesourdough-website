@@ -10,7 +10,7 @@ describe("production copy and approved local family navigation", () => {
       siteData.offers.map(({ number, title, cta, status }) => ({ number, title, cta, status })),
     ).toEqual([
       { number: "01", title: "Content", cta: "Explore Content", status: "Follow along" },
-      { number: "02", title: "Resources", cta: "Explore Resources", status: "Do it yourself" },
+      { number: "02", title: "Starters", cta: "Explore Starters", status: "Do it yourself" },
       {
         number: "03",
         title: "The Fermentary",

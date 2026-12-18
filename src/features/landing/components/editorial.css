@@ -242,9 +242,9 @@
   }
   .editorial .open-shop .offer {
     display: grid;
-    grid-template-columns: clamp(54px, 17vw, 80px) minmax(0, 1fr) 16px;
-    column-gap: 12px;
-    padding: 16px 14px;
+    grid-template-columns: clamp(52px, 15vw, 80px) minmax(0, 1fr) 16px;
+    column-gap: 8px;
+    padding: 16px 10px;
     text-align: left;
   }
   .editorial .open-shop .case-detail {
@@ -269,7 +269,7 @@
     margin: 0;
     max-width: none;
     font-size: 14px;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .editorial .open-shop .offer .menu-action {
     grid-area: 1/3/4/4;
@@ -590,9 +590,12 @@
   margin-top: var(--chapter);
 }
 .revision.editorial #build .outcomes {
-  max-width: 870px;
+  max-width: 940px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 56px clamp(36px, 6vw, 92px);
+}
+.editorial .outcomes p {
+  text-wrap: balance;
 }
 .editorial .menu-title h2 {
   scroll-margin-top: calc(var(--nav) + 32px);
@@ -615,7 +618,7 @@
     left/10px 12px repeat-x;
   border-radius: 0;
 }
-.editorial :is(#about, #method, .monday-letter) figure {
+.editorial :is(#about, #method) figure {
   margin: 0;
 }
 .editorial figure:not(.storyboard) img {
@@ -636,7 +639,11 @@
   max-width: 432px;
   margin: clamp(36px, 5vw, 64px) auto 0;
 }
-.revision.editorial #about figcaption {
+.revision.editorial #method figure.method-photo {
+  margin: clamp(28px, 4vw, 44px) auto;
+}
+.revision.editorial #about figcaption,
+.revision.editorial #method figcaption {
   text-align: center;
 }
 .revision.editorial #about h2 {
@@ -740,6 +747,7 @@
   color: #ff0033;
 }
 .editorial .reading-links strong {
+  overflow-wrap: anywhere;
   font: 500 18px/1.4 var(--sans);
   text-wrap: pretty;
 }
@@ -750,16 +758,13 @@
 }
 .editorial .monday-letter {
   margin: var(--chapter) auto 0;
-  max-width: 940px;
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(48px, 6vw, 88px);
+  max-width: 680px;
+  display: block;
 }
 .editorial .monday-letter figcaption {
   text-align: center;
-  max-width: 42ch;
-  margin: 14px auto 0;
+  max-width: 44ch;
+  margin: 12px auto 0;
   text-wrap: balance;
 }
 .revision.editorial #newsletter {
@@ -844,15 +849,13 @@
   margin-bottom: 0;
 }
 @media (max-width: 899px) {
-  .editorial .handover-example,
-  .editorial .monday-letter {
+  .editorial .handover-example {
     grid-template-columns: minmax(0, 1fr);
     max-width: 540px;
     gap: 36px;
   }
-  .editorial .monday-letter figure {
-    width: min(100%, 360px);
-    margin-inline: auto;
+  .editorial .monday-letter {
+    max-width: 540px;
   }
   .editorial #newsletter .invite-card {
     padding-inline: 0;
@@ -893,6 +896,9 @@
     grid-template-columns: 1fr;
     gap: 42px;
   }
+  .revision.editorial #build .outcomes h3 {
+    font-size: 19px;
+  }
   .revision.editorial #build .outcomes h3::before {
     display: inline-block;
     margin: 0 8px 2px 0;
@@ -923,13 +929,14 @@
 @media (max-width: 530px) {
   :root {
     --nav: 100px;
+    --shell-edge: 12px;
   }
   header.nav.wrap {
     display: grid;
     grid-template-columns: 1fr 44px;
     grid-template-rows: 48px 46px;
     gap: 0;
-    width: calc(100% - 24px);
+    width: calc(100% - 2 * var(--shell-edge));
     height: 100px;
   }
   header.nav .brand {
@@ -979,6 +986,17 @@
   border-radius: 5px;
   color: var(--soft);
 }
+.editorial .personal-letter .letter-photo {
+  margin: 0 0 clamp(24px, 3vw, 32px);
+}
+.editorial .personal-letter .letter-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 72%;
+  border-radius: 12px;
+  box-shadow: none;
+}
 .editorial .personal-letter h2 {
   margin: 0 0 20px;
   font: 540 clamp(23px, 2.2vw, 29px) / 1.2 var(--sans);
@@ -994,12 +1012,8 @@
 .editorial .personal-letter p + p {
   margin-top: 15px;
 }
-.editorial .personal-letter p:last-child {
-  font: 400 20px/1.3 var(--pixel);
-  color: var(--accent-ink);
-}
-@media (max-width: 899px) {
-  .editorial .monday-letter .personal-letter {
-    grid-row: 1;
-  }
+.editorial .personal-letter p.letter-date {
+  margin-top: 24px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
 }

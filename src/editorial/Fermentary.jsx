@@ -1,358 +1,545 @@
-import { useState, useEffect } from "react";
-import { Chevron } from "../bakery/BakeryIcons";
+import { useState } from "react";
+import { Chevron, SocialNav } from "../bakery/BakeryIcons";
 import { Architecture } from "./Architecture";
 import { FermentaryVideo } from "../features/landing/components/FermentaryVideo";
+import { resourcesOrigin as library } from "../family/preview";
 import offer from "../config/fermentary-offer.json";
 import { MapScene, LayerScene, LoopScene } from "./scenes";
 import { CopyEmail } from "./copy-email";
 import "./fermentary.css";
-const library = "https://resources.onlinesourdough.com";
+
 const steps = [
   [
     MapScene,
     "01",
-    "Pick one outcome",
-    "In our 60-minute kickoff, we look at how you work today. We agree on what you want to change, how we’ll know it worked and what to try first. I put that in your roadmap.",
+    "Onboarding",
+    "In a 60-minute kickoff, we map how your business runs, find where your data and context live and agree on a clear roadmap.",
   ],
   [
     LayerScene,
     "02",
-    "Try it together",
-    "In our 90-minute sessions we open your tools, connect the right data and try a first version on real work. You decide what an agent can do and where you want it to stop.",
+    "Together",
+    "We structure your data and context, turn recurring work into agentic systems and build tools you own directly in your accounts.",
   ],
   [
     LoopScene,
     "03",
-    "Run it on your own",
-    "Between sessions you try it without me. We compare the result with your starting point, fix the parts you still have to redo and save the reasons for those changes.",
+    "On your own",
+    "Test the setup in your real week between sessions. Bring back what worked and what broke so we refine it and document why.",
   ],
 ];
-const examples = [
+
+const stackGroups = [
   {
-    name: "Save time",
-    question: "My Friday report takes all morning. Can we automate it?",
-    answer:
-      "Send me last Friday’s report and the three numbers you checked twice. Let’s see whether we can trace each one back to its source.",
-    test: "Run both reports on Friday. Compare the numbers and time how long the review takes.",
+    id: "collaboration",
+    heading: "Working together",
+    note: "Only the number of 90-minute sessions changes with your plan",
+    items: [
+      {
+        num: "01",
+        title: "60-minute onboarding & business map",
+        description:
+          "Map how your business runs, locate your data and context and agree on a shared roadmap.",
+        badge: "When we start",
+      },
+      {
+        num: "02",
+        title: "90-minute 1:1 working sessions",
+        description:
+          "Hands-on architecture, agentic workflows and live building directly in your own accounts.",
+        badge: "1, 2 or 4 / month",
+      },
+      {
+        num: "03",
+        title: "Direct 1:1 communication",
+        description:
+          "Notes or screen recordings between sessions, with a personal reply within one working day.",
+      },
+      {
+        num: "04",
+        title: "Shared Fermentary learning room",
+        description:
+          "Exchange setups, agent patterns and real lessons openly with the other founders in the room.",
+      },
+    ],
   },
   {
-    name: "Cut costs",
-    question:
-      "We pay for a whole platform just to approve changes. Can we drop it?",
-    answer:
-      "Show me the last change that needed a second opinion. Who signed off, and where would you look for that decision a month later?",
-    test: "Try one approval in a tool you already pay for. Check the history and compare the cost of keeping it running.",
+    id: "foundation",
+    heading: "What we build & install together",
+    note: "The same architecture and tooling on every plan",
+    items: [
+      {
+        num: "05",
+        title: "Your data & context architecture",
+        description:
+          "Business ontology, memory buckets and rules documenting how your company actually runs.",
+      },
+      {
+        num: "06",
+        title: "Your Business Operating Model",
+        description:
+          "One clear three-layer blueprint connecting people, software and AI agents across your company.",
+        href: library + "/the-method/",
+      },
+      {
+        num: "07",
+        title: "OSM Plugin installation & updates",
+        description:
+          "Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.",
+        href: library + "/guide/osm-setup-guide/",
+      },
+      {
+        num: "08",
+        title: "OSM MCP server setup",
+        description:
+          "Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.",
+      },
+      {
+        num: "09",
+        title: "Agentic systems & custom workflows",
+        description:
+          "Turn recurring deliverables into repeatable agent workflows with clear human approval gates.",
+      },
+      {
+        num: "10",
+        title: "Full documentation & handover notes",
+        description:
+          "Every architectural decision, schema and workflow documented so your team owns it completely.",
+      },
+    ],
   },
   {
-    name: "Offer a service",
-    question:
-      "People keep asking for help after my workshops. What could I offer them?",
-    answer:
-      "Let’s take the last group. Which parts of their weekly updates could an agent pull together, and which questions would you want to answer yourself?",
-    test: "Offer one group a follow-up review. Find out what they’d pay for and how much of your time it takes.",
+    id: "access",
+    heading: "Access & early releases",
+    note: "Included regardless of how many sessions you pick",
+    items: [
+      {
+        num: "11",
+        title: "Full access to Starters",
+        description:
+          "Every guide, setup and template at starters.onlinesourdough.com during our work and 30 days after.",
+        href: library + "/",
+      },
+      {
+        num: "12",
+        title: "Partner perks & hosting guidance",
+        description:
+          "Cost reviews, security guardrails and partner credits on tools and compute where available.",
+      },
+      {
+        num: "13",
+        title: "Levain workspace",
+        description:
+          "AI-native workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.",
+        badge: "Under development",
+        upcoming: true,
+      },
+      {
+        num: "14",
+        title: "Personal fine-tuned models",
+        description:
+          "Private models tuned on examples you approve, hosted on dedicated hardware for recurring roles.",
+        badge: "Early access",
+        upcoming: true,
+        subitems: [
+          "Copywriter",
+          "Video editor",
+          "Accounting",
+          "Custom workflows",
+        ],
+      },
+    ],
   },
 ];
+
+const tierDetails = {
+  "1-per-month": {
+    firstMonth: "60-min onboarding + 1 × 90-min session (2.5 hrs)",
+    monthly: "1 × 90-min 1:1 session, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
+  },
+  "2-per-month": {
+    firstMonth: "60-min onboarding + 2 × 90-min sessions (4 hrs)",
+    monthly: "2 × 90-min 1:1 sessions, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
+  },
+  "4-per-month": {
+    firstMonth: "60-min onboarding + 4 × 90-min sessions (7 hrs)",
+    monthly: "4 × 90-min 1:1 sessions, direct channel & shared room",
+    included: "Same architecture, OSM setup, Starters & early access",
+  },
+};
+
 function WorkingTogether() {
-  const [chosen, select] = useState(0);
-  const example = examples[chosen];
   return (
-    <section id="included" className="pair">
+    <section id="communication" className="pair">
       <div>
         <span className="period">Between sessions</span>
         <h2>
-          A direct line to <em>me</em>
+          Private <em>communication</em> &amp; shared room
         </h2>
         <p>
-          You can send me the spreadsheet you’re tired of fixing, a screen
-          recording of an agent getting stuck or a rough idea for something
-          you’d like to sell.
+          Between sessions you have a direct 1:1 channel with me. Send a note or
+          a short screen recording while a problem is still in front of you.{" "}
+          {offer.practicalTerms[1].detail}
         </p>
         <p>
-          I’ll look at the work myself. I aim to reply within two business days,
-          Monday to Friday. If we need to sit down and build, we’ll do that in a
-          session.
+          You also join a shared learning room with the other founders in The
+          Fermentary. Your own business data stays private, while everyone swaps
+          setups, agent patterns and real lessons so nobody solves the same
+          problem twice.
         </p>
-        <div
-          className="case-picker"
-          role="group"
-          aria-label="Choose an example"
-        >
-          {examples.map(({ name }, i) => (
-            <button
-              type="button"
-              key={name}
-              onClick={() => select(i)}
-              aria-pressed={i === chosen}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
       </div>
-      <div className="exchange" aria-live="polite" aria-atomic="true">
-        <div className="channel">
-          <b>Private 1:1 channel</b>
-          <small>Example</small>
-        </div>
-        <div className="message">
-          <span className="initial">Y</span>
-          <div>
-            <b>You</b>
-            <p>{example.question}</p>
-          </div>
-        </div>
-        <div className="message">
-          <img
-            width="34"
-            height="34"
-            alt=""
-            src="/assets/gustav-natural-192.webp"
-          />
-          <div>
-            <b>Gustav</b>
-            <p>{example.answer}</p>
-          </div>
-        </div>
-        <div className="test">
-          <b>First thing to try</b>
-          <p>{example.test}</p>
-        </div>
+      <div>
+        <dl
+          className="examples-list"
+          aria-label="Examples from the direct channel and shared room"
+        >
+          <dt>Unblock an agent or workflow fast</dt>
+          <dd>
+            Hit an issue with an MCP connection, a broken skill or an agent
+            misreading a business rule? Drop a short screen recording and get a
+            concrete fix or architecture tweak within one working day.
+          </dd>
+          <dt>Review architecture decisions before rollout</dt>
+          <dd>
+            Share a schema change, a new memory bucket or an updated permission
+            boundary before rolling it out. Get direct feedback on structure and
+            how to keep context clean.
+          </dd>
+          <dt>Learn from the shared Fermentary room</dt>
+          <dd>
+            See how other founders structure their Context Layer, wire up
+            agentic systems and handle edge cases. Share what you build and pick
+            up working patterns without starting from zero.
+          </dd>
+        </dl>
       </div>
     </section>
   );
 }
 
-function Setup() {
+function ArchitectureAndStack() {
   return (
     <>
-      <section className="pair" id="model">
-        <figure className="own-setup">
-          <figcaption className="period">
-            An example from my own business
-          </figcaption>
-          <Architecture />
-        </figure>
-        <div>
-          <span className="period">What you keep</span>
-          <h2>Your AI Operating Model</h2>
-          <p>
-            Say a client asks for a change. Your team knows which agreement
-            applies, where the latest version lives and who can approve an
-            exception. How would a new colleague or an AI agent find out?
-          </p>
-          <p>
-            We write those rules in a form your team can read and your agents
-            can follow. We connect them to your systems and test the permissions
-            in your own accounts. You keep the setup and the decisions behind
-            it.
-          </p>
-          <a className="text-link" href={library + "/architecture/"}>
-            See my own architecture <Chevron />
-          </a>
-        </div>
-      </section>
-      <section className="pair" id="resources">
-        <div>
-          <span className="period">Included with every plan</span>
+      <section className="model-section" id="model">
+        <div className="section-lead">
+          <span className="period">The three layers</span>
           <h2>
-            Resources and the <em>OSM Loop</em>
+            Your Business <em>Operating Model</em>
           </h2>
           <p>
-            We set up The Onlinesourdough Method together. At the start of a
-            task your agent reads the relevant notes. When you change a
-            decision, you save why. A regular review catches old rules before
-            they get in the way.
+            A Business Operating Model connects how your company creates value
+            to the data and technology behind it: people, value streams,
+            capabilities, governance, data and connected systems. Built in your
+            own accounts so every person, piece of software and AI agent works
+            from the same truth.
+          </p>
+        </div>
+        <figure className="own-setup">
+          <Architecture />
+          <div className="model-foot">
+            <p className="architecture-source">
+              Inspired by Notion’s{" "}
+              <a
+                href="https://www.notion.com/a-new-shape-for-work"
+                target="_blank"
+                rel="noreferrer"
+              >
+                A New Shape for Work
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Talk Notion Ep. 31
+              </a>
+              , grounded in TOGAF Business Architecture.
+            </p>
+            <a className="text-link" href={library + "/architecture/"}>
+              See my own architecture <Chevron />
+            </a>
+          </div>
+        </figure>
+      </section>
+      <section className="pair" id="osm">
+        <div>
+          <span className="period">Installed in your stack</span>
+          <h2>
+            OSM Plugin &amp; <em>MCP server</em>
+          </h2>
+          <p>
+            You don’t start from an empty folder. We install OSM, the working
+            routines behind The Onlinesourdough Method, directly into the AI
+            tools and agent workflows you already use.
           </p>
           <p>
-            You get the full Resources library, including new guides, while we
-            work together and for 30 days afterwards.
+            Your setup stays open and standards-based, and every future update
+            to the OSM Plugin, skills and MCP server is part of our work
+            together.
           </p>
-          <a className="text-link" href={library + "/"}>
-            Browse Resources <Chevron />
+          <a className="text-link" href={library + "/guide/osm-setup-guide/"}>
+            Read the OSM setup guide <Chevron />
           </a>
         </div>
-        <nav className="guide-list" aria-label="Guides from Resources">
-          {[
-            [
-              "notebook",
-              "Map your business",
-              "What you sell and how you deliver it",
-              "onlinesourdough-method/map-your-business",
-            ],
-            [
-              "laptop",
-              "Set up OSM",
-              "Connect an agent to your own workspace",
-              "in-practice/osm-setup-guide",
-            ],
-            [
-              "loom",
-              "Keep it current",
-              "Review the decisions your agent relies on",
-              "onlinesourdough-method/keep-it-current",
-            ],
-          ].map(([icon, title, description, path]) => (
-            <a key={path} href={library + "/collection/" + path + "/"}>
-              <img
-                src={"/assets/bakery/" + icon + ".png"}
-                alt=""
-                width="58"
-                height="44"
-                loading="lazy"
-              />
-              <span>
-                <b>{title}</b>
-                <small>{description}</small>
-              </span>
-              <Chevron />
-            </a>
-          ))}
-        </nav>
-      </section>
-      <section id="local" className="local">
         <div>
-          <span className="period">Optional setup</span>
-          <h2>Running AI on your own hardware</h2>
+          <dl
+            className="examples-list"
+            aria-label="OSM Plugin and MCP capabilities"
+          >
+            <dt>Prime &amp; Log in daily work</dt>
+            <dd>
+              Agents load the right business context at the start of a task
+              (Prime) and record decisions and changes at real checkpoints
+              (Log), so you stop repeating yourself in every new chat.
+            </dd>
+            <dt>Live MCP connection across tools</dt>
+            <dd>
+              The OSM MCP server connects your Business Operating Model to
+              Claude Code, Codex, Cursor and custom agents with clear read and
+              write boundaries instead of fragile copy-paste glue.
+            </dd>
+            <dt>Dreaming &amp; ongoing updates</dt>
+            <dd>
+              Scheduled memory reviews tidy stale notes and stop context rot so
+              your starter stays sharp as your business evolves.
+            </dd>
+          </dl>
+        </div>
+      </section>
+      <section className="pair is-reversed" id="early-access">
+        <div>
+          <dl
+            className="examples-list"
+            aria-label="Levain and personal model details"
+          >
+            <dt>Levain workspace (under development)</dt>
+            <dd>
+              An AI-native workspace uniting your Collaboration, Agent and
+              Context layers in one place you can share with your team, clients
+              and agents.
+            </dd>
+            <dt>Personal fine-tuned models (early access)</dt>
+            <dd>
+              Private models tuned on examples you approve for recurring roles
+              like copywriting, video editing or accounting, running on
+              dedicated hardware so sensitive data stays yours.
+            </dd>
+            <dt>Built directly on your starter</dt>
+            <dd>
+              Both plug straight into the Business Operating Model we build
+              together, so nothing has to be rebuilt as new capabilities roll
+              out.
+            </dd>
+          </dl>
+        </div>
+        <div>
+          <span className="period">What’s coming next</span>
+          <h2>
+            Levain &amp; <em>personal models</em>
+          </h2>
           <p>
-            I run local models on my ROG Flow Z13 with Pi. If you’re curious
-            about doing the same, we can test a real task and compare speed,
-            quality and cost before you buy anything.
+            Fermentary members get early access to what I am building next:
+            Levain, our upcoming workspace, and private fine-tuned models tuned
+            to your voice, standards and domain.
           </p>
           <p>
-            I’ll help you choose the hardware and set it up. We agree on the
-            equipment cost separately.
+            Because your data and context architecture is already structured and
+            owned by you, you are ready to plug straight into private models and
+            new software as they arrive.
           </p>
         </div>
-        <div className="development">
-          <span className="period">
-            In development · Outside the monthly plan
-          </span>
-          <h3>Levain</h3>
+      </section>
+      <section className="value-stack-section" id="included">
+        <div className="section-lead">
+          <h2>
+            Included with <em>every plan</em>
+          </h2>
           <p>
-            I’m building a shared workspace where you, your team and your agents
-            can work together with access to local AI. I’m also exploring
-            hosting it for you.
+            You get the same architecture, OSM setup, Starters access and early
+            releases on every plan. The only difference is how many working
+            sessions we sit down for each month.
           </p>
-          <h3>Personal models with LoRA</h3>
-          <p>
-            I’m testing whether fine-tuning a model on examples you approve
-            helps it follow your style and judgement more closely.
-          </p>
+        </div>
+        <div className="value-stack-shell">
+          {stackGroups.map((group) => (
+            <div className="stack-group" key={group.id}>
+              <div className="stack-group-head">
+                <span className="period">{group.heading}</span>
+                <small>{group.note}</small>
+              </div>
+              <ol className="value-stack">
+                {group.items.map(
+                  ({
+                    num,
+                    title,
+                    description,
+                    badge,
+                    upcoming,
+                    href,
+                    subitems,
+                  }) => (
+                    <li
+                      key={num}
+                      className={upcoming ? "is-upcoming" : undefined}
+                    >
+                      <span className="stack-num" aria-hidden="true">
+                        {num}
+                      </span>
+                      <div className="stack-body">
+                        <h3>
+                          {href ? (
+                            <a href={href}>
+                              {title} <Chevron />
+                            </a>
+                          ) : (
+                            title
+                          )}
+                        </h3>
+                        <p>{description}</p>
+                        {subitems && (
+                          <ul
+                            className="stack-subtags"
+                            aria-label={title + " roles"}
+                          >
+                            {subitems.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                      {badge && (
+                        <span
+                          className={
+                            upcoming ? "stack-tag is-upcoming" : "stack-tag"
+                          }
+                        >
+                          {badge}
+                        </span>
+                      )}
+                    </li>
+                  ),
+                )}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <div className="value-stack-foot">
+          <a className="text-link" href={library + "/"}>
+            Browse Starters <Chevron />
+          </a>
         </div>
       </section>
     </>
   );
 }
-const questions = [
-  "What do you do, and which tools do you use?",
-  "What would you like to change over the next 60–90 days?",
-  "How often would you like to meet?",
-  "Anything else I should know?",
-];
-const faq = [
-  [
-    "Can you build it for me?",
-    <>
-      In The Fermentary we work on it together. If you have a defined project
-      you want me to deliver,{" "}
-      <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
-        tell me about it through Complete Bakes
-      </a>
-      .
-    </>,
-  ],
-  [
-    "How do we get started?",
-    "Send me an email. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date.",
-  ],
-  [
-    "What should I bring?",
-    "A recent example. A report, the last proposal you wrote or a sketch of a product you want to test is enough.",
-  ],
-  [
-    "Do I need to write code?",
-    "No. You know how the business works. We can build together during sessions, or you can do more of the technical work yourself.",
-  ],
-  [
-    "Can I start with one month?",
-    "Yes. You can stop before the next renewal or change how often we meet. The 60–90 days are a planning horizon.",
-  ],
-  [
-    "Do I need to switch tools?",
-    "We start with what you use today. If you switch later, the connections will need testing again.",
-  ],
-  [
-    "Who owns the work?",
-    "You do. We build in your accounts and you decide what an agent can read or change.",
-  ],
-  [
-    "What happens if I stop?",
-    "You keep the setup, the notes and the work we did together. You have another 30 days of access to Resources.",
-  ],
-];
-function Contact() {
-  const [status, set] = useState("");
-  useEffect(() => {
-    if (!status) return;
-    const timer = setTimeout(() => set(""), 3000);
-    return () => clearTimeout(timer);
-  }, [status]);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(questions.join("\n\n"));
-      set("Copied");
-    } catch {
-      set("Select the questions above to copy them.");
-    }
-  };
-  const body = ["Hi Gustav,", ...questions].join("\n\n");
+
+function PricingSection() {
+  const [selectedId, setSelectedId] = useState("2-per-month");
+  const selectedTier =
+    offer.tiers.find((t) => t.id === selectedId) ?? offer.tiers[1];
+  const detail = tierDetails[selectedTier.id];
+
   return (
-    <section id="join" className="narrow">
-      <h2>How to get started</h2>
-      <p>
-        Tell me what you’re working on and where you’re stuck. I’ll reply with
-        what I’d try first. If it feels like a fit, we’ll agree on a start date
-        and how often to meet.
-      </p>
-      <div className="contact-actions">
-        <a
-          className="btn"
-          href={
-            "mailto:" +
-            offer.contactEmail +
-            "?subject=The%20Fermentary&body=" +
-            encodeURIComponent(body)
-          }
-        >
-          Write to me <Chevron />
-        </a>
-        <CopyEmail address={offer.contactEmail} />
+    <section id="investment">
+      <div className="section-lead">
+        <h2>
+          What does it <em>cost?</em>
+        </h2>
+        <p>
+          We build together on every plan. Select how often we meet below. Each
+          session lasts {offer.practicalTerms[0].detail}
+        </p>
       </div>
+      <ul className="prices" role="list">
+        {offer.tiers.map((t) => {
+          const isSelected = t.id === selectedTier.id;
+          return (
+            <li key={t.id} className={isSelected ? "featured" : ""}>
+              <button
+                type="button"
+                className="price-card"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedId(t.id)}
+              >
+                <div className="price-top">
+                  <strong>{t.usd}</strong>
+                  <small>{t.dkk} / month</small>
+                </div>
+                <div className="price-copy">
+                  <h3>{t.label}</h3>
+                  <p>{t.summary}</p>
+                </div>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="pace-preview" aria-live="polite">
+        <div>
+          <span className="period">First month</span>
+          <p>{detail.firstMonth}</p>
+        </div>
+        <div>
+          <span className="period">Each month after</span>
+          <p>{detail.monthly}</p>
+        </div>
+        <div>
+          <span className="period">Included</span>
+          <p>{detail.included}</p>
+        </div>
+      </div>
+      <div className="investment-cta">
+        <a className="btn" href="#join">
+          Get started with {selectedTier.label} <Chevron />
+        </a>
+      </div>
+      <p className="terms">
+        No minimum term. Prices exclude VAT. You pay separately for AI usage and
+        hosting on your own accounts, and I share partner perks where available.
+      </p>
       <details>
-        <summary>Prefer to copy the questions?</summary>
-        <ol>
-          {questions.map((q) => (
-            <li key={q}>{q}</li>
-          ))}
-        </ol>
-        <button onClick={copy} type="button" aria-live="polite">
-          {status || "Copy the questions"}
-        </button>
+        <summary>Payment, rescheduling and other costs</summary>
+        {offer.practicalTerms.slice(2).map((t) => (
+          <p key={t.label}>
+            <b>{t.label}</b>
+            <br />
+            {t.detail}
+          </p>
+        ))}
       </details>
     </section>
   );
 }
+
+function Contact() {
+  return (
+    <section id="join" className="narrow">
+      <h2>How to get started</h2>
+      <p>
+        Send me an email, message me on X or LinkedIn, and tell me about your
+        business.
+      </p>
+      <div className="contact-actions">
+        <CopyEmail address={offer.contactEmail} />
+        <SocialNav contact />
+      </div>
+    </section>
+  );
+}
+
 export function FermentaryPage() {
   return (
     <>
       <section className="opening">
-        <h1>
-          The Fermentary <em>1:1</em>
-        </h1>
+        <FermentaryVideo />
+        <h1>The Fermentary</h1>
         <p>
-          I work 1:1 with founders and small teams. Bring a part of your
-          business you’d like to run differently or a service you’ve been
-          wanting to offer. We’ll test where AI can help, using your own tools.
+          We work 1:1 to turn what you know about running your business into
+          your sourdough starter. Together we design your data and context
+          architecture and build a Business Operating Model you own.
         </p>
         <div className="actions">
           <a className="btn" href="#join">
@@ -362,24 +549,24 @@ export function FermentaryPage() {
             See pricing <Chevron />
           </a>
         </div>
-        <FermentaryVideo />
         <nav className="topics" aria-label="Explore the collaboration">
-          <a href="#included">Private 1:1 channel</a>
-          <a href="#plan">Your roadmap</a>
-          <a href="#model">AI Operating Model</a>
-          <a href="#resources">Resources &amp; OSM</a>
-          <a href="#local">Local AI · Optional</a>
+          <a href="#plan">How we work</a>
+          <a href="#communication">Communication</a>
+          <a href="#model">Operating Model</a>
+          <a href="#osm">OSM &amp; MCP</a>
+          <a href="#early-access">Early access</a>
+          <a href="#included">Included</a>
+          <a href="#investment">Pricing</a>
         </nav>
       </section>
-      <WorkingTogether />
       <section className="process" id="plan">
         <div className="section-lead">
           <h2>
-            Our first <em>60–90 days</em>
+            How we <em>work</em>
           </h2>
           <p>
-            We plan far enough ahead to see a change in your day-to-day work.
-            You can start with one month and decide from there.
+            Start month to month around a real priority, and continue only while
+            it pays off.
           </p>
         </div>
         <ol>
@@ -395,60 +582,24 @@ export function FermentaryPage() {
           ))}
         </ol>
       </section>
-      <Setup />
-      <section id="investment">
-        <div className="section-lead">
-          <h2>
-            Monthly <em>pricing</em>
-          </h2>
-          <p>
-            Choose how often we sit down together. Every session lasts 90
-            minutes. Your first month includes an extra 60-minute kickoff.
-          </p>
-        </div>
-        <ul className="prices">
-          {offer.tiers.map((t, i) => (
-            <li key={t.id} className={t.featured ? "featured" : ""}>
-              <div>
-                <h3>{t.label}</h3>
-                <p>
-                  {
-                    [
-                      "You do the building. We work through the part you’re stuck on.",
-                      "We build together, then review what happened when you tried it.",
-                      "We meet most weeks to build, test and bring your team into the work.",
-                    ][i]
-                  }
-                </p>
-              </div>
-              <div>
-                <strong>{t.usd}</strong>
-                <small>{t.dkk}</small>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="terms">
-          No minimum term. Prices exclude VAT, hardware, AI usage and hosting.
-        </p>
-        <details>
-          <summary>Payment, rescheduling and other costs</summary>
-          {offer.practicalTerms.slice(2).map((t) => (
-            <p key={t.label}>
-              <b>{t.label}</b>
-              <br />
-              {t.detail}
-            </p>
-          ))}
-        </details>
-      </section>
+      <WorkingTogether />
+      <ArchitectureAndStack />
+      <PricingSection />
       <Contact />
-      <section className="narrow questions">
+      <section className="narrow questions" id="faq">
         <h2>Questions before you start</h2>
-        {faq.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
+        {offer.faqs.map(({ question, answer, linkLabel, linkUrl }) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>
+              {answer}
+              {linkUrl && (
+                <>
+                  {" "}
+                  <a href={linkUrl}>{linkLabel}</a>.
+                </>
+              )}
+            </p>
           </details>
         ))}
         <p className="another">

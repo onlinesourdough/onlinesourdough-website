@@ -1,5 +1,5 @@
 footer.closing {
-  width: min(var(--max), 100% - 2 * var(--gutter));
+  width: calc(100% - 2 * var(--shell-edge));
   margin: clamp(98px, 11vw, 160px) auto 0;
   border-top: 1px solid var(--line);
   padding: clamp(56px, 6.6vw, 92px) 0 30px;
@@ -89,13 +89,7 @@ footer.closing {
   }
 }
 @media (max-width: 370px) {
-  .closing .foot-site .arr {
-    display: none;
-  }
   .closing .foot-social a {
     width: 35px;
-  }
-  .closing .foot-social {
-    margin-right: -6px;
   }
 }

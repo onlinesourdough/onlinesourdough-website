@@ -21,6 +21,8 @@ describe("The bakery menu", () => {
     const html = renderToStaticMarkup(<RouterProvider router={router} />);
     const links = html.match(/<a\b[^>]*>.*?<\/a>/g) ?? [];
     expect(links).toHaveLength(4);
+    expect(links[1]).toContain("<h3>Starters</h3>");
+    expect(links[1]).toContain("Guides, setups and methods to build your own starter.");
     expect(links[2]).toContain("1:1");
     expect(links[2]).not.toMatch(/one[ -](to|on)[ -]one/i);
     const modes = [
@@ -31,7 +33,7 @@ describe("The bakery menu", () => {
     ];
     for (const [i, [url, action]] of [
       ["youtube.com/@gustavonline", "Visit channel"],
-      ["resources.onlinesourdough.com/", "Browse guides"],
+      ["starters.onlinesourdough.com/", "Browse guides"],
       ["/fermentary", "Work with me"],
       ["gustavanderson.notion.site/", "Describe a project"],
     ].entries()) {

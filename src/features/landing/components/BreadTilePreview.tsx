@@ -27,7 +27,7 @@ export function BreadTilePreview() {
           </section>
         ))}
       </div>
-      <p className="bread-preview-footnote">Kun preview — intet er publiceret.</p>
+      <p className="bread-preview-footnote">Kun preview. Intet er publiceret.</p>
     </div>
   );
 }

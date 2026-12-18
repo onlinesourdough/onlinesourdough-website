@@ -1,10 +1,10 @@
 import "../../editorial/closing.css";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { resourcesOrigin } from "../../family/preview";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BouleMark,
-  Chevron,
   MoonIcon,
   SocialNav,
   SunIcon,
@@ -25,8 +25,6 @@ function ShellInner({ children }: { children: ReactNode }) {
 
   const isHome = pathname === "/" || pathname === "";
   const isFermentary = pathname.startsWith("/fermentary");
-  const isAbout = pathname.startsWith("/about");
-  const isNewsletter = pathname.startsWith("/newsletter");
 
   return (
     <div className="app-shell" id="top">
@@ -48,48 +46,22 @@ function ShellInner({ children }: { children: ReactNode }) {
         )}
 
         <nav aria-label="Main">
-          {isHome ? (
-            <a href="#start" data-nav="menu">
-              Ways to start
-            </a>
-          ) : (
-            <Link to="/" hash="start" data-nav="menu">
-              Ways to start
-            </Link>
-          )}
-          <Link
-            to="/fermentary"
+          <a href={resourcesOrigin + "/"} data-nav="menu">
+            Starters
+          </a>
+          <a
+            href="/fermentary/"
             data-nav="fermentary"
             aria-current={isFermentary ? "page" : undefined}
           >
-            Work 1:1
-          </Link>
-          {isHome ? (
-            <a href="#about" data-nav="about">
-              About
-            </a>
-          ) : (
-            <Link
-              to="/about"
-              data-nav="about"
-              aria-current={isAbout ? "page" : undefined}
-            >
-              About
-            </Link>
-          )}
-          {isHome ? (
-            <a href="#newsletter" data-nav="newsletter">
-              Newsletter
-            </a>
-          ) : (
-            <Link
-              to="/newsletter"
-              data-nav="newsletter"
-              aria-current={isNewsletter ? "page" : undefined}
-            >
-              Newsletter
-            </Link>
-          )}
+            Work with me
+          </a>
+          <a href="/#about" data-nav="about">
+            About
+          </a>
+          <a href="/#newsletter" data-nav="newsletter">
+            Newsletter
+          </a>
         </nav>
 
         <button
@@ -119,19 +91,17 @@ function ShellInner({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h3>Try it yourself</h3>
-            <a href="https://resources.onlinesourdough.com/">
-              Browse the library
-            </a>
-            <a href="/#method">The method</a>
-            <a href="https://resources.onlinesourdough.com/in-practice/">
+            <a href={resourcesOrigin + "/"}>Starters</a>
+            <a href={resourcesOrigin + "/the-method/"}>The method</a>
+            <a href={resourcesOrigin + "/in-practice/"}>
               In practice
             </a>
-            <a href="https://resources.onlinesourdough.com/architecture/">
+            <a href={resourcesOrigin + "/architecture/"}>
               My architecture
             </a>
           </div>
           <div>
-            <h3>Work one-on-one</h3>
+            <h3>Work with me</h3>
             <a href="/fermentary/">The Fermentary</a>
             <a href="/fermentary/#investment">Pricing and terms</a>
             <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
@@ -164,7 +134,6 @@ function ShellInner({ children }: { children: ReactNode }) {
               />
             </span>
             <span>gustavonline</span>
-            <Chevron />
             <span className="vh"> (opens in a new tab)</span>
           </a>
 

@@ -70,10 +70,10 @@ export function BrochureForm({
           </p>
         )}
         {variant === "invite" && (
-          <p role="status">Taking you to the brochure in Notion. Check your inbox for the welcome email and a link back.</p>
+          <p role="status">Taking you to the brochure. Check your inbox for the welcome email and a link back.</p>
         )}
         <a className="btn" href={fermentaryBrochureUrl} target="_blank" rel="noopener noreferrer">
-          <span>Open the brochure in Notion</span>
+          <span>Open the brochure</span>
           <Chevron />
           <span className="vh"> (opens in a new tab)</span>
         </a>
