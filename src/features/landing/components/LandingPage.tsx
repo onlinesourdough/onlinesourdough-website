@@ -86,7 +86,8 @@ export function LandingPage() {
             </p>
             <p>
               I recently drove two hours to pick up this 30-inch Apple Cinema
-              Display for 300 DKK. It’s on my desk at the office now.
+              Display for 300 DKK. It’s on my desk at the office now. Having it
+              there takes me right back to those days with my dad.
             </p>
           </div>
           <figure>
