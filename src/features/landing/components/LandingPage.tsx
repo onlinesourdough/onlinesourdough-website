@@ -360,7 +360,7 @@ export function LandingPage() {
               I believe the small businesses that get their valuable data and
               context in order now are the ones that will thrive in what’s
               coming next. You already know so much about your business. I want
-              to help you put that knowledge to work.
+              to help you put that to work.
             </p>
             <p className="letter-date">December 2026</p>
           </article>
