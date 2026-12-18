@@ -158,9 +158,9 @@ export function LandingPage() {
             <p>
               Mix your data and context together and you have your{" "}
               <strong>online sourdough starter.</strong> Keep feeding it with
-              what you learn from each project and it stays alive. Every new
-              colleague, piece of software and AI agent can work from the same
-              understanding instead of having to guess.
+              what you learn as you build and grow your business, and it stays
+              alive. Every new colleague, piece of software and AI agent can
+              work from the same understanding instead of having to guess.
             </p>
             <p>
               Technology evolves fast. Every month brings a more capable AI
