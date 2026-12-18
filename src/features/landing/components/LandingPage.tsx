@@ -100,13 +100,15 @@ export function LandingPage() {
               What is your <em>starter?</em>
             </h2>
             <p>
-              At home, my girlfriend bakes sourdough. She feeds her starter with
-              flour and water, uses some in the dough and keeps the rest{" "}
-              <strong>for the next bake.</strong>
+              At home, my girlfriend bakes sourdough. She feeds her starter with{" "}
+              <strong>flour and water</strong>, uses some in the dough and keeps
+              the rest <strong>for the next bake.</strong>
             </p>
             <p>
-              Watching her do that made me wonder what I was keeping from all
-              those hours at my desk.
+              Watching her do that made me realize a business works the same
+              way. Her starter lives on flour and water. Mine runs on{" "}
+              <strong>data and context.</strong> Both have to be fed and kept
+              alive.
             </p>
             <p>
               Your <strong>data</strong> tells you what happened. It’s there in
@@ -118,10 +120,10 @@ export function LandingPage() {
               your clients? Why did you change the way you work last month?
             </p>
             <p>
-              Organize those answers alongside your data and you have your{" "}
-              <strong>starter.</strong> Every new colleague, piece of software
-              and AI agent can work from the same understanding instead of
-              having to guess.
+              Keep feeding those answers alongside your data and you have a
+              living <strong>starter.</strong> Every new colleague, piece of
+              software and AI agent can work from the same understanding instead
+              of having to guess.
             </p>
             <p>
               The AI model is the <strong>oven.</strong> You can switch ovens
