@@ -1,37 +1,57 @@
-import layers from "./layers.json";
 import "./architecture.css";
 
-const descriptions = {
-  collab: "Where I review work and make decisions.",
-  agent:
-    "T3 Code runs my agents. I use Pi to run local models on my Z13.",
-  ctx: "My Business Operating Model connects decisions to the data behind them.",
-};
+const layers = [
+  {
+    id: "collab",
+    num: "01",
+    title: "Collaboration Layer",
+    summary: "Where people and agents plan, review and decide together.",
+    items: ["Shared workspace", "Projects & docs", "Reviews & approvals"],
+    flowBelow: "Direction down, drafts & updates up",
+  },
+  {
+    id: "agent",
+    num: "02",
+    title: "Agent Layer",
+    summary: "Where personal, custom and external agents execute the work.",
+    items: ["Personal & custom agents", "Skills & MCPs", "Cloud & local models"],
+    flowBelow: "Live context up, logged decisions down",
+  },
+  {
+    id: "ctx",
+    num: "03",
+    title: "Context Layer",
+    summary: "Your Business Operating Model: data, rules, ontology and memory.",
+    items: ["Structured data", "Decisions & rules", "Connected systems"],
+    flowBelow: null,
+  },
+];
+
 export function Architecture() {
   return (
     <ol
       className="architecture-map"
-      aria-label="Gustav’s data and context architecture"
+      aria-label="Three-layer Business Operating Model"
     >
       {layers.map((layer) => (
         <li key={layer.id}>
-          <div>
+          <div className="layer-head">
+            <span className="layer-num" aria-hidden="true">
+              {layer.num}
+            </span>
             <strong>{layer.title}</strong>
-            <p>{descriptions[layer.id]}</p>
           </div>
-          <div className="tool-icons">
-            {layer.tools.map(({ name, logo }) => (
-              <img
-                key={name}
-                width="26"
-                height="26"
-                src={logo}
-                alt={name}
-                title={name}
-                loading="lazy"
-              />
+          <p>{layer.summary}</p>
+          <ul className="layer-pills" aria-label={layer.title + " capabilities"}>
+            {layer.items.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </div>
+          </ul>
+          {layer.flowBelow && (
+            <span className="layer-flow" aria-hidden="true">
+              ↕ {layer.flowBelow}
+            </span>
+          )}
         </li>
       ))}
     </ol>

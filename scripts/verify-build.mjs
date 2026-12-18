@@ -57,6 +57,7 @@ await Promise.all(expectedFiles.map((path) => access(fileURLToPath(new URL(path,
 
 const offer = JSON.parse(await readFile(new URL("../src/config/fermentary-offer.json", import.meta.url), "utf8"));
 const prerender = new Map();
+const approvedCitations = /Inspired by Notion’s \[?A New Shape for Work\]?(?:\([^)]+\))? and \[?Talk Notion Ep\. 31\]?(?:\([^)]+\))?\./g;
 for (const file of await readdir(distUrl, { recursive: true })) {
   if (!file.endsWith(".html") && !["llms.txt", "llms-full.txt"].includes(file)) continue;
   const raw = await readFile(new URL(file, distUrl), "utf8");
@@ -64,13 +65,13 @@ for (const file of await readdir(distUrl, { recursive: true })) {
   assert.doesNotMatch(raw, retiredCopy, file + " contains retired copy or links");
   if (file.endsWith(".txt")) {
     assert.equal(raw, await readFile(new URL("../public/" + file, import.meta.url), "utf8"));
-    assert.doesNotMatch(raw.replace(/\]\([^)]+\)/g, "]"), retiredProse);
+    assert.doesNotMatch(raw.replace(approvedCitations, "").replace(/\]\([^)]+\)/g, "]"), retiredProse);
     continue;
   }
   const doc = parse(raw);
   const prose = textContent(doc);
   assert.doesNotMatch(prose, retiredCopy, file + " contains retired copy");
-  assert.doesNotMatch(prose, retiredProse, file + " contains retired prose");
+  assert.doesNotMatch(prose.replace(approvedCitations, ""), retiredProse, file + " contains retired prose");
   if (file === "index.html" || file === "fermentary/index.html") {
     const root = findId(doc, "seo-prerender");
     assert.ok(root, file + " lacks #seo-prerender");
@@ -106,7 +107,7 @@ for (const text of [
   assertIncludes(full, text);
 }
 for (const text of [
-  "What we work on", "Early access", "OSM Plugin & MCP server setup", "Starters", "Questions before you start",
+  "Included with every plan", "Early access", "Under development", "OSM Plugin", "OSM MCP server setup", "Starters", "Questions before you start",
   ...offer.tiers.flatMap(tier => [tier.label, tier.summary, tier.usd, tier.dkk]),
   ...offer.practicalTerms.map(term => term.detail),
   ...offer.faqs.flatMap(faq => [faq.question, faq.answer]),

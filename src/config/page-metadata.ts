@@ -84,7 +84,7 @@ export function pageMetadata(key: PageKey) {
 }
 
 function priceSpecification(priceCurrency: string, formatted: string) {
-  const match = formatted.match(/^\$?([\d,]+(?:\.\d+)?)(?: kr\.)?$/);
+  const match = formatted.match(/^\$?([\d,]+(?:\.\d+)?)(?: (?:kr\.|DKK))?$/);
   if (!match) throw new Error("Invalid Fermentary price: " + formatted);
   return {
     "@type": "PriceSpecification",

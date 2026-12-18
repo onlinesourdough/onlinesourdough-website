@@ -144,127 +144,211 @@ We work 1:1 to turn what you know about running your business into your sourdoug
 
 [How we work](https://onlinesourdough.com/fermentary/#plan)
 
-[Private communication](https://onlinesourdough.com/fermentary/#included)
+[Communication](https://onlinesourdough.com/fermentary/#included)
 
 [Operating Model](https://onlinesourdough.com/fermentary/#model)
 
-[What’s included](https://onlinesourdough.com/fermentary/#resources)
+[OSM & MCP](https://onlinesourdough.com/fermentary/#osm)
+
+[Early access](https://onlinesourdough.com/fermentary/#early-access)
+
+[Included](https://onlinesourdough.com/fermentary/#resources)
 
 [Pricing](https://onlinesourdough.com/fermentary/#investment)
 
-## From our first session
+## How we work
 
-You can start with one month and decide from there.
+Start month to month around a real priority, and continue only while it pays off.
 
-### 01 Our first session
+### 01 Onboarding
 
-In our 60-minute kickoff, we map how your business works, choose one change that matters to you and agree on how to test it.
+In a 60-minute kickoff, we map how your business runs, find where your data and context live and agree on a clear roadmap.
 
-### 02 Build together
+### 02 Together
 
-We structure your data and context, write down the rules behind your work and build tools you own. Together we decide where AI agents fit in.
+We structure your data and context, turn recurring work into agentic systems and build tools you own directly in your accounts.
 
-### 03 Run it on your own
+### 03 On your own
 
-Try the setup on your own between sessions. Bring back what didn’t work. We’ll adjust it and record why, so you can keep improving it yourself.
+Test the setup in your real week between sessions. Bring back what worked and what broke so we refine it and document why.
 
 Between sessions
 
-## Private communication
+## Private communication & shared room
 
-Send me a note or a short screen recording while the problem is still in front of you. I’ll look at it myself and suggest what to try next.
+Between sessions you have a direct 1:1 channel with me. Send a note or a short screen recording while a problem is still in front of you. I reply within one working day, Monday to Friday. If we need to sit down and build, we’ll do that in a session.
 
-I reply within one working day, Monday to Friday. If we need to sit down and build, we’ll do that in a session.
+You also join a shared learning room with the other founders in The Fermentary. Your own business data stays private, while everyone swaps setups, agent patterns and real lessons so nobody solves the same problem twice.
 
-What we work on
+### Unblock an agent or workflow fast
 
-### Shape your data and context architecture
+Hit an issue with an MCP connection, a broken skill or an agent misreading a business rule? Drop a short screen recording and get a concrete fix or architecture tweak within one working day.
 
-Decide which systems your team can trust for each figure, which decisions belong in your starter and how everyone stays up to date.
+### Review architecture decisions before rollout
 
-### Turn recurring deliverables into systems
+Share a schema change, a new memory bucket or an updated permission boundary before rolling it out. Get direct feedback on structure and how to keep context clean.
 
-Turn work you deliver every week into a reusable agentic system. Set the rules for each step and decide who approves the result.
+### Learn from the shared Fermentary room
 
-### Keep your starter ready for what comes next
+See how other founders structure their Context Layer, wire up agentic systems and handle edge cases. Share what you build and pick up working patterns without starting from zero.
 
-Step back from daily operations, simplify how the business runs and build an architecture ready for new offers, tools or personal models.
-
-An example from my own business
+How data & context flow
 
 Collaboration Layer
 
-Where I review work and make decisions.
+Where people and agents plan, review and decide together.
+
+Shared workspace
+
+Projects & docs
+
+Reviews & approvals
 
 Agent Layer
 
-T3 Code runs my agents. I use Pi to run local models on my Z13.
+Where personal, custom and external agents execute the work.
+
+Personal & custom agents
+
+Skills & MCPs
+
+Cloud & local models
 
 Context Layer
 
-My Business Operating Model connects decisions to the data behind them.
+Your Business Operating Model: data, rules, ontology and memory.
 
-What you keep
+Structured data
+
+Decisions & rules
+
+Connected systems
+
+Inspired by Notion’s [A New Shape for Work](https://www.notion.com/a-new-shape-for-work) and [Talk Notion Ep. 31](https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s).
+
+The three layers
 
 ## Your Business Operating Model
 
-You get one clear blueprint for how your business runs. It shows where your data lives, which rules guide the work and who makes each decision.
+A shared context system defines the limit of what agents can do. We structure your Context Layer over your connected tools so structured data, rules and decisions flow upward to your Agent Layer and into your Collaboration Layer.
 
-We map how your people, processes, software and AI agents work together so each can pick up where the last left off. We build it all in your own accounts. You keep the tools, the data and the decisions behind them.
+When you review work or change how something runs, those decisions flow back down into the Context Layer. Every person, piece of software and AI agent stays aligned, built entirely in your own accounts.
 
 [See my own architecture](https://starters.onlinesourdough.com/architecture/)
 
-Available with every plan
+Installed in your stack
 
-## What’s included
+## OSM Plugin & MCP server
 
-Every plan includes the full 1:1 collaboration, hands-on architecture work and ongoing access to the method, tools and updates.
+You don’t start from an empty folder. We install OSM, the working routines behind The Onlinesourdough Method, directly into the AI tools and agent workflows you already use.
+
+Your setup stays open and standards-based, and every future update to the OSM Plugin, skills and MCP server is part of our work together.
+
+[Read the OSM setup guide](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
+
+### Prime & Log in daily work
+
+Agents load the right business context at the start of a task (Prime) and record decisions and changes at real checkpoints (Log), so you stop repeating yourself in every new chat.
+
+### Live MCP connection across tools
+
+The OSM MCP server connects your Business Operating Model to Claude Code, Codex, Cursor and custom agents with clear read and write boundaries instead of fragile copy-paste glue.
+
+### Dreaming & ongoing updates
+
+Scheduled memory reviews tidy stale notes and stop context rot so your starter stays sharp as your business evolves.
+
+### Levain workspace (under development)
+
+An AI-native workspace uniting your Collaboration, Agent and Context layers in one place you can share with your team, clients and agents.
+
+### Personal fine-tuned models (early access)
+
+Private models tuned on examples you approve for recurring roles like copywriting, video editing or accounting, running on dedicated hardware so sensitive data stays yours.
+
+### Built directly on your starter
+
+Both plug straight into the Business Operating Model we build together, so nothing has to be rebuilt as new capabilities roll out.
+
+What’s coming next
+
+## Levain & personal models
+
+Fermentary members get early access to what I am building next: Levain, our upcoming workspace, and private fine-tuned models tuned to your voice, standards and domain.
+
+Because your data and context architecture is already structured and owned by you, you are ready to plug straight into private models and new software as they arrive.
+
+## Included with every plan
+
+Every tier gives you the same hands-on 1:1 collaboration, technical architecture work and full access to the method, tools and updates.
 
 ### 60-minute onboarding & business map
 
-We map how your business runs, where your data and context live and leave with a shared roadmap.
+Map how your business runs, locate your data and context and agree on a shared roadmap.
 
-Included
+First month
 
 ### 90-minute 1:1 working sessions
 
-Hands-on architecture, software, AI agent workflows and testing directly in your own tools and accounts.
+Hands-on architecture, agentic workflows and live building directly in your own accounts.
 
-Included
+### Direct 1:1 communication
 
-### Direct private communication
+Notes or screen recordings between sessions, with a personal reply within one working day.
 
-Message me or send a quick screen recording between sessions. I reply personally within one working day, Monday to Friday.
+### Shared Fermentary learning room
 
-Included
+Exchange setups, agent patterns and real lessons openly with the other founders in the room.
 
-### [Your Business Operating Model & starter](https://starters.onlinesourdough.com/the-method/)
+### Your data & context architecture
 
-A documented data and context architecture, memory buckets and reusable agent rules built in your own accounts that you own and keep.
+Business ontology, memory buckets and rules documenting how your company actually runs.
 
-Included
+### [Your Business Operating Model](https://starters.onlinesourdough.com/the-method/)
 
-### [OSM Plugin & MCP server setup](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
+One clear three-layer blueprint connecting people, software and AI agents across your company.
 
-Installed and configured in your AI tools and agent workflows, including every future update to The Onlinesourdough Method.
+### [OSM Plugin installation & updates](https://starters.onlinesourdough.com/guide/osm-setup-guide/)
 
-Included
+Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.
+
+### OSM MCP server setup
+
+Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.
+
+### Agentic systems & custom workflows
+
+Turn recurring deliverables into repeatable agent workflows with clear human approval gates.
+
+### Full documentation & handover notes
+
+Every architectural decision, schema and workflow documented so your team owns it completely.
 
 ### [Full access to Starters](https://starters.onlinesourdough.com/)
 
-Every guide, setup, workflow and template at starters.onlinesourdough.com throughout our work and for 30 days afterwards.
+Every guide, setup and template at starters.onlinesourdough.com during our work and 30 days after.
 
-Included
+### Partner perks & hosting guidance
+
+Cost reviews, security guardrails and partner credits on tools and compute where available.
 
 ### Levain workspace
 
-Early access to the AI-native workspace uniting your Collaboration, Agent and Context layers for your team, clients and AI agents.
+AI-native workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.
 
-Early access
+Under development
 
 ### Personal fine-tuned models
 
-Early access to private AI models tuned to your voice, standards and judgement, hosted on dedicated hardware.
+Private models tuned on examples you approve, hosted on dedicated hardware for recurring roles.
+
+Copywriter
+
+Video editor
+
+Accounting
+
+Custom workflows
 
 Early access
 
@@ -272,28 +356,30 @@ Early access
 
 ## What does it cost?
 
-Choose how often we sit down together. Each session lasts 90 minutes online. Your first month includes an extra 60-minute onboarding session.
+Choose how often we sit down together. Each session lasts 90 minutes. You always get an extra 60-minute onboarding session when you start.
 
 ### 1 session / month
 
 You do the building. We work through the part you’re stuck on.
 
 $1,000
-6,800 kr.
+6,800 DKK
 
 ### 2 sessions / month
 
 We build together, then review what happened when you tried it.
 
 $1,500
-10,300 kr.
+10,300 DKK
 
 ### 4 sessions / month
 
 We meet most weeks to build, test and bring your team into the work.
 
 $2,300
-15,700 kr.
+15,700 DKK
+
+[Get started](https://onlinesourdough.com/fermentary/#join)
 
 No minimum term. Prices exclude VAT. You pay separately for AI usage and hosting on your own accounts, and I share partner perks where available.
 
@@ -310,7 +396,7 @@ Need to move a session? Let me know ideally the day before. Unused sessions can 
 
 ## How to get started
 
-Send me a note by email, on X or on LinkedIn. Mention The Fermentary and tell me a bit about your business.
+Send me an email, message me on X or LinkedIn, and tell me about your business.
 
 hello@gustavonline.com
 
@@ -322,15 +408,23 @@ hello@gustavonline.com
 
 ### Is this just AI automation?
 
-No. Automation is one piece. We look at your whole business, the data behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know.
+No. Automation is one piece. We look at your whole business, the data and context behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know.
 
 ### How much time does it take each week?
 
-Set aside 90 minutes on weeks when we meet. The first month also includes a separate one-hour kickoff. Between sessions, try what we built on work you already have to do. We’ll agree on a test that fits your week.
+Set aside 90 minutes on weeks when we meet, plus a separate 60-minute onboarding session when we start. Between sessions, try what we built on real work you already have to do. We’ll agree on a test that fits your week.
+
+### How does the shared learning room work? Is my business data kept private?
+
+Your business data, architecture and 1:1 sessions stay completely private. The shared room is an optional space where Fermentary founders exchange general setups, agent patterns and lessons learned. You only ever share what you choose to share.
+
+### What are the OSM Plugin and MCP server?
+
+OSM is the working layer behind The Onlinesourdough Method. The plugin adds simple routines (Setup, Prime, Log and Dreaming) so agents load the right context and record decisions, while the MCP server connects your Business Operating Model directly to the AI tools you use.
 
 ### What about Levain and personal fine-tuned models?
 
-You get early access to both as they roll out. Levain brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace you can share with your team, clients and AI agents. We can also tune a personal model with examples you approve. I run it on my hardware for you and your agents.
+Levain is under development and brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace for your team, clients and agents. You also get early access to personal fine-tuned models trained on examples you approve, for areas like copywriting, video editing or accounting, running on dedicated hardware.
 
 ### Can you build it for me?
 
@@ -338,7 +432,7 @@ In The Fermentary we work on it together. If you have a defined project you want
 
 ### How do we get started?
 
-Send me a note by email, on X or on LinkedIn. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date.
+Send me an email or message me on X or LinkedIn. I’ll reply myself, and we’ll agree on what to tackle first, how often to meet and a start date.
 
 ### What should I bring?
 
@@ -348,13 +442,13 @@ A recent example. A report, the last proposal you wrote or a sketch of a product
 
 No. You know how the business works. We can build together during sessions, or you can do more of the technical work yourself.
 
-### Can I start with one month?
+### Can I start month to month?
 
-Yes. You can stop before the next renewal or change how often we meet.
+Yes. There is no minimum term. You can stop before the next renewal or change how often we meet.
 
 ### Do I need to switch tools?
 
-We start with what you use today. If you switch later, the connections will need testing again.
+We start with what you use today. Your Business Operating Model sits over your existing stack, so you stay free to swap tools later without losing your starter.
 
 ### Who owns the work?
 
@@ -362,6 +456,6 @@ You do. We build in your accounts and you decide what an agent can read or chang
 
 ### What happens if I stop?
 
-You keep the setup, the notes and the work we did together. You have another 30 days of access to Starters.
+You keep the setup, the documentation and everything we built together. You also keep 30 days of access to Starters.
 
 Still have a question? [hello@gustavonline.com](mailto:hello@gustavonline.com)

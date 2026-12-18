@@ -3,13 +3,13 @@
   "brochureUrl": "https://app.notion.com/p/3be6d2e17f5680d9958bcf322dcef181",
   "formUrl": "https://gustavanderson.notion.site/4336d2e17f5681e0b246c6b993e97bb5?pvs=105",
   "contactEmail": "hello@gustavonline.com",
-  "syncedAt": "2026-12-15",
+  "syncedAt": "2026-12-18",
   "tiers": [
     {
       "id": "1-per-month",
       "label": "1 session / month",
       "usd": "$1,000",
-      "dkk": "6,800 kr.",
+      "dkk": "6,800 DKK",
       "cadence": "/month",
       "summary": "You do the building. We work through the part you’re stuck on.",
       "featured": false
@@ -18,7 +18,7 @@
       "id": "2-per-month",
       "label": "2 sessions / month",
       "usd": "$1,500",
-      "dkk": "10,300 kr.",
+      "dkk": "10,300 DKK",
       "cadence": "/month",
       "summary": "We build together, then review what happened when you tried it.",
       "featured": true
@@ -27,18 +27,18 @@
       "id": "4-per-month",
       "label": "4 sessions / month",
       "usd": "$2,300",
-      "dkk": "15,700 kr.",
+      "dkk": "15,700 DKK",
       "cadence": "/month",
       "summary": "We meet most weeks to build, test and bring your team into the work.",
       "featured": false
     }
   ],
   "denmarkNote": "My business is based in Denmark, which is why the Danish prices are shown too. All prices exclude VAT.",
-  "noMinimumTerm": "Start with a single month around one concrete piece of work (including your 60-minute onboarding and working session) and only continue if it is useful.",
+  "noMinimumTerm": "Start month to month around a concrete priority (with an extra 60-minute onboarding session included) and only continue while it is useful.",
   "practicalTerms": [
     {
       "label": "Sessions",
-      "detail": "90 minutes online. Your first month includes an extra 60-minute onboarding session."
+      "detail": "90 minutes. You always get an extra 60-minute onboarding session when you start."
     },
     {
       "label": "Direct channel",
@@ -60,15 +60,23 @@
   "faqs": [
     {
       "question": "Is this just AI automation?",
-      "answer": "No. Automation is one piece. We look at your whole business, the data behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know."
+      "answer": "No. Automation is one piece. We look at your whole business, the data and context behind your decisions, the tools you could replace or own and the offers or software you could build from what you already know."
     },
     {
       "question": "How much time does it take each week?",
-      "answer": "Set aside 90 minutes on weeks when we meet. The first month also includes a separate one-hour kickoff. Between sessions, try what we built on work you already have to do. We’ll agree on a test that fits your week."
+      "answer": "Set aside 90 minutes on weeks when we meet, plus a separate 60-minute onboarding session when we start. Between sessions, try what we built on real work you already have to do. We’ll agree on a test that fits your week."
+    },
+    {
+      "question": "How does the shared learning room work? Is my business data kept private?",
+      "answer": "Your business data, architecture and 1:1 sessions stay completely private. The shared room is an optional space where Fermentary founders exchange general setups, agent patterns and lessons learned. You only ever share what you choose to share."
+    },
+    {
+      "question": "What are the OSM Plugin and MCP server?",
+      "answer": "OSM is the working layer behind The Onlinesourdough Method. The plugin adds simple routines (Setup, Prime, Log and Dreaming) so agents load the right context and record decisions, while the MCP server connects your Business Operating Model directly to the AI tools you use."
     },
     {
       "question": "What about Levain and personal fine-tuned models?",
-      "answer": "You get early access to both as they roll out. Levain brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace you can share with your team, clients and AI agents. We can also tune a personal model with examples you approve. I run it on my hardware for you and your agents."
+      "answer": "Levain is under development and brings the Collaboration Layer, Agent Layer and Context Layer together in one AI-native workspace for your team, clients and agents. You also get early access to personal fine-tuned models trained on examples you approve, for areas like copywriting, video editing or accounting, running on dedicated hardware."
     },
     {
       "question": "Can you build it for me?",
@@ -78,7 +86,7 @@
     },
     {
       "question": "How do we get started?",
-      "answer": "Send me a note by email, on X or on LinkedIn. I’ll reply myself, and we’ll agree on the first piece of work, how often to meet and a start date."
+      "answer": "Send me an email or message me on X or LinkedIn. I’ll reply myself, and we’ll agree on what to tackle first, how often to meet and a start date."
     },
     {
       "question": "What should I bring?",
@@ -89,12 +97,12 @@
       "answer": "No. You know how the business works. We can build together during sessions, or you can do more of the technical work yourself."
     },
     {
-      "question": "Can I start with one month?",
-      "answer": "Yes. You can stop before the next renewal or change how often we meet."
+      "question": "Can I start month to month?",
+      "answer": "Yes. There is no minimum term. You can stop before the next renewal or change how often we meet."
     },
     {
       "question": "Do I need to switch tools?",
-      "answer": "We start with what you use today. If you switch later, the connections will need testing again."
+      "answer": "We start with what you use today. Your Business Operating Model sits over your existing stack, so you stay free to swap tools later without losing your starter."
     },
     {
       "question": "Who owns the work?",
@@ -102,7 +110,7 @@
     },
     {
       "question": "What happens if I stop?",
-      "answer": "You keep the setup, the notes and the work we did together. You have another 30 days of access to Starters."
+      "answer": "You keep the setup, the documentation and everything we built together. You also keep 30 days of access to Starters."
     }
   ]
 }
