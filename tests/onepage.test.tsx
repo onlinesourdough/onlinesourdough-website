@@ -61,7 +61,7 @@ describe("The bakery homepage", () => {
     expect(page).toContain("300 DKK");
     expect(page).toContain("raw facts your business creates every day");
     expect(page).toContain("meaning, relationships and rules");
-    expect(page).toContain("switch tomorrow and take everything with you");
+    expect(page).toContain("your business stays adaptable");
     expect(page).toContain("Turn know-how into a new offer");
     expect(page).toContain("Build a leaner business");
     expect(page).toContain("Systematize recurring deliverables");

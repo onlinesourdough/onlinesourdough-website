@@ -164,8 +164,9 @@ export function LandingPage() {
             </p>
             <p>
               Technology evolves fast. Every month brings a more capable AI
-              model or a new tool. When you own your sourdough starter, you can
-              switch tomorrow and take everything with you.
+              model or a new tool. When you own your sourdough starter, your
+              business stays adaptable. You are ready to put whatever comes next
+              to work instead of starting over.
             </p>
             <p>
               Together, we turn your data and context into valuable work by
