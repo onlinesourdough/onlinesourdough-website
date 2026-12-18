@@ -192,53 +192,111 @@ Share a schema change, a new memory bucket or an updated permission boundary bef
 
 See how other founders structure their Context Layer, wire up agentic systems and handle edge cases. Share what you build and pick up working patterns without starting from zero.
 
-How data & context flow
-
-Collaboration Layer
-Humans & agents
-
-Where you plan, review drafts and make decisions together.
-
-Shared workspace
-
-Projects & docs
-
-Reviews & approvals
-
-Agent Layer
-Work in the middle
-
-Personal, custom and external agents running tasks between context and people.
-
-Personal & custom agents
-
-Skills & MCPs
-
-Cloud & local models
-
-Context Layer
-Your sourdough starter
-
-Structured data, business ontology, rules and memory you own.
-
-Structured data
-
-Business ontology
-
-Rules & memory
-
-Connected systems
-CRM, email, docs, finance, code
-
-Inspired by Notion’s [A New Shape for Work](https://www.notion.com/a-new-shape-for-work) and [Talk Notion Ep. 31](https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s).
-
 The three layers
 
 ## Your Business Operating Model
 
-A shared context system defines the limit of what agents can do. We structure your Context Layer over your connected tools so structured data, rules and decisions flow upward to your Agent Layer and into your Collaboration Layer.
+A Business Operating Model connects how your company creates value to the data and technology behind it: people, value streams, capabilities, governance, data and connected systems. Built in your own accounts so every person, piece of software and AI agent works from the same truth.
 
-When you review work or change how something runs, those decisions flow back down into the Context Layer. Every person, piece of software and AI agent stays aligned, built entirely in your own accounts.
+### Collaboration Layer
+
+People, value streams & governance
+
+Organization & ownership
+People
+
+Founders, team and clients with clear accountability for every outcome.
+
+Value streams
+End-to-end
+
+How work moves from enquiry to delivery across shared projects and docs.
+
+Governance & approvals
+Decision rights
+
+Review gates, standards and policies defining what agents do and what humans sign off.
+
+### Agent Layer
+
+Capabilities & execution in the middle
+
+Orchestration & routing
+Skills · MCPs · Models · APIs
+
+From Collaboration Layer
+
+Dispatches work to the right agent or workflow, enforces governance boundaries and returns drafts for human review.
+
+Personal agents
+Daily support
+
+Research, notes, prep and planning grounded in your current priorities.
+
+Custom workflows
+Capabilities
+
+Repeatable agentic systems powering recurring business capabilities.
+
+External & local agents
+Execution
+
+Coding, analysis and private fine-tuned models on cloud or own hardware.
+
+### Context Layer
+
+Your sourdough starter: data, ontology & memory
+
+From the Collaboration Layer
+Approved decisions, standards & updated rules
+
+From the Agent Layer
+Prime loads context at start; Log records outcomes
+
+Business Operating Model
+Semantic model & ontology
+
+The shared source of meaning connecting how your company works to the data behind it. People, software and agents read the same rules instead of starting from zero.
+
+Core domains & memory
+
+Value streams
+Capabilities
+Decisions
+Governance
+Offers
+Clients
+Ways of working
+
+Operational systems & infrastructure
+Raw records stay in your own tools; your starter holds the meaning
+
+Customers
+
+CRM
+Support
+
+Finance
+
+Accounting
+Banking
+
+Files & Code
+
+Docs & Drive
+Repositories
+
+Communication
+
+Email
+Chat
+
+Infrastructure
+
+Hosting
+Local hardware
+
+Inspired by Notion’s [A New Shape for Work](https://www.notion.com/a-new-shape-for-work) and [Talk Notion Ep. 31](https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s), grounded in TOGAF Business Architecture.
 
 [See my own architecture](https://starters.onlinesourdough.com/architecture/)
 

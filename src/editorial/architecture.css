@@ -1,139 +1,401 @@
-.architecture-diagram {
-  --layer-collab: #b87e3e;
-  --layer-collab-bg: rgba(199, 149, 92, 0.11);
-  --layer-agent: #4d7599;
-  --layer-agent-bg: rgba(114, 149, 182, 0.12);
-  --layer-ctx: #5f7a4d;
-  --layer-ctx-bg: rgba(141, 161, 124, 0.13);
-  display: grid;
-  gap: 0;
-}
-:root[data-theme="dark"] .architecture-diagram {
-  --layer-collab: #d9a76a;
-  --layer-collab-bg: rgba(199, 149, 92, 0.14);
-  --layer-agent: #8fb4d6;
-  --layer-agent-bg: rgba(114, 149, 182, 0.15);
-  --layer-ctx: #a3be8c;
-  --layer-ctx-bg: rgba(141, 161, 124, 0.15);
-}
-.architecture-diagram .layer-slot {
-  display: grid;
-}
-.architecture-diagram .layer-card {
-  position: relative;
+/* Three-layer Business Operating Model (Stone / Blue / Sage Liquid Glass,
+   aligned with starters.onlinesourdough.com/architecture/ and TOGAF Business Architecture). */
+.om-stack {
+  --lay-collab: rgba(232, 228, 222, 0.56);
+  --lay-collab-b: rgba(130, 122, 112, 0.24);
+  --lay-agent: rgba(222, 237, 252, 0.56);
+  --lay-agent-b: rgba(128, 174, 218, 0.3);
+  --lay-ctx: rgba(220, 234, 220, 0.58);
+  --lay-ctx-b: rgba(120, 158, 124, 0.3);
+  --rail: rgba(43, 27, 18, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   text-align: left;
-  padding: 15px 17px 15px 20px;
+}
+:root[data-theme="dark"] .om-stack {
+  --lay-collab: rgba(196, 186, 172, 0.08);
+  --lay-collab-b: rgba(255, 242, 223, 0.14);
+  --lay-agent: rgba(104, 168, 224, 0.1);
+  --lay-agent-b: rgba(130, 188, 240, 0.24);
+  --lay-ctx: rgba(138, 176, 142, 0.1);
+  --lay-ctx-b: rgba(154, 194, 158, 0.24);
+  --rail: rgba(255, 242, 223, 0.24);
+}
+
+.om-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.om-tag {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    var(--shadow);
+}
+.fermentary .om-tag h3,
+.om-tag h3 {
+  margin: 0;
+  font: 600 15.5px/1.25 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.om-tag span {
+  font: 500 11.5px/1.4 var(--mono);
+  color: var(--muted);
+  text-wrap: balance;
+}
+.om-body {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    var(--shadow);
+}
+
+.om-row[data-layer="collab"] .om-tag,
+.om-row[data-layer="collab"] .om-body {
+  background: var(--lay-collab);
+  border-color: var(--lay-collab-b);
+}
+.om-row[data-layer="agent"] .om-tag,
+.om-row[data-layer="agent"] .om-body {
+  background: var(--lay-agent);
+  border-color: var(--lay-agent-b);
+}
+.om-row[data-layer="ctx"] .om-tag,
+.om-row[data-layer="ctx"] .om-body {
+  background: var(--lay-ctx);
+  border-color: var(--lay-ctx-b);
+}
+
+.om-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.om-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.om-card {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px;
+  border-radius: 13px;
   background: var(--glass);
   border: 1px solid var(--glass-line);
-  border-left: 3.5px solid var(--layer-accent);
   box-shadow:
-    inset 0 1px var(--rim),
-    0 2px 8px #0001;
-  border-radius: 14px;
+    inset 0 1px 0 var(--glass-hi),
+    var(--shadow);
 }
-.architecture-diagram .layer-collab {
-  --layer-accent: var(--layer-collab);
-  --layer-tint: var(--layer-collab-bg);
-}
-.architecture-diagram .layer-agent {
-  --layer-accent: var(--layer-agent);
-  --layer-tint: var(--layer-agent-bg);
-}
-.architecture-diagram .layer-ctx {
-  --layer-accent: var(--layer-ctx);
-  --layer-tint: var(--layer-ctx-bg);
-}
-.architecture-diagram .layer-head {
+.om-card-head {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2px;
 }
-.architecture-diagram .layer-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--layer-accent);
-  flex: none;
-}
-.architecture-diagram strong {
-  font-size: 15.5px;
+.om-card strong {
+  font: 600 14.5px/1.25 var(--sans);
+  letter-spacing: -0.015em;
   color: var(--text);
-  font-weight: 570;
-  letter-spacing: -0.018em;
 }
-.architecture-diagram .layer-role {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-  background: var(--layer-tint);
-  color: var(--layer-accent);
-  font: 500 11px/1.35 var(--mono);
-  white-space: nowrap;
+.om-meta {
+  display: block;
+  font: 450 10.8px/1.35 var(--mono);
+  color: var(--muted);
 }
-.architecture-diagram .layer-card p {
+.fermentary .om-card p,
+.om-card p {
+  margin: 7px 0 0;
   font-size: 13.5px;
   line-height: 1.48;
-  color: var(--muted);
-  margin: 6px 0 0;
+  color: var(--soft);
   text-wrap: pretty;
 }
-.architecture-diagram .layer-pills {
+
+/* Agent layer: orchestrator bar + connector tree into 3 capabilities */
+.om-agent-arch {
+  display: flex;
+  flex-direction: column;
+}
+.om-orch {
+  background: var(--glass-strong);
+}
+.om-orch-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.om-intake {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  border: 1px solid var(--lay-collab-b);
+  font: 500 11px/1.25 var(--mono);
+  color: var(--soft);
+  max-width: 100%;
+}
+.om-agent-tree {
+  position: relative;
   list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
+  margin: 0;
+  padding: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.om-agent-tree::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: var(--rail);
+  transform: translateX(-0.5px);
+}
+.om-agent-tree::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: calc((100% - 24px) / 6);
+  right: calc((100% - 24px) / 6);
+  height: 1px;
+  background: var(--rail);
+}
+.om-agent-tree > li {
+  position: relative;
+}
+.om-agent-tree > li::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: var(--rail);
+  transform: translateX(-0.5px);
+}
+
+/* Context layer: 3-tier sandwich (feeds -> ports -> semantic model hub -> port -> operational systems tray) */
+.om-ctx-stack {
+  display: flex;
+  flex-direction: column;
+}
+.om-feeds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.om-feed-col {
+  display: flex;
+  flex-direction: column;
+}
+.om-feed {
+  flex: 1;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.om-feed.is-collab {
+  background: linear-gradient(var(--lay-collab), var(--lay-collab)), var(--glass-strong);
+  border-color: var(--lay-collab-b);
+}
+.om-feed.is-agent {
+  background: linear-gradient(var(--lay-agent), var(--lay-agent)), var(--glass-strong);
+  border-color: var(--lay-agent-b);
+}
+.om-feed-title {
+  font: 550 11.5px/1.3 var(--mono);
+  color: var(--text);
+}
+.om-feed-sub {
+  font-size: 12.6px;
+  line-height: 1.42;
+  color: var(--soft);
+}
+
+.om-port {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.om-stem {
+  display: block;
+  width: 1px;
+  height: 9px;
+  background: var(--rail);
+}
+.om-port-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  font: 500 11px/1.35 var(--mono);
+  color: var(--text);
+  text-align: center;
+}
+.om-arrow {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.om-hub {
+  display: grid;
+  grid-template-columns: 1.2fr minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    var(--shadow);
+}
+.om-hub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.om-hub-head strong {
+  font: 600 15.5px/1.2 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.om-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--lay-ctx);
+  border: 1px solid var(--lay-ctx-b);
+  font: 500 10.8px/1.25 var(--mono);
+  color: var(--text);
+}
+.fermentary .om-hub-main p,
+.om-hub-main p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--soft);
+}
+.om-buckets {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.om-buckets-label {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.om-buckets-list {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.architecture-diagram .layer-pills li {
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--line);
-  background: var(--glass-strong);
-  font: 450 11px/1.35 var(--mono);
-  color: var(--soft);
-}
-.architecture-diagram .layer-base {
-  margin-top: 12px;
-  padding: 8px 11px;
-  border-radius: 9px;
-  background: var(--layer-tint);
-  border: 1px dashed var(--line-strong);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.architecture-diagram .layer-base span {
-  font: 550 11.5px/1.35 var(--mono);
-  color: var(--layer-accent);
-}
-.architecture-diagram .layer-base small {
-  font: 400 11.5px/1.35 var(--mono);
-  color: var(--muted);
-}
-.architecture-diagram .layer-bridge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  flex-wrap: wrap;
-  padding: 9px 6px;
-}
-.architecture-diagram .bridge-lane {
+.om-bucket {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font: 450 11px/1.3 var(--mono);
-  color: var(--olive);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  font: 520 12px/1.3 var(--sans);
+  color: var(--text);
 }
-.architecture-diagram .bridge-lane svg {
-  flex: none;
+
+.om-tray {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--glass);
+  border: 1px dashed var(--rail);
 }
+.om-tray-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.om-tray-head strong {
+  font: 600 13.5px/1.3 var(--sans);
+  color: var(--text);
+}
+.om-tray-head span {
+  font: 450 11px/1.35 var(--mono);
+  color: var(--muted);
+}
+.om-tray-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.om-tray-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.om-group-title {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.om-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.om-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  font: 480 12px/1.3 var(--sans);
+  color: var(--text);
+}
+
 .fermentary .architecture-source {
-  margin-top: 14px;
+  margin-top: 16px;
   font: 400 12px/1.5 var(--mono);
   color: var(--muted);
   text-align: center;
@@ -142,4 +404,43 @@
 .fermentary .architecture-source a {
   color: var(--accent-ink);
   text-underline-offset: 3px;
+}
+.fermentary .model-foot {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 860px) {
+  .om-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .om-tag {
+    align-items: flex-start;
+    text-align: left;
+    padding: 12px 14px;
+  }
+  .om-grid-3,
+  .om-agent-tree,
+  .om-feeds,
+  .om-hub {
+    grid-template-columns: 1fr;
+  }
+  .om-agent-tree {
+    padding-top: 12px;
+  }
+  .om-agent-tree::before,
+  .om-agent-tree::after,
+  .om-agent-tree > li::before {
+    display: none;
+  }
+  .om-buckets {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }

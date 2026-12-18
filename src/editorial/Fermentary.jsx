@@ -222,49 +222,47 @@ function WorkingTogether() {
 function ArchitectureAndStack() {
   return (
     <>
-      <section className="pair" id="model">
-        <figure className="own-setup">
-          <figcaption className="period">How data &amp; context flow</figcaption>
-          <Architecture />
-          <p className="architecture-source">
-            Inspired by Notion’s{" "}
-            <a
-              href="https://www.notion.com/a-new-shape-for-work"
-              target="_blank"
-              rel="noreferrer"
-            >
-              A New Shape for Work
-            </a>{" "}
-            and{" "}
-            <a
-              href="https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Talk Notion Ep. 31
-            </a>
-            .
-          </p>
-        </figure>
-        <div>
+      <section className="model-section" id="model">
+        <div className="section-lead">
           <span className="period">The three layers</span>
-          <h2>Your Business Operating Model</h2>
+          <h2>
+            Your Business <em>Operating Model</em>
+          </h2>
           <p>
-            A shared context system defines the limit of what agents can do. We
-            structure your Context Layer over your connected tools so structured
-            data, rules and decisions flow upward to your Agent Layer and into
-            your Collaboration Layer.
+            A Business Operating Model connects how your company creates value
+            to the data and technology behind it: people, value streams,
+            capabilities, governance, data and connected systems. Built in your
+            own accounts so every person, piece of software and AI agent works
+            from the same truth.
           </p>
-          <p>
-            When you review work or change how something runs, those decisions
-            flow back down into the Context Layer. Every person, piece of
-            software and AI agent stays aligned, built entirely in your own
-            accounts.
-          </p>
-          <a className="text-link" href={library + "/architecture/"}>
-            See my own architecture <Chevron />
-          </a>
         </div>
+        <figure className="own-setup">
+          <Architecture />
+          <div className="model-foot">
+            <p className="architecture-source">
+              Inspired by Notion’s{" "}
+              <a
+                href="https://www.notion.com/a-new-shape-for-work"
+                target="_blank"
+                rel="noreferrer"
+              >
+                A New Shape for Work
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Talk Notion Ep. 31
+              </a>
+              , grounded in TOGAF Business Architecture.
+            </p>
+            <a className="text-link" href={library + "/architecture/"}>
+              See my own architecture <Chevron />
+            </a>
+          </div>
+        </figure>
       </section>
       <section className="pair" id="osm">
         <div>

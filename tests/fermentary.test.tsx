@@ -38,7 +38,10 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain("GrokBot");
     expect(html).toContain("Browse Starters");
     expect(html).toContain("partner perks where available");
-    expect(html).toContain("Your Business Operating Model");
+    expect(html).toContain("Your Business <em>Operating Model</em>");
+    expect(html).toContain("Value streams");
+    expect(html).toContain("Governance &amp; approvals");
+    expect(html).toContain("TOGAF Business Architecture");
     expect(html).toContain("A New Shape for Work");
     expect(html).toContain("Talk Notion Ep. 31");
     expect(html).toContain("table-vignette-light.png");

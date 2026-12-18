@@ -57,7 +57,7 @@ await Promise.all(expectedFiles.map((path) => access(fileURLToPath(new URL(path,
 
 const offer = JSON.parse(await readFile(new URL("../src/config/fermentary-offer.json", import.meta.url), "utf8"));
 const prerender = new Map();
-const approvedCitations = /Inspired by Notion’s \[?A New Shape for Work\]?(?:\([^)]+\))? and \[?Talk Notion Ep\. 31\]?(?:\([^)]+\))?\./g;
+const approvedCitations = /Inspired by Notion’s \[?A New Shape for Work\]?(?:\([^)]+\))? and \[?Talk Notion Ep\. 31\]?(?:\([^)]+\))?(?:, grounded in TOGAF Business Architecture)?\./g;
 for (const file of await readdir(distUrl, { recursive: true })) {
   if (!file.endsWith(".html") && !["llms.txt", "llms-full.txt"].includes(file)) continue;
   const raw = await readFile(new URL(file, distUrl), "utf8");
