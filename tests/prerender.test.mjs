@@ -38,7 +38,7 @@ describe("Prerendered site and machine-readable content", () => {
     expect(files["llms.txt"]).toContain("https://mcp.onlinesourdough.com/mcp");
     expect(files["llms.txt"]).toContain("https://github.com/onlinesourdough/OSM-plugin");
     expect(files["llms-full.txt"]).toContain("# My business runs on a sourdough starter.");
-    expect(files["llms-full.txt"]).toContain("## What is your starter?");
+    expect(files["llms-full.txt"]).toContain("## What is your sourdough starter?");
     for (const { question, answer } of offer.faqs) {
       expect(files["llms-full.txt"]).toContain(`### ${question}\n\n${answer}`);
     }

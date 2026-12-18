@@ -97,37 +97,43 @@ export function LandingPage() {
         <section id="method" className="sec" aria-labelledby="method-h">
           <div className="prose">
             <h2 id="method-h">
-              What is your <em>starter?</em>
+              What is your <em>sourdough starter?</em>
             </h2>
             <p>
-              At home, my girlfriend bakes sourdough. She feeds her starter with{" "}
-              <strong>flour and water</strong>, uses some in the dough and keeps
-              the rest <strong>for the next bake.</strong>
+              At home, my girlfriend bakes sourdough. You start a sourdough
+              starter with two simple things: <strong>flour and water.</strong>
             </p>
             <p>
-              Watching her do that made me realize a business works the same
-              way. Her starter lives on flour and water. Mine runs on{" "}
-              <strong>data and context.</strong> Both have to be fed and kept
-              alive.
+              Once you mix flour and water together, it comes alive. You use
+              part of it to bake and keep the rest for next time.{" "}
+              <strong>To keep it alive, you have to keep feeding it.</strong>{" "}
+              If you forget about it, it dies.
             </p>
             <p>
-              Your <strong>data</strong> tells you what happened. It’s there in
-              your customer records, past projects, emails and files.
+              Watching her do that made me realize a business works the exact
+              same way. Your business has two ingredients too:{" "}
+              <strong>data and context.</strong>
             </p>
             <p>
-              <strong>Context</strong> is what makes your business yours. How
-              do you decide what to charge? What does good work look like to
-              your clients? Why did you change the way you work last month?
+              <strong>Data</strong> is what happened. It’s there in your
+              customer records, past projects, emails and files.
             </p>
             <p>
-              Keep feeding those answers alongside your data and you have a
-              living <strong>starter.</strong> Every new colleague, piece of
-              software and AI agent can work from the same understanding instead
-              of having to guess.
+              <strong>Context</strong> is how you actually run things. How do
+              you decide what to charge? What does good work look like to your
+              clients? Why did you change the way you work last month?
             </p>
             <p>
-              The AI model is the <strong>oven.</strong> You can switch ovens
-              tomorrow and take your starter with you.
+              Mix your data and context together and you have your{" "}
+              <strong>online sourdough starter.</strong> Keep feeding it with
+              what you learn from each project and it stays alive. Every new
+              colleague, piece of software and AI agent can work from the same
+              understanding instead of having to guess.
+            </p>
+            <p>
+              Technology evolves fast. Every month brings a more capable AI
+              model or a new tool. When you own your sourdough starter, you can
+              switch tomorrow and take everything with you.
             </p>
             <p>
               Together, we turn your data and context into valuable work by

@@ -22,7 +22,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain("GrokBot");
     expect(html).toContain("Browse Starters");
     expect(html).toContain("partner perks where available");
-    expect(html).toContain("My AI Operating Model");
+    expect(html).toContain("My Business Operating Model");
     expect(html.replace(/<[^>]*>/g, "")).not.toContain("Notion");
     expect(html).toContain("table-vignette-light.png");
     expect(html).not.toContain("<iframe");

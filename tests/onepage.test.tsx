@@ -23,7 +23,7 @@ describe("The bakery homepage", () => {
       ["My business runs on", "a", "sourdough starter."],
     ]);
     const method = page.split('id="method"')[1].split("</section>")[0];
-    expect(method).toContain("What is your <em>starter?</em>");
+    expect(method).toContain("What is your <em>sourdough starter?</em>");
     expect(method.split("</p>").at(-1)).toContain("https://starters.onlinesourdough.com/the-method/");
     expect(method.split("</p>").at(-2)).toContain(
       "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
@@ -59,7 +59,7 @@ describe("The bakery homepage", () => {
     expect(page).toContain("set up our Wi-Fi router");
     expect(page).toContain("customer records, past projects, emails and files");
     expect(page).toContain("How do you decide what to charge?");
-    expect(page).toContain("switch ovens tomorrow and take your starter with you");
+    expect(page).toContain("switch tomorrow and take everything with you");
     expect(page).toContain("Turn know-how into a new offer");
     expect(page).toContain("Build a leaner business");
     expect(page).toContain("Systematize recurring deliverables");

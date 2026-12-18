@@ -78,16 +78,17 @@ function Setup() {
         </figure>
         <div>
           <span className="period">What you keep</span>
-          <h2>Your AI Operating Model</h2>
+          <h2>Your Business Operating Model</h2>
           <p>
-            You get one blueprint for your business. It shows where your data
-            lives, which rules guide the work and who makes each decision.
+            You get one clear blueprint for how your business runs. It shows
+            where your data lives, which rules guide the work and who makes
+            each decision.
           </p>
           <p>
-            We map how people, software and AI agents work together so each
-            can pick up where the last left off. We build it all in your own
-            accounts. You keep the tools, the data and the decisions behind
-            them.
+            We map how your people, processes, software and AI agents work
+            together so each can pick up where the last left off. We build it
+            all in your own accounts. You keep the tools, the data and the
+            decisions behind them.
           </p>
           <a className="text-link" href={library + "/architecture/"}>
             See my own architecture <Chevron />
@@ -128,7 +129,7 @@ function Setup() {
             ],
             [
               "04",
-              "Your AI Operating Model & starter",
+              "Your Business Operating Model & starter",
               "A documented data and context architecture, memory buckets and reusable agent rules built in your own accounts that you own and keep.",
               "Included",
               library + "/the-method/",
@@ -222,8 +223,8 @@ export function FermentaryPage() {
         <h1>The Fermentary</h1>
         <p>
           We work 1:1 to turn what you know about running your business
-          into your starter. Together we design your data and context
-          architecture and build an AI Operating Model you own.
+          into your sourdough starter. Together we design your data and context
+          architecture and build a Business Operating Model you own.
         </p>
         <div className="actions">
           <a className="btn" href="#join">
@@ -237,7 +238,7 @@ export function FermentaryPage() {
         <nav className="topics" aria-label="Explore the collaboration">
           <a href="#plan">How we work</a>
           <a href="#included">Private communication</a>
-          <a href="#model">AI Operating Model</a>
+          <a href="#model">Operating Model</a>
           <a href="#resources">What’s included</a>
           <a href="#investment">Pricing</a>
         </nav>

@@ -6,7 +6,7 @@
 
 - [onlinesourdough homepage](https://onlinesourdough.com/)
 - [Starters](https://starters.onlinesourdough.com/) and [The Onlinesourdough Method](https://starters.onlinesourdough.com/the-method/)
-- [The Fermentary](https://onlinesourdough.com/fermentary/) – Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build an AI Operating Model you own.
+- [The Fermentary](https://onlinesourdough.com/fermentary/) – Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build a Business Operating Model you own.
 - [Monday newsletter](https://onlinesourdough.com/#newsletter)
 - [Full homepage and Fermentary text](https://onlinesourdough.com/llms-full.txt)
 

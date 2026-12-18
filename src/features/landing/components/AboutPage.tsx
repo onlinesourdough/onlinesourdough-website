@@ -27,7 +27,7 @@ export function AboutPage() {
           <div className="sec-head"><h2 id="method-h">The Onlinesourdough Method</h2></div>
           <div className="sec-body">
             <p>Start with one task. Find the information you rely on, write down the decisions behind it and check what AI produces against your own work.</p>
-            <p>That’s how I build my AI Operating Model. My invoicing software holds the numbers. I keep the rules for when to send a reminder and when to call someone myself. I can use those rules to automate reminders or delegate follow-ups to an agent.</p>
+            <p>That’s how I build my Business Operating Model. My invoicing software holds the numbers. I keep the rules for when to send a reminder and when to call someone myself. I can use those rules to automate reminders or delegate follow-ups to an agent.</p>
             <a className="link" href={resourcesOrigin + "/the-method/"}>Try the method <Chevron /></a>
           </div>
         </section>

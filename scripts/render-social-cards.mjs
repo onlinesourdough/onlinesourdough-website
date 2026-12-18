@@ -13,9 +13,9 @@ const out = new URL("../public/assets/share/", import.meta.url);
 await mkdir(out, { recursive: true });
 
 const cards = [
-  ["home", "Automate work<br>and build software<br><em>with AI.</em>", "complete-bake-lofi-v3-transparent", "onlinesourdough.com"],
+  ["home", "My business runs<br>on a <em>sourdough<br>starter.</em>", "complete-bake-lofi-v3-transparent", "onlinesourdough.com"],
   ["method", "Why<br><em>sourdough?</em>", "inner-circle-lofi-v3-transparent", "The Onlinesourdough Method"],
-  ["fermentary", "The<br>Fermentary <em>1:1</em>", "fermentary-table-icon-v4", "Build your AI Operating Model"],
+  ["fermentary", "The<br>Fermentary <em>1:1</em>", "fermentary-table-icon-v4", "Build your Business Operating Model"],
   ["brochure", "The Fermentary<br><em>brochure</em>", "resources-lofi-v3-transparent", "Sessions, pricing and terms"],
   ["newsletter", "Notes from<br><em>Gustav</em>", "content-lofi-v3-transparent", "The onlinesourdough newsletter"],
 ];

@@ -182,14 +182,14 @@ export const pageSeo = {
   fermentary: {
     path: "/fermentary/",
     title: "The Fermentary | onlinesourdough",
-    description: "Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build an AI Operating Model you own.",
+    description: "Business transformation through data, context and agentic systems. Work 1:1 with Gustav to build a Business Operating Model you own.",
     image: "fermentary",
-    alt: "The Fermentary 1:1. Build your AI Operating Model. Two chairs at a table with a laptop.",
+    alt: "The Fermentary 1:1. Build your Business Operating Model. Two chairs at a table with a laptop.",
   },
   brochure: {
     path: "/fermentary/brochure/",
     title: "Get the Fermentary brochure | onlinesourdough",
-    description: "Ongoing 1:1 sessions to build your AI Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
+    description: "Ongoing 1:1 sessions to build your Business Operating Model. Get the Fermentary brochure with our approach, session levels, pricing and terms.",
     image: "brochure",
     alt: "The Fermentary brochure. Sessions, pricing and terms. A folder of papers and drawing tools.",
     noindex: true,

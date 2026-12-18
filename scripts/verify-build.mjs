@@ -99,7 +99,7 @@ for (const text of [
   "Not the bread kind.",
   "An online starter for how your business actually works.",
   "Starters",
-  "What is your starter?",
+  "What is your sourdough starter?",
 ]) {
   assertIncludes(prerender.get("index.html"), text);
   assertIncludes(full, text);

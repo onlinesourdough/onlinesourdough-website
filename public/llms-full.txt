@@ -18,19 +18,21 @@ I recently drove two hours to pick up this 30-inch Apple Cinema Display for 300 
 
 Very heavy. Worth the drive.
 
-## What is your starter?
+## What is your sourdough starter?
 
-At home, my girlfriend bakes sourdough. She feeds her starter with flour and water, uses some in the dough and keeps the rest for the next bake.
+At home, my girlfriend bakes sourdough. You start a sourdough starter with two simple things: flour and water.
 
-Watching her do that made me realize a business works the same way. Her starter lives on flour and water. Mine runs on data and context. Both have to be fed and kept alive.
+Once you mix flour and water together, it comes alive. You use part of it to bake and keep the rest for next time. To keep it alive, you have to keep feeding it. If you forget about it, it dies.
 
-Your data tells you what happened. It’s there in your customer records, past projects, emails and files.
+Watching her do that made me realize a business works the exact same way. Your business has two ingredients too: data and context.
 
-Context is what makes your business yours. How do you decide what to charge? What does good work look like to your clients? Why did you change the way you work last month?
+Data is what happened. It’s there in your customer records, past projects, emails and files.
 
-Keep feeding those answers alongside your data and you have a living starter. Every new colleague, piece of software and AI agent can work from the same understanding instead of having to guess.
+Context is how you actually run things. How do you decide what to charge? What does good work look like to your clients? Why did you change the way you work last month?
 
-The AI model is the oven. You can switch ovens tomorrow and take your starter with you.
+Mix your data and context together and you have your online sourdough starter. Keep feeding it with what you learn from each project and it stays alive. Every new colleague, piece of software and AI agent can work from the same understanding instead of having to guess.
+
+Technology evolves fast. Every month brings a more capable AI model or a new tool. When you own your sourdough starter, you can switch tomorrow and take everything with you.
 
 Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.
 
@@ -126,7 +128,7 @@ Source: https://onlinesourdough.com/fermentary/
 
 # The Fermentary
 
-We work 1:1 to turn what you know about running your business into your starter. Together we design your data and context architecture and build an AI Operating Model you own.
+We work 1:1 to turn what you know about running your business into your sourdough starter. Together we design your data and context architecture and build a Business Operating Model you own.
 
 [Work with me](https://onlinesourdough.com/fermentary/#join)
 
@@ -136,7 +138,7 @@ We work 1:1 to turn what you know about running your business into your starter.
 
 [Private communication](https://onlinesourdough.com/fermentary/#included)
 
-[AI Operating Model](https://onlinesourdough.com/fermentary/#model)
+[Operating Model](https://onlinesourdough.com/fermentary/#model)
 
 [What’s included](https://onlinesourdough.com/fermentary/#resources)
 
@@ -192,15 +194,15 @@ T3 Code runs my agents. I use Pi to run local models on my Z13.
 
 Context Layer
 
-My AI Operating Model connects decisions to the data behind them.
+My Business Operating Model connects decisions to the data behind them.
 
 What you keep
 
-## Your AI Operating Model
+## Your Business Operating Model
 
-You get one blueprint for your business. It shows where your data lives, which rules guide the work and who makes each decision.
+You get one clear blueprint for how your business runs. It shows where your data lives, which rules guide the work and who makes each decision.
 
-We map how people, software and AI agents work together so each can pick up where the last left off. We build it all in your own accounts. You keep the tools, the data and the decisions behind them.
+We map how your people, processes, software and AI agents work together so each can pick up where the last left off. We build it all in your own accounts. You keep the tools, the data and the decisions behind them.
 
 [See my own architecture](https://starters.onlinesourdough.com/architecture/)
 
@@ -228,7 +230,7 @@ Message me or send a quick screen recording between sessions. I reply personally
 
 Included
 
-### [Your AI Operating Model & starter](https://starters.onlinesourdough.com/the-method/)
+### [Your Business Operating Model & starter](https://starters.onlinesourdough.com/the-method/)
 
 A documented data and context architecture, memory buckets and reusable agent rules built in your own accounts that you own and keep.
 
