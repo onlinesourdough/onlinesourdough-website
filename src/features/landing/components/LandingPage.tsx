@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Chevron } from "../../../bakery/BakeryIcons";
 import { NewsletterForm } from "../../../family/NewsletterPage";
 import { localReview, resourcesOrigin } from "../../../family/preview";
 import { WalkInCounter } from "../../../bakery/WalkInCounter";
@@ -11,6 +12,7 @@ import "./editorial.css";
 export function LandingPage() {
   const media = useMedia();
   const { theme } = useBakeryTheme();
+  const [storiesSubscribed, setStoriesSubscribed] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   return (
     <>
@@ -62,10 +64,20 @@ export function LandingPage() {
       </section>
       <div className="wrap">
         <section className="about" id="about">
-          <div className="prose">
+          <article className="about-letter">
             <h2>
               Hey, I’m <em>Gustav.</em>
             </h2>
+            <figure className="about-desk">
+              <img
+                src="/assets/letters/office-display.webp"
+                alt="My 300 DKK Apple Cinema Display at the office"
+                width="810"
+                height="1080"
+                loading="lazy"
+              />
+              <figcaption>Very heavy. Worth the drive.</figcaption>
+            </figure>
             <p>
               I live in Denmark with my family. I’m a dad of two and I study IT
               architecture.
@@ -89,93 +101,89 @@ export function LandingPage() {
               Display for 300 DKK. It’s on my desk at the office now. Having it
               there takes me right back to those days with my dad.
             </p>
-          </div>
-          <figure>
-            <img
-              src="/assets/letters/office-display.webp"
-              alt="My Apple Cinema Display beside my laptop, with a neon planet on the office wall"
-              width="810"
-              height="1080"
-              loading="lazy"
-            />
-            <figcaption>Very heavy. Worth the drive.</figcaption>
-          </figure>
-        </section>
-        <section id="method" className="sec" aria-labelledby="method-h">
-          <div className="prose">
-            <h2 id="method-h">
-              Exactly what an <em>online sourdough starter</em> is
-            </h2>
-            <p>
-              At home, my girlfriend bakes sourdough bread. Being as curious as
-              I am, I started asking her how it actually works. What is a
-              sourdough starter? How do you get bakes this good?
-            </p>
-            <p>
-              For Christmas I bought her a new cast-iron pot in a nice green
-              color because her old one is worn out.
-            </p>
-            <figure className="method-photo">
-              <img
-                src="/assets/letters/sourdough-pots.webp"
-                alt="A brand-new green cast-iron pot beside the worn-out black one on an oak desk next to a laptop and leather notebook"
-                width="1280"
-                height="736"
-                loading="lazy"
-              />
-              <figcaption>
-                New green pot on the left. Worn-out veteran on the right.
-              </figcaption>
-            </figure>
-            <p>
-              She taught me it’s really simple. You start with two things:{" "}
-              <strong>flour and water.</strong> Flour on its own is just dry
-              powder. Mix them together and it comes alive. You use part of it
-              to bake and keep the rest for next time.{" "}
-              <strong>To keep it alive, you have to keep feeding it.</strong>{" "}
-              If you forget about it, it dies.
-            </p>
-            <p>
-              That made me realize the knowledge inside a business works the
-              exact same way. It starts with two ingredients too:{" "}
-              <strong>data and context.</strong>
-            </p>
-            <p>
-              <strong>Data</strong> is the raw facts your business creates every
-              day: your clients, past projects, emails, numbers and files. On
-              its own, data is like dry flour. It sits there, but it doesn’t
-              explain itself.
-            </p>
-            <p>
-              <strong>Context</strong> is the meaning, relationships and rules
-              wrapped around it. Your system can show a client, their last
-              project and two weeks of silence. Context is knowing they are a
-              long-term partner, what good work looks like to them, who signs
-              off and why you paused last month. It enriches your data and
-              turns raw facts into real understanding.
-            </p>
-            <p>
-              Mix your data and context together and you have your{" "}
-              <strong>online sourdough starter.</strong> Keep feeding it with
-              what you learn as you build and grow your business, and it stays
-              alive. Every new colleague, piece of software and AI agent can
-              work from the same understanding instead of having to guess.
-            </p>
-            <p>
-              Technology evolves fast. Every month brings a more capable AI
-              model or a new tool. When you own your sourdough starter, your
-              business stays adaptable. You are ready to put whatever comes next
-              to work instead of starting over.
-            </p>
-            <p>
-              Together, we turn your data and context into valuable work by
-              rethinking how people, software, and AI agents transform your
-              business.
-            </p>
-            <a className="ink-link" href={resourcesOrigin + "/the-method/"}>
-              The Onlinesourdough Method
-            </a>
-          </div>
+            <div id="method" className="letter-method" aria-labelledby="method-h">
+              <h2 id="method-h">
+                Exactly what a <em>sourdough starter</em> is
+              </h2>
+              <p>
+                At home, my girlfriend bakes sourdough. She showed me how a
+                little <strong>flour and water</strong> becomes a starter. You
+                use some, keep the rest and feed it again.
+              </p>
+              <div className="method-photos">
+                <figure className="method-snap is-left">
+                  <img
+                    src="/assets/letters/sourdough-pots.webp"
+                    alt="A brand-new green cast-iron pot beside the worn-out black one on an oak desk"
+                    width="1280"
+                    height="736"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    Her new green cast-iron pot for Christmas, beside the
+                    worn-out old one.
+                  </figcaption>
+                </figure>
+                <figure className="method-snap is-right">
+                  <img
+                    src="/assets/letters/sourdough-loaf.jpg"
+                    alt="A freshly baked golden scored sourdough loaf resting on a wooden board in morning daylight"
+                    width="1500"
+                    height="2000"
+                    loading="lazy"
+                  />
+                  <figcaption>This is why I started asking questions.</figcaption>
+                </figure>
+              </div>
+              <p className="method-bridge">
+                My online starter has two ingredients too.{" "}
+                <strong>Data and context.</strong>
+              </p>
+              <dl className="method-rows">
+                <div className="method-row">
+                  <dt>Data</dt>
+                  <dd>
+                    The raw facts your business creates every day: your clients,
+                    past projects, emails, numbers and files. On its own, data
+                    is like dry flour. It sits there, but it doesn’t explain
+                    itself.
+                  </dd>
+                </div>
+                <div className="method-row">
+                  <dt>Context</dt>
+                  <dd>
+                    The meaning, relationships and rules wrapped around it.
+                    Knowing a quiet client is a long-term partner, what good
+                    work looks like to them and why you paused last month turns
+                    raw facts into real understanding.
+                  </dd>
+                </div>
+              </dl>
+              <div className="method-connector" aria-hidden="true">
+                <span className="method-connector-stem" />
+                <span className="method-connector-badge">Data + Context</span>
+                <span className="method-connector-arrow">↓</span>
+              </div>
+              <div className="method-starter-result">
+                <span className="method-starter-label">Your starter</span>
+                <p>
+                  Mix data and context together and keep feeding it as your
+                  business grows. Every new colleague, piece of software and
+                  agent works from the same understanding, and your business
+                  stays adaptable no matter how fast tech changes or what gets
+                  released next.
+                </p>
+              </div>
+              <p className="method-closing">
+                Together, we turn your data and context into valuable work by
+                rethinking how people, software, and AI agents transform your
+                business.
+              </p>
+              <a className="ink-link" href={resourcesOrigin + "/the-method/"}>
+                The Onlinesourdough Method
+              </a>
+            </div>
+          </article>
         </section>
         <section
           className="examples"
@@ -247,6 +255,82 @@ export function LandingPage() {
           </div>
         </section>
         <section
+          className="home-stories"
+          id="stories"
+          aria-labelledby="home-stories-title"
+        >
+          <div className="home-stories-gallery">
+            <figure className="home-stories-lead">
+              <img
+                src="/assets/letters/office-display.webp"
+                alt="Gustav's 30-inch Apple Cinema Display beside his laptop on his desk in Denmark"
+                width="810"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: "50% 60%" }}
+                className="is-visible"
+              />
+            </figure>
+            <div className="home-stories-pair">
+              <div
+                className="home-stories-sub is-narrow is-coming-soon"
+                role="img"
+                aria-label="Paid community handover photos coming soon"
+              >
+                <div className="home-stories-placeholder">
+                  <span className="home-stories-badge">Coming soon</span>
+                  <span className="home-stories-label">Founder handover</span>
+                </div>
+              </div>
+              <div
+                className="home-stories-sub is-wide is-coming-soon"
+                role="img"
+                aria-label="Live 1:1 build clips coming soon"
+              >
+                <div className="home-stories-placeholder">
+                  <span className="home-stories-badge">Filming next</span>
+                  <span className="home-stories-label">
+                    Live 1:1 build on camera
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p className="home-stories-note">
+              My desk in Denmark. More founder photos and clips coming soon.
+            </p>
+          </div>
+          <div className="home-stories-copy">
+            <h2 id="home-stories-title">
+              Founder <em>stories</em>
+            </h2>
+            <p>
+              I’ve been spending time with other founders here in Denmark. Read
+              what we built together, or sign up to get new stories and lessons
+              as they go out.
+            </p>
+            <div className="home-stories-action">
+              <a className="btn" href="/stories/">
+                Read the stories <Chevron />
+              </a>
+            </div>
+            <div className="home-stories-signup">
+              <p className="home-stories-signup-label">
+                Get the next story by email
+              </p>
+              {storiesSubscribed ? (
+                <p className="received" role="status">
+                  {localReview
+                    ? "Preview complete. No address was added to the list."
+                    : "You are on the list. See you on Monday."}
+                </p>
+              ) : (
+                <NewsletterForm onSuccess={() => setStoriesSubscribed(true)} />
+              )}
+            </div>
+          </div>
+        </section>
+        <section
           className="possibilities"
           id="build"
           aria-labelledby="outcomes-title"
@@ -266,7 +350,7 @@ export function LandingPage() {
             <article>
               <h3>Build a leaner business</h3>
               <p>
-                Let sales and delivery share the same data and tools. You can
+                Let sales and delivery share the same data and systems. You can
                 grow without adding a new subscription or a messy handoff at
                 every step.
               </p>
@@ -365,89 +449,6 @@ export function LandingPage() {
             <p className="letter-date">December 2026</p>
           </article>
         </div>
-      </div>
-      <section id="newsletter" className="invite">
-        <div className="invite-card">
-          <div className="invite-copy">
-            <div className="mail-heading">
-              <svg
-                viewBox="0 0 11 8"
-                width="44"
-                height="32"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <rect x="0.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="1.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="2.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="3.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="4.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="5.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="6.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="7.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="8.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="9.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="0.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="1.09" width=".82" height=".82"></rect>
-                <rect x="1.09" y="1.09" width=".82" height=".82"></rect>
-                <rect x="9.09" y="1.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="1.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="2.09" width=".82" height=".82"></rect>
-                <rect x="2.09" y="2.09" width=".82" height=".82"></rect>
-                <rect x="8.09" y="2.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="2.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="3.09" width=".82" height=".82"></rect>
-                <rect x="3.09" y="3.09" width=".82" height=".82"></rect>
-                <rect x="7.09" y="3.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="3.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="4.09" width=".82" height=".82"></rect>
-                <rect x="4.09" y="4.09" width=".82" height=".82"></rect>
-                <rect x="5.09" y="4.09" width=".82" height=".82"></rect>
-                <rect x="6.09" y="4.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="4.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="5.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="5.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="6.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="6.09" width=".82" height=".82"></rect>
-                <rect x="0.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="1.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="2.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="3.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="4.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="5.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="6.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="7.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="8.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="9.09" y="7.09" width=".82" height=".82"></rect>
-                <rect x="10.09" y="7.09" width=".82" height=".82"></rect>
-              </svg>
-              <h2>
-                A letter every <em>Monday.</em>
-              </h2>
-            </div>
-            <p>
-              At least one letter every Monday with real notes from running my
-              business, working with clients, what I’m learning and life away
-              from my desk. Take what’s useful and leave the rest.{" "}
-              <a href="https://gustavonline.com/newsletter/">
-                Browse the letters
-              </a>
-            </p>
-          </div>
-          <div className="invite-form">
-            {subscribed ? (
-              <p className="received" role="status">
-                {localReview
-                  ? "Preview complete. No address was added to the list."
-                  : "You are on the list. See you on Monday."}
-              </p>
-            ) : (
-              <NewsletterForm onSuccess={() => setSubscribed(true)} />
-            )}
-          </div>
-        </div>
-      </section>
-      <div className="wrap">
         <section className="reading" aria-labelledby="reading-title">
           <h2 id="reading-title">
             From my <em>messy desk</em>
@@ -506,6 +507,33 @@ export function LandingPage() {
           </div>
         </section>
       </div>
+      <section id="newsletter" className="invite">
+        <div className="invite-card">
+          <div className="invite-copy">
+            <h2>
+              Letter every <em>Monday.</em>
+            </h2>
+            <p>
+              Real notes from running my business, working with clients and life
+              away from my desk.{" "}
+              <a href="https://gustavonline.com/newsletter/">
+                Browse the letters
+              </a>
+            </p>
+          </div>
+          <div className="invite-form">
+            {subscribed ? (
+              <p className="received" role="status">
+                {localReview
+                  ? "Preview complete. No address was added to the list."
+                  : "You are on the list. See you on Monday."}
+              </p>
+            ) : (
+              <NewsletterForm onSuccess={() => setSubscribed(true)} />
+            )}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

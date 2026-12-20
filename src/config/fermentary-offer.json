@@ -50,7 +50,7 @@
     },
     {
       "label": "Third-party costs",
-      "detail": "AI usage, compute, hosting and other third-party costs stay on your own accounts. We review expected costs as we build."
+      "detail": "AI usage, compute, hosting and other third-party costs stay directly with your providers. We review expected costs as we build."
     },
     {
       "label": "Rescheduling & holidays",
@@ -106,7 +106,7 @@
     },
     {
       "question": "Who owns the work?",
-      "answer": "You do. We build in your accounts and you decide what an agent can read or change."
+      "answer": "You do. We build directly in your own setup and you decide what an agent can read or change."
     },
     {
       "question": "What happens if I stop?",

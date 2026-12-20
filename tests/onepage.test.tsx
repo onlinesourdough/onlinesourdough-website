@@ -22,8 +22,16 @@ describe("The bakery homepage", () => {
       .map(match => match.slice(1))).toEqual([
       ["My business runs on", "a", "sourdough starter."],
     ]);
+    const about = page.split('id="about"')[1].split("</section>")[0];
+    expect(about).not.toContain("/assets/gustav-portrait.jpg");
+    expect(about).toContain("/assets/letters/office-display.webp");
     const method = page.split('id="method"')[1].split("</section>")[0];
-    expect(method).toContain("Exactly what an <em>online sourdough starter</em> is");
+    expect(method).toContain("Exactly what a <em>sourdough starter</em> is");
+    expect(method).toContain("flour and water");
+    expect(method).toContain("Data and context.");
+    expect(method).toContain("/assets/letters/sourdough-pots.webp");
+    expect(method).toContain("/assets/letters/sourdough-loaf.jpg");
+    expect(method).toContain("This is why I started asking questions.");
     expect(method.split("</p>").at(-1)).toContain("https://starters.onlinesourdough.com/the-method/");
     expect(method.split("</p>").at(-2)).toContain(
       "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
@@ -45,14 +53,17 @@ describe("The bakery homepage", () => {
       "about",
       "method",
       "inside",
+      "stories",
       "build",
       "start",
       "letter",
-      "newsletter",
       "reading-title",
+      "newsletter",
     ];
     const pos = ids.map((id) => page.indexOf('id="' + id + '"'));
     expect(pos.every((x, i) => x >= 0 && (!i || x > pos[i - 1]))).toBe(true);
+    expect(page).toContain('href="/stories/"');
+    expect(page).toContain("Read the stories");
     expect(page).toContain("One plan for me and Loom");
     expect(page).toContain("Owning my personal models");
     expect(page).toContain("Minecraft on Twitch");
@@ -74,7 +85,7 @@ describe("The bakery homepage", () => {
     expect(page).not.toContain("Notion");
     expect(page).toContain("https://gustavonline.com/newsletter/");
     expect(page.match(/<h1 /g)).toHaveLength(1);
-    expect(page.match(/type="email"/g)).toHaveLength(1);
+    expect(page.match(/type="email"/g)).toHaveLength(2);
     expect(page).not.toMatch(/draft\.html|localhost:|preview only/i);
     for (const [, id] of page.matchAll(/href="#([^"]+)"/g))
       expect(page).toContain('id="' + id + '"');

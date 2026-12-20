@@ -14,6 +14,7 @@ const expectedFiles = [
   "fermentary/index.html",
   "fermentary/brochure/index.html",
   "fermentary/details/index.html",
+  "stories/index.html",
   "newsletter/index.html",
   "newsletter/thank-you/index.html",
   "404.html",
@@ -26,6 +27,7 @@ const expectedFiles = [
   "assets/onlinesourdough-mark-large-pixel-v3.svg",
   "assets/gustav-natural-480.webp", "assets/gustav-natural-192.webp",
   "assets/letters/sourdough-pots.webp",
+  "assets/letters/sourdough-loaf.jpg",
   "assets/prep-light.webp", "assets/prep-dark.webp",
   "assets/counter-light.webp", "assets/counter-dark.webp",
   "assets/brand/gustav-g.svg",
@@ -101,7 +103,7 @@ for (const text of [
   "Not the bread kind.",
   "An online starter for how my business actually works.",
   "Starters",
-  "Exactly what an online sourdough starter is",
+  "Exactly what a sourdough starter is",
 ]) {
   assertIncludes(prerender.get("index.html"), text);
   assertIncludes(full, text);
@@ -157,6 +159,7 @@ const publicUrls = new Set();
 const images = new Set();
 const routes = [
   ["", "home"], ["about/", "method"], ["fermentary/", "fermentary"],
+  ["stories/", "fermentary"],
   ["newsletter/", "newsletter"], ["newsletter/thank-you/", "newsletter", true],
   ["fermentary/brochure/", "brochure", true], ["fermentary/details/", "brochure", true],
 ];

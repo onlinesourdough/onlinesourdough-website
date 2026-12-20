@@ -5,6 +5,7 @@ import { aboutRoute } from "./routes/about-route";
 import { fermentaryRoute } from "./routes/fermentary-route";
 import { fermentaryBrochureRoute } from "./routes/fermentary-brochure-route";
 import { fermentaryDetailsRoute } from "./routes/fermentary-details-route";
+import { storiesRoute } from "./routes/stories-route";
 import { NewsletterPage } from "./family/NewsletterPage";
 
 const newsletterRoute = createRoute({
@@ -26,6 +27,7 @@ const routeTree = rootRoute.addChildren([
   fermentaryRoute,
   fermentaryBrochureRoute,
   fermentaryDetailsRoute,
+  storiesRoute,
 ]);
 
 export const router = createRouter({

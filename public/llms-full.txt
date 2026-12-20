@@ -10,6 +10,8 @@ Not the bread kind. An online starter for how my business actually works. Scroll
 
 ## Hey, I’m Gustav.
 
+Very heavy. Worth the drive.
+
 I live in Denmark with my family. I’m a dad of two and I study IT architecture.
 
 My curiosity about computers started early. My dad traveled a lot for work and came home with new Apple products from the US. By 12 or 13, I was livestreaming Minecraft on Twitch and setting up our Wi-Fi router with IP addresses and port forwarding so my friends could join my server. If my dad wasn’t home to help, there was always Google and YouTube. Not long after, I built my first gaming PC.
@@ -18,27 +20,27 @@ That same curiosity is still with me. These days I’m curious about how far I c
 
 I recently drove two hours to pick up this 30-inch Apple Cinema Display for 300 DKK. It’s on my desk at the office now. Having it there takes me right back to those days with my dad.
 
-Very heavy. Worth the drive.
+## Exactly what a sourdough starter is
 
-## Exactly what an online sourdough starter is
+At home, my girlfriend bakes sourdough. She showed me how a little flour and water becomes a starter. You use some, keep the rest and feed it again.
 
-At home, my girlfriend bakes sourdough bread. Being as curious as I am, I started asking her how it actually works. What is a sourdough starter? How do you get bakes this good?
+Her new green cast-iron pot for Christmas, beside the worn-out old one.
 
-For Christmas I bought her a new cast-iron pot in a nice green color because her old one is worn out.
+This is why I started asking questions.
 
-New green pot on the left. Worn-out veteran on the right.
+My online starter has two ingredients too. Data and context.
 
-She taught me it’s really simple. You start with two things: flour and water. Flour on its own is just dry powder. Mix them together and it comes alive. You use part of it to bake and keep the rest for next time. To keep it alive, you have to keep feeding it. If you forget about it, it dies.
+### Data
 
-That made me realize the knowledge inside a business works the exact same way. It starts with two ingredients too: data and context.
+The raw facts your business creates every day: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
 
-Data is the raw facts your business creates every day: your clients, past projects, emails, numbers and files. On its own, data is like dry flour. It sits there, but it doesn’t explain itself.
+### Context
 
-Context is the meaning, relationships and rules wrapped around it. Your system can show a client, their last project and two weeks of silence. Context is knowing they are a long-term partner, what good work looks like to them, who signs off and why you paused last month. It enriches your data and turns raw facts into real understanding.
+The meaning, relationships and rules wrapped around it. Knowing a quiet client is a long-term partner, what good work looks like to them and why you paused last month turns raw facts into real understanding.
 
-Mix your data and context together and you have your online sourdough starter. Keep feeding it with what you learn as you build and grow your business, and it stays alive. Every new colleague, piece of software and AI agent can work from the same understanding instead of having to guess.
+Your starter
 
-Technology evolves fast. Every month brings a more capable AI model or a new tool. When you own your sourdough starter, your business stays adaptable. You are ready to put whatever comes next to work instead of starting over.
+Mix data and context together and keep feeding it as your business grows. Every new colleague, piece of software and agent works from the same understanding, and your business stays adaptable no matter how fast tech changes or what gets released next.
 
 Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.
 
@@ -64,6 +66,26 @@ I use my starter and personal models for research and video editing. For me, the
 
 [Included in The Fermentary](https://onlinesourdough.com/fermentary/#early-access)
 
+Coming soon
+Founder handover
+
+Filming next
+Live 1:1 build on camera
+
+My desk in Denmark. More founder photos and clips coming soon.
+
+## Founder stories
+
+I’ve been spending time with other founders here in Denmark. Read what we built together, or sign up to get new stories and lessons as they go out.
+
+[Read the stories](https://onlinesourdough.com/stories/)
+
+Get the next story by email
+
+Subscribe
+
+Personally written by [Gustav](https://gustavonline.com/) and Loom. Unsubscribe anytime.
+
 ## How would you use your starter?
 
 ### Turn know-how into a new offer
@@ -72,7 +94,7 @@ Take the method you only deliver 1:1 today and turn it into a tool, an app or a 
 
 ### Build a leaner business
 
-Let sales and delivery share the same data and tools. You can grow without adding a new subscription or a messy handoff at every step.
+Let sales and delivery share the same data and systems. You can grow without adding a new subscription or a messy handoff at every step.
 
 ### Systematize recurring deliverables
 
@@ -114,14 +136,6 @@ I believe the small businesses that get their valuable data and context in order
 
 December 2026
 
-## A letter every Monday.
-
-At least one letter every Monday with real notes from running my business, working with clients, what I’m learning and life away from my desk. Take what’s useful and leave the rest. [Browse the letters](https://gustavonline.com/newsletter/)
-
-Subscribe
-
-Personally written by [Gustav](https://gustavonline.com/). Unsubscribe anytime.
-
 ## From my messy desk
 
 A little of what I’ve shared and what I’m working on next.
@@ -132,11 +146,19 @@ A little of what I’ve shared and what I’m working on next.
 
 [YouTube · I’m editing my first video about how I run a small business on shared data and context. · Coming soon on YouTube](https://www.youtube.com/@gustavonline)
 
+## Letter every Monday.
+
+Real notes from running my business, working with clients and life away from my desk. [Browse the letters](https://gustavonline.com/newsletter/)
+
+Subscribe
+
+Personally written by [Gustav](https://gustavonline.com/) and Loom. Unsubscribe anytime.
+
 Source: https://onlinesourdough.com/fermentary/
 
 # The Fermentary
 
-We work 1:1 to turn what you know about running your business into your sourdough starter. Together we design your data and context architecture and build a Business Operating Model you own.
+We work 1:1 on your business. You show me how you do things today, and together we figure out what we can simplify, how modern technology and AI can help and what is worth building ourselves.
 
 [Work with me](https://onlinesourdough.com/fermentary/#join)
 
@@ -145,6 +167,8 @@ We work 1:1 to turn what you know about running your business into your sourdoug
 [How we work](https://onlinesourdough.com/fermentary/#plan)
 
 [Communication](https://onlinesourdough.com/fermentary/#communication)
+
+[Stories](https://onlinesourdough.com/fermentary/#stories)
 
 [Operating Model](https://onlinesourdough.com/fermentary/#model)
 
@@ -160,17 +184,23 @@ We work 1:1 to turn what you know about running your business into your sourdoug
 
 Start month to month around a real priority, and continue only while it pays off.
 
-### 01 Onboarding
+01
 
-In a 60-minute kickoff, we map how your business runs, find where your data and context live and agree on a clear roadmap.
+### Show me around
 
-### 02 Together
+We spend the first hour going through your business. What takes up your week? What do you keep explaining? We pick one place to start.
 
-We structure your data and context, turn recurring work into agentic systems and build tools you own directly in your accounts.
+02
 
-### 03 On your own
+### Build it together
 
-Test the setup in your real week between sessions. Bring back what worked and what broke so we refine it and document why.
+In our working sessions, we sit down together and build directly in your own setup. You can see how everything works and change it yourself.
+
+03
+
+### Try it on your own
+
+Use what we built during the week. Bring back what worked, what broke and what you ended up doing by hand anyway.
 
 Between sessions
 
@@ -192,109 +222,84 @@ Share a schema change, a new memory bucket or an updated permission boundary bef
 
 See how other founders structure their Context Layer, wire up agentic systems and handle edge cases. Share what you build and pick up working patterns without starting from zero.
 
+Coming soon
+Working session notes
+
+Coming soon
+Walkthrough clips
+
+My desk in Denmark. Session photos and walkthrough clips coming soon.
+
+## What working together looks like
+
+My own desk
+
+Paid community
+
+Filming next
+
+I run my own business from one shared starter in Denmark: custom internal software, three websites, published guides, and workflows handling daily operations and bookkeeping while I stay in control of every decision.
+
+[Read the stories](https://onlinesourdough.com/stories/)
+
 The three layers
 
 ## Your Business Operating Model
 
-A Business Operating Model connects how your company creates value to the data and technology behind it: people, value streams, capabilities, governance, data and connected systems. Built in your own accounts so every person, piece of software and AI agent works from the same truth.
+A Business Operating Model connects how your company creates value to the data and technology behind it: people, value streams, capabilities, governance, data and connected systems. Built in your own setup so every person, piece of software and AI agent works from the same truth.
 
 ### Collaboration Layer
 
-People, value streams & governance
+People & decisions
 
-Organization & ownership
-People
+People & ownership
 
-Founders, team and clients with clear accountability for every outcome.
+You, your team and your clients working from the same picture.
 
 Value streams
-End-to-end
 
-How work moves from enquiry to delivery across shared projects and docs.
+How work moves from first enquiry to finished delivery.
 
 Governance & approvals
-Decision rights
 
-Review gates, standards and policies defining what agents do and what humans sign off.
+Clear boundaries for what agents draft and what humans sign off.
 
 ### Agent Layer
 
-Capabilities & execution in the middle
+Capabilities & execution
 
-Orchestration & routing
-Skills · MCPs · Models · APIs
+Daily assistants
 
-From Collaboration Layer
-
-Dispatches work to the right agent or workflow, enforces governance boundaries and returns drafts for human review.
-
-Personal agents
-Daily support
-
-Research, notes, prep and planning grounded in your current priorities.
+Notes, research and prep grounded in your current priorities.
 
 Custom workflows
-Capabilities
 
-Repeatable agentic systems powering recurring business capabilities.
+Repeatable agentic systems powering recurring work with review.
 
-External & local agents
-Execution
+External & private models
 
-Coding, analysis and private fine-tuned models on cloud or own hardware.
+Frontier models today, or private fine-tuned models on your own hardware.
 
 ### Context Layer
 
-Your sourdough starter: data, ontology & memory
-
-From the Collaboration Layer
-Approved decisions, standards & updated rules
-
-From the Agent Layer
-Prime loads context at start; Log records outcomes
+Your sourdough starter
 
 Business Operating Model
-Semantic model & ontology
+Data, ontology & memory
 
-The shared source of meaning connecting how your company works to the data behind it. People, software and agents read the same rules instead of starting from zero.
-
-Core domains & memory
+The shared source of truth connecting how your business works to the data behind it, so people, software and agents never start from zero.
 
 Value streams
 Capabilities
 Decisions
 Governance
 Offers
-Clients
-Ways of working
+Memory
 
-Operational systems & infrastructure
-Raw records stay in your own tools; your starter holds the meaning
+Operational systems
+Raw data stays at source
 
-Customers
-
-CRM
-Support
-
-Finance
-
-Accounting
-Banking
-
-Files & Code
-
-Docs & Drive
-Repositories
-
-Communication
-
-Email
-Chat
-
-Infrastructure
-
-Hosting
-Local hardware
+CRM, accounting, docs, code, email and local hardware stay where they already live, connected via open APIs and MCP.
 
 Inspired by Notion’s [A New Shape for Work](https://www.notion.com/a-new-shape-for-work) and [Talk Notion Ep. 31](https://www.youtube.com/watch?v=rsRdpAdhcvU&t=215s), grounded in TOGAF Business Architecture.
 
@@ -304,7 +309,7 @@ Installed in your stack
 
 ## OSM Plugin & MCP server
 
-You don’t start from an empty folder. We install OSM, the working routines behind The Onlinesourdough Method, directly into the AI tools and agent workflows you already use.
+You do not start from an empty folder. We install OSM, the working routines behind The Onlinesourdough Method, directly into the software and agent workflows you already use.
 
 Your setup stays open and standards-based, and every future update to the OSM Plugin, skills and MCP server is part of our work together.
 
@@ -314,7 +319,7 @@ Your setup stays open and standards-based, and every future update to the OSM Pl
 
 Agents load the right business context at the start of a task (Prime) and record decisions and changes at real checkpoints (Log), so you stop repeating yourself in every new chat.
 
-### Live MCP connection across tools
+### Live MCP connection across your setup
 
 The OSM MCP server connects your Business Operating Model to Claude Code, Codex, Cursor and custom agents with clear read and write boundaries instead of fragile copy-paste glue.
 
@@ -322,44 +327,49 @@ The OSM MCP server connects your Business Operating Model to Claude Code, Codex,
 
 Scheduled memory reviews tidy stale notes and stop context rot so your starter stays sharp as your business evolves.
 
-### Levain workspace (under development)
-
-An AI-native workspace uniting your Collaboration, Agent and Context layers in one place you can share with your team, clients and agents.
-
-### Personal fine-tuned models (early access)
-
-Private models tuned on examples you approve for recurring roles like copywriting, video editing or accounting, running on dedicated hardware so sensitive data stays yours.
-
-### Built directly on your starter
-
-Both plug straight into the Business Operating Model we build together, so nothing has to be rebuilt as new capabilities roll out.
-
 What’s coming next
 
 ## Levain & personal models
 
-Fermentary members get early access to what I am building next: Levain, our upcoming workspace, and private fine-tuned models tuned to your voice, standards and domain.
+Fermentary members get early access to what I am building next, plugged straight into the starter we build together.
 
-Because your data and context architecture is already structured and owned by you, you are ready to plug straight into private models and new software as they arrive.
+01 · Under development
+
+### Levain workspace
+
+A shared workspace uniting your Collaboration, Agent and Context layers in one place for your team, clients and agents.
+
+02 · Early access
+
+### Personal fine-tuned models
+
+Stop renting your intelligence. Run a personal model trained on your business and approved examples, without buying expensive hardware or becoming technical, keeping sensitive data private and lowering ongoing costs.
+
+03 · Built on your starter
+
+### Ready as new capabilities arrive
+
+Both connect directly to your Business Operating Model, so nothing has to be rebuilt as technology changes.
 
 ## Included with every plan
 
-You get the same architecture, OSM setup, Starters access and early releases on every plan. The only difference is how many working sessions we sit down for each month.
+Everything we build and set up is included on every plan. You only choose how often we meet each month.
 
 Working together
+
 Only the number of 90-minute sessions changes with your plan
 
 ### 60-minute onboarding & business map
 
-Map how your business runs, locate your data and context and agree on a shared roadmap.
-
 When we start
+
+Map how your business runs, locate your data and context and agree on a shared roadmap.
 
 ### 90-minute 1:1 working sessions
 
-Hands-on architecture, agentic workflows and live building directly in your own accounts.
-
 1, 2 or 4 / month
+
+Hands-on architecture, agentic workflows and live building directly in your own setup.
 
 ### Direct 1:1 communication
 
@@ -370,11 +380,12 @@ Notes or screen recordings between sessions, with a personal reply within one wo
 Exchange setups, agent patterns and real lessons openly with the other founders in the room.
 
 What we build & install together
-The same architecture and tooling on every plan
 
-### Your data & context architecture
+The same architecture and setup on every plan
 
-Business ontology, memory buckets and rules documenting how your company actually runs.
+### Your Founder Starter
+
+We write down how you work, how you make decisions and what you usually have to explain to someone new.
 
 ### [Your Business Operating Model](https://starters.onlinesourdough.com/the-method/)
 
@@ -397,6 +408,7 @@ Turn recurring deliverables into repeatable agent workflows with clear human app
 Every architectural decision, schema and workflow documented so your team owns it completely.
 
 Access & early releases
+
 Included regardless of how many sessions you pick
 
 ### [Full access to Starters](https://starters.onlinesourdough.com/)
@@ -405,15 +417,17 @@ Every guide, setup and template at starters.onlinesourdough.com during our work 
 
 ### Partner perks & hosting guidance
 
-Cost reviews, security guardrails and partner credits on tools and compute where available.
+Cost reviews, security guardrails and partner credits on software and compute where available.
 
 ### Levain workspace
 
-AI-native workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.
-
 Under development
 
+A shared workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.
+
 ### Personal fine-tuned models
+
+Early access
 
 Private models tuned on examples you approve, hosted on dedicated hardware for recurring roles.
 
@@ -424,8 +438,6 @@ Video editor
 Accounting
 
 Custom workflows
-
-Early access
 
 [Browse Starters](https://starters.onlinesourdough.com/)
 
@@ -464,11 +476,11 @@ Each month after
 
 Included
 
-Same architecture, OSM setup, Starters & early access
+Full setup, OSM, Starters & early access
 
 [Get started with 2 sessions / month](https://onlinesourdough.com/fermentary/#join)
 
-No minimum term. Prices exclude VAT. You pay separately for AI usage and hosting on your own accounts, and I share partner perks where available.
+No minimum term. Prices exclude VAT. You pay separately for AI usage and hosting directly with your providers, and I share partner perks where available.
 
 ### Payment, rescheduling and other costs
 
@@ -476,7 +488,7 @@ Payment & cancellation
 Monthly payment in advance, with no minimum term. Cancel before renewal or change your session level for the next month.
 
 Third-party costs
-AI usage, compute, hosting and other third-party costs stay on your own accounts. We review expected costs as we build.
+AI usage, compute, hosting and other third-party costs stay directly with your providers. We review expected costs as we build.
 
 Rescheduling & holidays
 Need to move a session? Let me know ideally the day before. Unused sessions can carry into the next month, and planned time off never costs you a session.
@@ -539,7 +551,7 @@ We start with what you use today. Your Business Operating Model sits over your e
 
 ### Who owns the work?
 
-You do. We build in your accounts and you decide what an agent can read or change.
+You do. We build directly in your own setup and you decide what an agent can read or change.
 
 ### What happens if I stop?
 

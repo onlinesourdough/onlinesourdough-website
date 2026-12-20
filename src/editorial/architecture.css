@@ -1,264 +1,58 @@
-/* Three-layer Business Operating Model (Stone / Blue / Warm Crust Amber Liquid Glass,
-   aligned with starters.onlinesourdough.com/architecture/ and TOGAF Business Architecture). */
+/* Calm, scannable three-layer Business Operating Model (Cool Pewter Grey / Soft Slate Blue / Warm Oat-Amber per DESIGN.md) */
 .om-stack {
-  --lay-collab: rgba(232, 229, 224, 0.58);
-  --lay-collab-b: rgba(130, 124, 116, 0.24);
-  --lay-agent: rgba(222, 237, 252, 0.56);
-  --lay-agent-b: rgba(122, 168, 214, 0.3);
-  --lay-ctx: rgba(241, 219, 192, 0.68);
-  --lay-ctx-b: rgba(176, 114, 58, 0.34);
-  --rail: rgba(43, 27, 18, 0.22);
+  --lay-collab: rgba(232, 232, 230, 0.62);
+  --lay-collab-b: rgba(118, 118, 114, 0.26);
+  --lay-agent: rgba(216, 232, 248, 0.54);
+  --lay-agent-b: rgba(102, 152, 202, 0.3);
+  --lay-ctx: rgba(226, 208, 184, 0.56);
+  --lay-ctx-b: rgba(150, 108, 66, 0.32);
+  --om-card-bg: rgba(255, 253, 249, 0.7);
+  --om-card-b: rgba(43, 27, 18, 0.08);
+  --rail: rgba(43, 27, 18, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
   text-align: left;
 }
+
 :root[data-theme="dark"] .om-stack {
-  --lay-collab: rgba(196, 188, 178, 0.08);
-  --lay-collab-b: rgba(255, 242, 223, 0.14);
-  --lay-agent: rgba(104, 168, 224, 0.1);
-  --lay-agent-b: rgba(130, 188, 240, 0.24);
-  --lay-ctx: rgba(213, 138, 72, 0.12);
-  --lay-ctx-b: rgba(224, 154, 92, 0.26);
-  --rail: rgba(255, 242, 223, 0.24);
+  --lay-collab: rgba(210, 214, 218, 0.08);
+  --lay-collab-b: rgba(210, 214, 218, 0.22);
+  --lay-agent: rgba(104, 168, 224, 0.12);
+  --lay-agent-b: rgba(130, 188, 240, 0.28);
+  --lay-ctx: rgba(213, 154, 92, 0.14);
+  --lay-ctx-b: rgba(224, 170, 112, 0.32);
+  --om-card-bg: rgba(20, 15, 12, 0.44);
+  --om-card-b: rgba(255, 242, 223, 0.09);
+  --rail: rgba(255, 242, 223, 0.22);
 }
 
-.om-row {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-.om-tag {
+.om-bridge {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  gap: 5px;
-  padding: 16px 14px;
-  border-radius: 18px;
-  border: 1px solid transparent;
-  box-shadow:
-    inset 0 1px 0 var(--glass-hi),
-    var(--shadow);
-}
-.fermentary .om-tag h3,
-.om-tag h3 {
-  margin: 0;
-  font: 600 15.5px/1.25 var(--sans);
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-.om-tag span {
-  font: 500 11.5px/1.4 var(--mono);
-  color: var(--muted);
-  text-wrap: balance;
-}
-.om-body {
-  padding: 14px;
-  border-radius: 18px;
-  border: 1px solid transparent;
-  box-shadow:
-    inset 0 1px 0 var(--glass-hi),
-    var(--shadow);
-}
-
-.om-row[data-layer="collab"] .om-tag,
-.om-row[data-layer="collab"] .om-body {
-  background: var(--lay-collab);
-  border-color: var(--lay-collab-b);
-}
-.om-row[data-layer="agent"] .om-tag,
-.om-row[data-layer="agent"] .om-body {
-  background: var(--lay-agent);
-  border-color: var(--lay-agent-b);
-}
-.om-row[data-layer="ctx"] .om-tag,
-.om-row[data-layer="ctx"] .om-body {
-  background: var(--lay-ctx);
-  border-color: var(--lay-ctx-b);
-}
-
-.om-grid {
-  list-style: none;
-  margin: 0;
   padding: 0;
-  display: grid;
-  gap: 12px;
-}
-.om-grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.om-card {
-  display: flex;
-  flex-direction: column;
-  padding: 13px 14px;
-  border-radius: 13px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  box-shadow:
-    inset 0 1px 0 var(--glass-hi),
-    var(--shadow);
-}
-.om-card-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.om-card strong {
-  font: 600 14.5px/1.25 var(--sans);
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-.om-meta {
+.om-bridge-line {
   display: block;
-  font: 450 10.8px/1.35 var(--mono);
-  color: var(--muted);
-}
-.fermentary .om-card p,
-.om-card p {
-  margin: 7px 0 0;
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: var(--soft);
-  text-wrap: pretty;
-}
-
-/* Agent layer: orchestrator bar + connector tree into 3 capabilities */
-.om-agent-arch {
-  display: flex;
-  flex-direction: column;
-}
-.om-orch {
-  background: var(--glass-strong);
-}
-.om-orch-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px 14px;
-  flex-wrap: wrap;
-}
-.om-intake {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  background: var(--glass);
-  border: 1px solid var(--lay-collab-b);
-  font: 500 11px/1.25 var(--mono);
-  color: var(--soft);
-  max-width: 100%;
-}
-.om-agent-tree {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 20px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.om-agent-tree::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
   width: 1px;
   height: 10px;
   background: var(--rail);
-  transform: translateX(-0.5px);
-}
-.om-agent-tree::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: calc((100% - 24px) / 6);
-  right: calc((100% - 24px) / 6);
-  height: 1px;
-  background: var(--rail);
-}
-.om-agent-tree > li {
-  position: relative;
-}
-.om-agent-tree > li::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 1px;
-  height: 10px;
-  background: var(--rail);
-  transform: translateX(-0.5px);
 }
 
-/* Context layer: 3-tier sandwich (feeds -> ports -> semantic model hub -> port -> operational systems tray) */
-.om-ctx-stack {
-  display: flex;
-  flex-direction: column;
-}
-.om-feeds {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.om-feed-col {
-  display: flex;
-  flex-direction: column;
-}
-.om-feed {
-  flex: 1;
-  padding: 10px 13px;
-  border-radius: 13px;
-  border: 1px solid var(--glass-line);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.om-feed.is-collab {
-  background: linear-gradient(var(--lay-collab), var(--lay-collab)), var(--glass-strong);
-  border-color: var(--lay-collab-b);
-}
-.om-feed.is-agent {
-  background: linear-gradient(var(--lay-agent), var(--lay-agent)), var(--glass-strong);
-  border-color: var(--lay-agent-b);
-}
-.om-feed-title {
-  font: 550 11.5px/1.3 var(--mono);
-  color: var(--text);
-}
-.om-feed-sub {
-  font-size: 12.6px;
-  line-height: 1.42;
-  color: var(--soft);
-}
-
-.om-port {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.om-stem {
-  display: block;
-  width: 1px;
-  height: 9px;
-  background: var(--rail);
-}
-.om-port-pill {
+.om-bridge-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: var(--r-pill);
-  background: var(--glass-strong);
+  background: var(--glass);
   border: 1px solid var(--glass-line);
   font: 500 11px/1.35 var(--mono);
-  color: var(--text);
-  text-align: center;
+  color: var(--soft);
 }
+
 .om-arrow {
   width: 11px;
   height: 11px;
@@ -270,31 +64,112 @@
   stroke-linejoin: round;
 }
 
-.om-hub {
+.om-row {
   display: grid;
-  grid-template-columns: 1.2fr minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-line);
+  grid-template-columns: 192px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid transparent;
   box-shadow:
     inset 0 1px 0 var(--glass-hi),
     var(--shadow);
-}
-.om-hub-head {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
 }
-.om-hub-head strong {
-  font: 600 15.5px/1.2 var(--sans);
+
+.om-row[data-layer="collab"] {
+  background: var(--lay-collab);
+  border-color: var(--lay-collab-b);
+}
+
+.om-row[data-layer="agent"] {
+  background: var(--lay-agent);
+  border-color: var(--lay-agent-b);
+}
+
+.om-row[data-layer="ctx"] {
+  background: var(--lay-ctx);
+  border-color: var(--lay-ctx-b);
+}
+
+.om-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.fermentary .om-tag h3,
+.om-tag h3 {
+  margin: 0;
+  font: 600 16px/1.25 var(--sans);
   letter-spacing: -0.015em;
   color: var(--text);
 }
-.om-hub-badge {
+
+.om-tag span {
+  font: 450 12px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.om-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.om-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.om-ctx-grid {
+  display: grid;
+  grid-template-columns: 1.45fr minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.om-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--om-card-bg);
+  border: 1px solid var(--om-card-b);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+
+.om-card strong {
+  display: block;
+  font: 580 14.5px/1.3 var(--sans);
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.om-meta {
+  display: block;
+  margin-top: 2px;
+  font: 450 11px/1.35 var(--mono);
+  color: var(--muted);
+}
+
+.fermentary .om-card p,
+.om-card p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.om-ctx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.om-ctx-badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
@@ -302,95 +177,24 @@
   background: var(--lay-ctx);
   border: 1px solid var(--lay-ctx-b);
   font: 500 10.8px/1.25 var(--mono);
-  color: var(--text);
+  color: var(--accent-ink);
 }
-.fermentary .om-hub-main p,
-.om-hub-main p {
-  margin: 8px 0 0;
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: var(--soft);
-}
-.om-buckets {
-  padding-left: 16px;
-  border-left: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.om-buckets-label {
-  font: 500 10.5px/1.2 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.om-buckets-list {
+
+.om-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  margin-top: 10px;
 }
-.om-bucket {
+
+.om-pill {
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
   border-radius: var(--r-pill);
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  font: 520 12px/1.3 var(--sans);
-  color: var(--text);
-}
-
-.om-tray {
-  padding: 12px 14px;
-  border-radius: 13px;
-  background: var(--glass);
-  border: 1px dashed var(--rail);
-}
-.om-tray-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-  margin-bottom: 10px;
-}
-.om-tray-head strong {
-  font: 600 13.5px/1.3 var(--sans);
-  color: var(--text);
-}
-.om-tray-head span {
-  font: 450 11px/1.35 var(--mono);
-  color: var(--muted);
-}
-.om-tray-groups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-}
-.om-tray-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.om-group-title {
-  font: 500 10.5px/1.2 var(--mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.om-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.om-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  border-radius: 8px;
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-line);
-  font: 480 12px/1.3 var(--sans);
+  background: var(--om-card-bg);
+  border: 1px solid var(--om-card-b);
+  font: 500 11.5px/1.3 var(--sans);
   color: var(--text);
 }
 
@@ -401,10 +205,12 @@
   text-align: center;
   text-wrap: balance;
 }
+
 .fermentary .architecture-source a {
   color: var(--accent-ink);
   text-underline-offset: 3px;
 }
+
 .fermentary .model-foot {
   margin-top: 16px;
   display: flex;
@@ -416,31 +222,16 @@
 @media (max-width: 860px) {
   .om-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 12px;
+    padding: 14px;
   }
+
   .om-tag {
-    align-items: flex-start;
-    text-align: left;
-    padding: 12px 14px;
+    padding: 2px 4px;
   }
+
   .om-grid-3,
-  .om-agent-tree,
-  .om-feeds,
-  .om-hub {
+  .om-ctx-grid {
     grid-template-columns: 1fr;
-  }
-  .om-agent-tree {
-    padding-top: 12px;
-  }
-  .om-agent-tree::before,
-  .om-agent-tree::after,
-  .om-agent-tree > li::before {
-    display: none;
-  }
-  .om-buckets {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 }

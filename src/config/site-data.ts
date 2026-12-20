@@ -186,6 +186,13 @@ export const pageSeo = {
     image: "fermentary",
     alt: "The Fermentary 1:1. Build your Business Operating Model. Two chairs at a table with a laptop.",
   },
+  stories: {
+    path: "/stories/",
+    title: "Founder stories | onlinesourdough",
+    description: "What Gustav has been building in his own business and with other founders in Denmark.",
+    image: "fermentary",
+    alt: "Founder stories from Gustav's desk at onlinesourdough.",
+  },
   brochure: {
     path: "/fermentary/brochure/",
     title: "Get the Fermentary brochure | onlinesourdough",
@@ -197,7 +204,7 @@ export const pageSeo = {
   newsletter: {
     path: "/newsletter/",
     title: "Notes from Gustav | onlinesourdough newsletter",
-    description: "I write about the tools I build, the decisions behind them and what happens when I use them in my business.",
+    description: "Short letters from my desk on running a small business, how technology is changing the way we work, and what I am building and learning along the way.",
     ...newsletterCard,
   },
   thanks: {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Chevron } from "../bakery/BakeryIcons";
@@ -20,8 +20,8 @@ export function NewsletterPage() {
         <section className="nl wrap" id="ask" aria-labelledby="h1">
           <h1 id="h1">Newsletter</h1>
           <p className="nl-line">
-            I write about the tools I build, the decisions behind them and what happens when I use them in my
-            business.
+            Short letters from my desk on running a small business, how technology is changing the way we work,
+            and what I am building and learning along the way.
           </p>
           <NewsletterForm
             onSuccess={() => {
@@ -50,6 +50,10 @@ export function NewsletterPage() {
 }
 
 export function NewsletterForm({ onSuccess }: { onSuccess: () => void }) {
+  const uid = useId();
+  const emailId = `${uid}-email`;
+  const consentId = `${uid}-consent`;
+  const statusId = `${uid}-status`;
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -76,12 +80,12 @@ export function NewsletterForm({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <form className="signup" onSubmit={handleSubmit} noValidate aria-busy={busy}>
-      <label className="vh" htmlFor="nl-email">
+      <label className="vh" htmlFor={emailId}>
         Email address
       </label>
       <div className="field">
         <input
-          id="nl-email"
+          id={emailId}
           name="email"
           type="email"
           required
@@ -90,21 +94,21 @@ export function NewsletterForm({ onSuccess }: { onSuccess: () => void }) {
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          aria-describedby="nl-consent nl-status"
+          aria-describedby={`${consentId} ${statusId}`}
         />
-        <button className="btn" type="submit" disabled={busy}>
+        <button className="btn btn-newsletter" type="submit" disabled={busy}>
           <span>{busy ? "Subscribing…" : "Subscribe"}</span>
           <Chevron />
         </button>
       </div>
-      <p className="consent" id="nl-consent">
+      <p className="consent" id={consentId}>
         Personally written by{" "}
         <a href="https://gustavonline.com/" target="_blank" rel="noopener noreferrer">
           Gustav<span className="vh"> (opens in a new tab)</span>
-        </a>
-        . Unsubscribe anytime.
+        </a>{" "}
+        and Loom. Unsubscribe anytime.
       </p>
-      <p className="status" id="nl-status" role="status">
+      <p className="status" id={statusId} role="status">
         {status}
       </p>
     </form>

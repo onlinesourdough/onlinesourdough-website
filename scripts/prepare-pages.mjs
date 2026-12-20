@@ -24,7 +24,15 @@ try {
   const { router } = await server.ssrLoadModule("/src/router.tsx");
   const { pageMetadata } = await server.ssrLoadModule("/src/config/page-metadata.ts");
   const { resourcesOrigin } = await server.ssrLoadModule("/src/family/preview.ts");
-  const routes = ["home", "brochure", "fermentary", "newsletter", "thanks", "about"];
+  const routes = [
+    "home",
+    "brochure",
+    "fermentary",
+    "stories",
+    "newsletter",
+    "thanks",
+    "about",
+  ];
   for (const key of routes) {
     const page = pageMetadata(key);
     const path = new URL(page.url).pathname;

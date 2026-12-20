@@ -1,31 +1,75 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chevron, SocialNav } from "../bakery/BakeryIcons";
 import { Architecture } from "./Architecture";
 import { FermentaryVideo } from "../features/landing/components/FermentaryVideo";
 import { resourcesOrigin as library } from "../family/preview";
 import offer from "../config/fermentary-offer.json";
-import { MapScene, LayerScene, LoopScene } from "./scenes";
 import { CopyEmail } from "./copy-email";
+import {
+  StoryLightbox,
+  StoryMediaTile,
+  StoryPlaceholderTile,
+} from "./StoryMedia";
 import "./fermentary.css";
+
+const fermentaryDeskPhoto = {
+  type: "image",
+  src: "/assets/letters/office-display.webp",
+  alt: "Gustav's 30-inch Apple Cinema Display beside his laptop on his desk in Denmark",
+  caption: "My own desk in Denmark where I run onlinesourdough.",
+  disclosure: "Real photo from Gustav’s desk in Denmark",
+  width: 810,
+  height: 1080,
+  objectPosition: "50% 60%",
+};
+
+const fermentaryLeadSlides = [
+  fermentaryDeskPhoto,
+  {
+    type: "placeholder",
+    badge: "Coming soon",
+    label: "Paid community handover photos",
+  },
+  {
+    type: "placeholder",
+    badge: "Filming next",
+    label: "Live 1:1 build on camera",
+  },
+];
+
+const fermentaryStoryBlurbs = [
+  {
+    label: "My own desk",
+    text: "I run my own business from one shared starter in Denmark: custom internal software, three websites, published guides, and workflows handling daily operations and bookkeeping while I stay in control of every decision.",
+  },
+  {
+    label: "Paid community",
+    text: "For a Danish paid community, we mapped how the business runs, built custom member-analysis software together, and handed over the full setup, code and documentation.",
+    highlight: "He makes the changes himself now.",
+  },
+  {
+    label: "Filming next",
+    text: "Next, I am sitting down 1:1 with an app founder to build a Founder Starter, custom software and repeatable workflows from scratch, with a camera in the room so you can follow the whole build.",
+  },
+];
+
+const fermentaryLightboxItems = [fermentaryDeskPhoto];
 
 const steps = [
   [
-    MapScene,
     "01",
-    "Onboarding",
-    "In a 60-minute kickoff, we map how your business runs, find where your data and context live and agree on a clear roadmap.",
+    "Show me around",
+    "We spend the first hour going through your business. What takes up your week? What do you keep explaining? We pick one place to start.",
   ],
   [
-    LayerScene,
     "02",
-    "Together",
-    "We structure your data and context, turn recurring work into agentic systems and build tools you own directly in your accounts.",
+    "Build it together",
+    "In our working sessions, we sit down together and build directly in your own setup. You can see how everything works and change it yourself.",
   ],
   [
-    LoopScene,
     "03",
-    "On your own",
-    "Test the setup in your real week between sessions. Bring back what worked and what broke so we refine it and document why.",
+    "Try it on your own",
+    "Use what we built during the week. Bring back what worked, what broke and what you ended up doing by hand anyway.",
   ],
 ];
 
@@ -46,7 +90,7 @@ const stackGroups = [
         num: "02",
         title: "90-minute 1:1 working sessions",
         description:
-          "Hands-on architecture, agentic workflows and live building directly in your own accounts.",
+          "Hands-on architecture, agentic workflows and live building directly in your own setup.",
         badge: "1, 2 or 4 / month",
       },
       {
@@ -66,13 +110,13 @@ const stackGroups = [
   {
     id: "foundation",
     heading: "What we build & install together",
-    note: "The same architecture and tooling on every plan",
+    note: "The same architecture and setup on every plan",
     items: [
       {
         num: "05",
-        title: "Your data & context architecture",
+        title: "Your Founder Starter",
         description:
-          "Business ontology, memory buckets and rules documenting how your company actually runs.",
+          "We write down how you work, how you make decisions and what you usually have to explain to someone new.",
       },
       {
         num: "06",
@@ -124,13 +168,13 @@ const stackGroups = [
         num: "12",
         title: "Partner perks & hosting guidance",
         description:
-          "Cost reviews, security guardrails and partner credits on tools and compute where available.",
+          "Cost reviews, security guardrails and partner credits on software and compute where available.",
       },
       {
         num: "13",
         title: "Levain workspace",
         description:
-          "AI-native workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.",
+          "A shared workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.",
         badge: "Under development",
         upcoming: true,
       },
@@ -156,17 +200,17 @@ const tierDetails = {
   "1-per-month": {
     firstMonth: "60-min onboarding + 1 × 90-min session (2.5 hrs)",
     monthly: "1 × 90-min 1:1 session, direct channel & shared room",
-    included: "Same architecture, OSM setup, Starters & early access",
+    included: "Full setup, OSM, Starters & early access",
   },
   "2-per-month": {
     firstMonth: "60-min onboarding + 2 × 90-min sessions (4 hrs)",
     monthly: "2 × 90-min 1:1 sessions, direct channel & shared room",
-    included: "Same architecture, OSM setup, Starters & early access",
+    included: "Full setup, OSM, Starters & early access",
   },
   "4-per-month": {
     firstMonth: "60-min onboarding + 4 × 90-min sessions (7 hrs)",
     monthly: "4 × 90-min 1:1 sessions, direct channel & shared room",
-    included: "Same architecture, OSM setup, Starters & early access",
+    included: "Full setup, OSM, Starters & early access",
   },
 };
 
@@ -232,8 +276,8 @@ function ArchitectureAndStack() {
             A Business Operating Model connects how your company creates value
             to the data and technology behind it: people, value streams,
             capabilities, governance, data and connected systems. Built in your
-            own accounts so every person, piece of software and AI agent works
-            from the same truth.
+            own setup so every person, piece of software and AI agent works from
+            the same truth.
           </p>
         </div>
         <figure className="own-setup">
@@ -271,9 +315,9 @@ function ArchitectureAndStack() {
             OSM Plugin &amp; <em>MCP server</em>
           </h2>
           <p>
-            You don’t start from an empty folder. We install OSM, the working
-            routines behind The Onlinesourdough Method, directly into the AI
-            tools and agent workflows you already use.
+            You do not start from an empty folder. We install OSM, the working
+            routines behind The Onlinesourdough Method, directly into the
+            software and agent workflows you already use.
           </p>
           <p>
             Your setup stays open and standards-based, and every future update
@@ -295,7 +339,7 @@ function ArchitectureAndStack() {
               (Prime) and record decisions and changes at real checkpoints
               (Log), so you stop repeating yourself in every new chat.
             </dd>
-            <dt>Live MCP connection across tools</dt>
+            <dt>Live MCP connection across your setup</dt>
             <dd>
               The OSM MCP server connects your Business Operating Model to
               Claude Code, Codex, Cursor and custom agents with clear read and
@@ -309,48 +353,45 @@ function ArchitectureAndStack() {
           </dl>
         </div>
       </section>
-      <section className="pair is-reversed" id="early-access">
-        <div>
-          <dl
-            className="examples-list"
-            aria-label="Levain and personal model details"
-          >
-            <dt>Levain workspace (under development)</dt>
-            <dd>
-              An AI-native workspace uniting your Collaboration, Agent and
-              Context layers in one place you can share with your team, clients
-              and agents.
-            </dd>
-            <dt>Personal fine-tuned models (early access)</dt>
-            <dd>
-              Private models tuned on examples you approve for recurring roles
-              like copywriting, video editing or accounting, running on
-              dedicated hardware so sensitive data stays yours.
-            </dd>
-            <dt>Built directly on your starter</dt>
-            <dd>
-              Both plug straight into the Business Operating Model we build
-              together, so nothing has to be rebuilt as new capabilities roll
-              out.
-            </dd>
-          </dl>
-        </div>
-        <div>
+      <section className="process" id="early-access">
+        <div className="section-lead">
           <span className="period">What’s coming next</span>
           <h2>
             Levain &amp; <em>personal models</em>
           </h2>
           <p>
-            Fermentary members get early access to what I am building next:
-            Levain, our upcoming workspace, and private fine-tuned models tuned
-            to your voice, standards and domain.
-          </p>
-          <p>
-            Because your data and context architecture is already structured and
-            owned by you, you are ready to plug straight into private models and
-            new software as they arrive.
+            Fermentary members get early access to what I am building next,
+            plugged straight into the starter we build together.
           </p>
         </div>
+        <ol>
+          <li>
+            <span className="period">01 · Under development</span>
+            <h3>Levain workspace</h3>
+            <p>
+              A shared workspace uniting your Collaboration, Agent and Context
+              layers in one place for your team, clients and agents.
+            </p>
+          </li>
+          <li>
+            <span className="period">02 · Early access</span>
+            <h3>Personal fine-tuned models</h3>
+            <p>
+              Stop renting your intelligence. Run a personal model trained on
+              your business and approved examples, without buying expensive
+              hardware or becoming technical, keeping sensitive data private and
+              lowering ongoing costs.
+            </p>
+          </li>
+          <li>
+            <span className="period">03 · Built on your starter</span>
+            <h3>Ready as new capabilities arrive</h3>
+            <p>
+              Both connect directly to your Business Operating Model, so nothing
+              has to be rebuilt as technology changes.
+            </p>
+          </li>
+        </ol>
       </section>
       <section className="value-stack-section" id="included">
         <div className="section-lead">
@@ -358,19 +399,18 @@ function ArchitectureAndStack() {
             Included with <em>every plan</em>
           </h2>
           <p>
-            You get the same architecture, OSM setup, Starters access and early
-            releases on every plan. The only difference is how many working
-            sessions we sit down for each month.
+            Everything we build and set up is included on every plan. You only
+            choose how often we meet each month.
           </p>
         </div>
-        <div className="value-stack-shell">
+        <div className="included-pillars">
           {stackGroups.map((group) => (
             <div className="stack-group" key={group.id}>
               <div className="stack-group-head">
                 <span className="period">{group.heading}</span>
-                <small>{group.note}</small>
+                <p>{group.note}</p>
               </div>
-              <ol className="value-stack">
+              <ul className="value-stack" role="list">
                 {group.items.map(
                   ({
                     num,
@@ -383,21 +423,31 @@ function ArchitectureAndStack() {
                   }) => (
                     <li
                       key={num}
-                      className={upcoming ? "is-upcoming" : undefined}
+                      className={
+                        upcoming ? "stack-item is-upcoming" : "stack-item"
+                      }
                     >
-                      <span className="stack-num" aria-hidden="true">
-                        {num}
-                      </span>
                       <div className="stack-body">
-                        <h3>
-                          {href ? (
-                            <a href={href}>
-                              {title} <Chevron />
-                            </a>
-                          ) : (
-                            title
+                        <div className="stack-title-row">
+                          <h3>
+                            {href ? (
+                              <a href={href}>
+                                {title} <Chevron />
+                              </a>
+                            ) : (
+                              title
+                            )}
+                          </h3>
+                          {badge && (
+                            <span
+                              className={
+                                upcoming ? "stack-tag is-upcoming" : "stack-tag"
+                              }
+                            >
+                              {badge}
+                            </span>
                           )}
-                        </h3>
+                        </div>
                         <p>{description}</p>
                         {subitems && (
                           <ul
@@ -410,19 +460,10 @@ function ArchitectureAndStack() {
                           </ul>
                         )}
                       </div>
-                      {badge && (
-                        <span
-                          className={
-                            upcoming ? "stack-tag is-upcoming" : "stack-tag"
-                          }
-                        >
-                          {badge}
-                        </span>
-                      )}
                     </li>
                   ),
                 )}
-              </ol>
+              </ul>
             </div>
           ))}
         </div>
@@ -498,7 +539,8 @@ function PricingSection() {
       </div>
       <p className="terms">
         No minimum term. Prices exclude VAT. You pay separately for AI usage and
-        hosting on your own accounts, and I share partner perks where available.
+        hosting directly with your providers, and I share partner perks where
+        available.
       </p>
       <details>
         <summary>Payment, rescheduling and other costs</summary>
@@ -530,6 +572,135 @@ function Contact() {
   );
 }
 
+function FermentaryStoriesSection() {
+  const [active, setActive] = useState(null);
+  const [leadIdx, setLeadIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const returnFocusRef = useRef(null);
+
+  useEffect(() => {
+    if (active !== null || paused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const t1 = window.setInterval(
+      () => setLeadIdx((i) => (i + 1) % fermentaryLeadSlides.length),
+      9500,
+    );
+    return () => {
+      window.clearInterval(t1);
+    };
+  }, [active, paused]);
+
+  const openLightbox = (lightboxIndex, triggerEl) => {
+    returnFocusRef.current = triggerEl;
+    setActive(lightboxIndex);
+  };
+
+  const currentLead = fermentaryLeadSlides[leadIdx];
+
+  return (
+    <section
+      className="fermentary-story"
+      id="stories"
+      aria-labelledby="fermentary-story-title"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="fs-gallery">
+        {currentLead.type === "image" ? (
+          <StoryMediaTile
+            item={currentLead}
+            className="fs-conversation"
+            lightboxOpen={active !== null}
+            onOpen={(triggerEl) => openLightbox(0, triggerEl)}
+          />
+        ) : (
+          <StoryPlaceholderTile
+            badge={currentLead.badge}
+            label={currentLead.label}
+            className="fs-conversation"
+          />
+        )}
+
+        <div className="fs-pair">
+          <StoryPlaceholderTile
+            badge="Coming soon"
+            label="Working session notes"
+            className="fs-notebook"
+          />
+          <StoryPlaceholderTile
+            badge="Coming soon"
+            label="Walkthrough clips"
+            className="fs-typing"
+          />
+        </div>
+
+        <p className="fs-note">
+          My desk in Denmark. Session photos and walkthrough clips coming soon.
+        </p>
+      </div>
+
+      <div className="fs-copy">
+        <h2 id="fermentary-story-title">
+          What working <em>together</em> looks like
+        </h2>
+        <div
+          className="fs-tabs"
+          role="tablist"
+          aria-label="Founder stories preview"
+        >
+          {fermentaryStoryBlurbs.map((blurb, i) => (
+            <button
+              key={blurb.label}
+              type="button"
+              role="tab"
+              aria-selected={i === leadIdx}
+              className={i === leadIdx ? "is-active" : undefined}
+              onClick={() => setLeadIdx(i)}
+            >
+              {blurb.label}
+            </button>
+          ))}
+        </div>
+        <div className="fs-blurb-stack">
+          {fermentaryStoryBlurbs.map((blurb, i) => (
+            <p
+              key={blurb.label}
+              className={
+                i === leadIdx ? "fs-blurb is-active" : "fs-blurb is-inactive"
+              }
+              aria-hidden={i !== leadIdx}
+            >
+              {blurb.text}
+              {blurb.highlight && (
+                <>
+                  {" "}
+                  <strong>{blurb.highlight}</strong>
+                </>
+              )}
+            </p>
+          ))}
+        </div>
+        <a className="btn" href="/stories/">
+          Read the stories <Chevron />
+        </a>
+      </div>
+
+      <StoryLightbox
+        items={fermentaryLightboxItems}
+        activeIndex={active}
+        onClose={() => setActive(null)}
+        onSelect={setActive}
+        returnFocusRef={returnFocusRef}
+      />
+    </section>
+  );
+}
+
 export function FermentaryPage() {
   return (
     <>
@@ -537,9 +708,9 @@ export function FermentaryPage() {
         <FermentaryVideo />
         <h1>The Fermentary</h1>
         <p>
-          We work 1:1 to turn what you know about running your business into
-          your sourdough starter. Together we design your data and context
-          architecture and build a Business Operating Model you own.
+          We work 1:1 on your business. You show me how you do things today, and
+          together we figure out what we can simplify, how modern technology and
+          AI can help and what is worth building ourselves.
         </p>
         <div className="actions">
           <a className="btn" href="#join">
@@ -552,6 +723,7 @@ export function FermentaryPage() {
         <nav className="topics" aria-label="Explore the collaboration">
           <a href="#plan">How we work</a>
           <a href="#communication">Communication</a>
+          <a href="#stories">Stories</a>
           <a href="#model">Operating Model</a>
           <a href="#osm">OSM &amp; MCP</a>
           <a href="#early-access">Early access</a>
@@ -570,19 +742,17 @@ export function FermentaryPage() {
           </p>
         </div>
         <ol>
-          {steps.map(([Scene, period, title, text]) => (
+          {steps.map(([period, title, text]) => (
             <li key={period}>
-              <Scene />
-              <h3>
-                <span className="period">{period}</span>
-                {title}
-              </h3>
+              <span className="period">{period}</span>
+              <h3>{title}</h3>
               <p>{text}</p>
             </li>
           ))}
         </ol>
       </section>
       <WorkingTogether />
+      <FermentaryStoriesSection />
       <ArchitectureAndStack />
       <PricingSection />
       <Contact />

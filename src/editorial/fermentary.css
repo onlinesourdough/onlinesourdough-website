@@ -94,7 +94,8 @@ main.fermentary {
 main.fermentary {
   --olive: var(--accent-ink);
   --rim: var(--glass-hi);
-  gap: clamp(118px, 12.5vw, 176px);
+  gap: clamp(144px, 14vw, 208px);
+  padding-bottom: clamp(64px, 7vw, 104px);
 }
 main.fermentary > section {
   scroll-margin-top: calc(var(--nav) + 32px);
@@ -112,6 +113,7 @@ main.fermentary > section {
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
+  max-width: 590px;
   margin: 26px auto 0;
 }
 .fermentary .topics a {
@@ -135,7 +137,7 @@ main.fermentary > section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(36px, 6.6vw, 92px);
-  align-items: center;
+  align-items: start;
 }
 .fermentary .period {
   font: 500 13px/1.4 var(--mono);
@@ -179,9 +181,8 @@ main.fermentary > section {
 .fermentary .section-lead {
   text-align: center;
   max-width: 56ch;
-  margin: 0 auto 44px;
+  margin: 0 auto clamp(44px, 5vw, 60px);
 }
-.fermentary .process ol,
 .fermentary .prices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -190,39 +191,150 @@ main.fermentary > section {
   gap: 24px;
   list-style: none;
 }
-.fermentary .step-viz {
-  aspect-ratio: 240/128;
-  border-radius: 15px;
-  box-shadow: var(--shadow);
+.fermentary .process ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 28px;
+  list-style: none;
 }
-.fermentary .process .step-viz[data-scene="wall-layers"] {
-  background: url(/assets/bakery/architecture-room-light.png) center/cover
-    no-repeat;
-  image-rendering: pixelated;
-  --sheet: #f4dfb6;
-  --sheet-edge: #875537;
-  --pin: #b37c43;
-}
-:root[data-theme="dark"] .fermentary .step-viz[data-scene="wall-layers"] {
-  background-image: url(/assets/bakery/architecture-room-dark.png);
-  --sheet: #bc976c;
-  --sheet-edge: #573620;
-  --pin: #744123;
-}
-.fermentary .layer-paper text {
-  text-anchor: middle;
-  fill: #331d10;
-  font: 400 10px var(--pixel);
+.fermentary .process li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
 .fermentary .process h3 {
-  margin: 24px 0 12px;
-  font-size: 21px;
-}
-.fermentary .process h3 span {
-  margin-right: 10px;
+  margin: 10px 0 10px;
+  font-size: 20px;
 }
 .fermentary .process li p {
-  font-size: 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.fermentary .fermentary-story {
+  display: grid;
+  grid-template-columns: minmax(0, 508fr) minmax(0, 396fr);
+  column-gap: clamp(36px, 6vw, 64px);
+  align-items: center;
+}
+.fermentary .fs-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.fermentary .fs-conversation {
+  aspect-ratio: 3 / 2;
+}
+.fermentary .fs-pair {
+  display: grid;
+  grid-template-columns: 3fr 4fr;
+  gap: 14px;
+  align-items: start;
+}
+.fermentary .fs-notebook {
+  aspect-ratio: 4 / 3;
+}
+.fermentary .fs-typing {
+  aspect-ratio: 16 / 9;
+}
+.fermentary .fs-gallery img.is-visible {
+  opacity: 1;
+  transition: opacity 720ms ease;
+}
+.fermentary .fs-gallery img.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 720ms ease;
+}
+.fermentary .fs-note {
+  margin: 0;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--muted);
+  text-align: left;
+}
+.fermentary .fs-copy {
+  text-align: left;
+}
+.fermentary .fs-copy h2 {
+  margin: 0;
+}
+.fermentary .fs-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+.fermentary .fs-tabs button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: transparent;
+  font: 500 12px/1.3 var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.fermentary .fs-tabs button.is-active {
+  background: var(--glass);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+@media (hover: hover) {
+  .fermentary .fs-tabs button:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+}
+.fermentary .fs-tabs button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.fermentary .fs-blurb-stack {
+  display: grid;
+  margin-top: 16px;
+}
+.fermentary .fs-blurb {
+  grid-area: 1 / 1;
+  margin: 0;
+  transition: opacity 520ms ease;
+}
+.fermentary .fs-blurb.is-active {
+  opacity: 1;
+}
+.fermentary .fs-blurb.is-inactive {
+  opacity: 0;
+  pointer-events: none;
+}
+.fermentary .fs-copy strong {
+  color: var(--text);
+  font-weight: 560;
+}
+.fermentary .fs-copy .btn {
+  margin-top: 26px;
+}
+@media (max-width: 790px) {
+  .fermentary .fermentary-story {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .fermentary .fs-gallery {
+    gap: 10px;
+  }
+  .fermentary .fs-pair {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fermentary .fs-gallery img.is-visible,
+  .fermentary .fs-gallery img.is-hidden {
+    transition: none;
+  }
 }
 .fermentary .text-link {
   display: inline-flex;
@@ -275,58 +387,56 @@ main.fermentary > section {
   line-height: 1.5;
   margin-top: 4px;
 }
-.fermentary .value-stack-shell {
+.fermentary .included-pillars {
   margin: 0 auto;
-  max-width: 780px;
-  padding: 16px clamp(16px, 2.4vw, 26px) 10px;
-  background: var(--glass);
-  border-radius: 20px;
-  border: 1px solid var(--glass-line);
-  box-shadow:
-    inset 0 1px var(--glass-hi),
-    var(--shadow);
+  max-width: 980px;
 }
-.fermentary .stack-group + .stack-group {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-strong);
+.fermentary .stack-group {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 24px clamp(36px, 5vw, 64px);
+  padding: clamp(32px, 4vw, 44px) 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.fermentary .stack-group:last-child {
+  padding-bottom: 12px;
 }
 .fermentary .stack-group-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
+  display: block;
 }
-.fermentary .stack-group-head small {
-  font: 400 12px/1.4 var(--mono);
+.fermentary .stack-group-head .period {
+  display: block;
+  margin-bottom: 10px;
+}
+.fermentary .stack-group-head p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--muted);
+  text-wrap: pretty;
 }
 .fermentary .value-stack {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.fermentary .value-stack > li {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 3px 12px;
-  padding: 9px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 34px) clamp(24px, 3.6vw, 40px);
 }
-.fermentary .value-stack > li + li {
-  border-top: 1px solid var(--line);
+.fermentary .stack-item {
+  display: block;
 }
-.fermentary .stack-num {
-  font: 400 11.5px/1.6 var(--pixel);
-  color: var(--accent-ink);
-  padding-top: 2px;
+.fermentary .stack-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
 }
 .fermentary .stack-body h3 {
   margin: 0;
-  font: 560 15px/1.28 var(--sans);
-  letter-spacing: -0.018em;
+  font: 560 16px/1.3 var(--sans);
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 .fermentary .stack-body h3 a {
@@ -342,25 +452,26 @@ main.fermentary > section {
   text-underline-offset: 4px;
 }
 .fermentary .stack-body p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.42;
-  color: var(--muted);
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--soft);
+  text-wrap: pretty;
 }
 .fermentary .stack-subtags {
   list-style: none;
   padding: 0;
-  margin: 7px 0 0;
+  margin: 10px 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
 }
 .fermentary .stack-subtags li {
   display: inline-flex;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: var(--glass-strong);
+  background: var(--glass);
   font: 450 11.5px/1.35 var(--mono);
   color: var(--soft);
 }
@@ -368,14 +479,13 @@ main.fermentary > section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: var(--glass-strong);
-  font: 500 11px/1.3 var(--mono);
-  color: var(--soft);
+  background: var(--glass);
+  font: 500 11px/1.35 var(--mono);
+  color: var(--muted);
   white-space: nowrap;
-  margin-top: 1px;
 }
 .fermentary .stack-tag.is-upcoming {
   border-color: var(--line-strong);
@@ -383,7 +493,7 @@ main.fermentary > section {
 }
 .fermentary .value-stack-foot {
   text-align: center;
-  margin-top: 16px;
+  margin-top: 24px;
 }
 .fermentary .investment-cta {
   display: flex;
@@ -407,7 +517,12 @@ main.fermentary > section {
   margin-bottom: 16px;
 }
 .fermentary .prices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
   gap: 16px;
+  list-style: none;
 }
 .fermentary .prices li {
   display: flex;
@@ -590,11 +705,13 @@ main.fermentary > section {
 @media (max-width: 790px) {
   main.fermentary {
     max-width: 510px;
-    gap: clamp(88px, 12vw, 110px);
+    gap: clamp(96px, 12vw, 128px);
   }
   .fermentary .pair,
   .fermentary .process ol,
-  .fermentary .prices {
+  .fermentary .prices,
+  .fermentary .stack-group,
+  .fermentary .value-stack {
     grid-template-columns: 1fr;
   }
   .fermentary .process ol {
@@ -603,14 +720,12 @@ main.fermentary > section {
   .fermentary .pair {
     gap: 26px;
   }
-  .fermentary .value-stack > li {
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 4px 12px;
+  .fermentary .stack-group {
+    gap: 22px;
+    padding: 28px 0;
   }
-  .fermentary .stack-tag {
-    grid-column: 2;
-    justify-self: start;
-    margin-top: 4px;
+  .fermentary .value-stack {
+    gap: 22px;
   }
   .fermentary .opening p {
     font-size: 17px;

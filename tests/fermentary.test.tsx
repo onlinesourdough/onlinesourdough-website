@@ -4,6 +4,7 @@ import {
   FermentaryPage,
   FermentaryVideo,
 } from "../src/features/landing/components/FermentaryPage";
+import { StoriesPage } from "../src/editorial/StoriesPage";
 import offer from "../src/config/fermentary-offer.json";
 
 describe("Fermentary page, visual value stack and direct email flow", () => {
@@ -18,9 +19,11 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("Included with <em>every plan</em>");
     expect(html).not.toContain("What we work on");
     expect(html).not.toContain("Available with every plan");
-    expect(html.match(/class="stack-num"/g)).toHaveLength(14);
+    expect(html.match(/class="stack-item/g)).toHaveLength(14);
+    expect(html).not.toContain('class="stack-num"');
     expect(html.match(/class="stack-group"/g)).toHaveLength(3);
     expect(html.match(/class="stack-tag is-upcoming"/g)).toHaveLength(2);
+    expect(html).toContain("Stop renting your intelligence");
     expect(html).toContain("Working together");
     expect(html).toContain("What we build &amp; install together");
     expect(html).toContain("Access &amp; early releases");
@@ -82,6 +85,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     const ids = [
       "plan",
       "communication",
+      "stories",
       "model",
       "osm",
       "early-access",
@@ -101,12 +105,15 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
 
   it("shows all three workbench steps, tool-agnostic architecture layers and Starters links", () => {
     const html = renderToStaticMarkup(<FermentaryPage />);
-    expect(html).toContain("Onboarding");
-    expect(html).toContain("Together");
-    expect(html).toContain("On your own");
-    expect(html.match(/class="step-viz"/g)).toHaveLength(3);
-    expect(html).toContain('data-scene="wall-map"');
-    expect(html).toContain('data-scene="wall-loop"');
+    expect(html).toContain("Show me around");
+    expect(html).toContain("Build it together");
+    expect(html).toContain("Try it on your own");
+    expect(html).toContain('href="/stories/"');
+    expect(html).toContain("Read the stories");
+    expect(html).toContain("What working <em>together</em> looks like");
+    expect(html).toContain("He makes the changes himself now.");
+    expect(html).toContain("Your Founder Starter");
+    expect(html).not.toContain('class="step-viz"');
     expect(html).toMatch(/Collaboration Layer.*Agent Layer.*Context Layer/);
     expect(html).not.toContain("step-02-");
     expect(html).not.toContain("/assets/architecture/");
@@ -121,6 +128,39 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain(
       'href="https://starters.onlinesourdough.com/guide/osm-setup-guide/"',
     );
+  });
+
+  it("renders the editorial /stories/ page without leaking unapproved client names", () => {
+    const fermentaryHtml = renderToStaticMarkup(<FermentaryPage />);
+    const storiesHtml = renderToStaticMarkup(<StoriesPage />);
+    expect(storiesHtml).toContain("Founder <em>stories.</em>");
+    expect(storiesHtml).toContain("The little business I run from this desk.");
+    expect(storiesHtml).toContain("He makes the changes himself now.");
+    expect(storiesHtml).toContain("This time we’re bringing a camera.");
+    expect(storiesHtml.indexOf("The little business I run from this desk.")).toBeLessThan(
+      storiesHtml.indexOf("He makes the changes himself now."),
+    );
+    expect(storiesHtml.indexOf("He makes the changes himself now.")).toBeLessThan(
+      storiesHtml.indexOf("This time we’re bringing a camera."),
+    );
+    expect(storiesHtml).toContain("Filming next");
+    expect(storiesHtml).toContain("/assets/letters/office-display.webp");
+    expect(storiesHtml).toContain("The 300 DKK monitor is still doing its job.");
+    expect(storiesHtml).toContain("See how I’ve set things up");
+    expect(storiesHtml).toContain('href="/fermentary/"');
+
+    const combined = [fermentaryHtml, storiesHtml].join("\n");
+    for (const privateName of [
+      "Matthæus",
+      "Crypto Club",
+      "Victor",
+      "Rodam",
+      "smilbil",
+      "roomii",
+      "Blumin",
+    ]) {
+      expect(combined).not.toContain(privateName);
+    }
   });
 
   it("embeds only a configured YouTube ID, without autoplay or watch gating", () => {
