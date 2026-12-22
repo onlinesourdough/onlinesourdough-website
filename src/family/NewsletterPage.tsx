@@ -1,7 +1,6 @@
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Chevron } from "../bakery/BakeryIcons";
 import { usePageMetadata } from "../hooks/use-page-metadata";
 import { newsletterReceipt, submitNewsletter } from "./newsletter";
 import { localReview } from "./preview";
@@ -20,7 +19,7 @@ export function NewsletterPage() {
         <section className="nl wrap" id="ask" aria-labelledby="h1">
           <h1 id="h1">Newsletter</h1>
           <p className="nl-line">
-            Short letters from my desk on running a small business, how technology is changing the way we work,
+            Short letters from my desk on running a business, how technology is changing the way we work,
             and what I am building and learning along the way.
           </p>
           <NewsletterForm
@@ -40,7 +39,6 @@ export function NewsletterPage() {
           </p>
           <Link className="btn" to="/" hash="start">
             <span>See your options</span>
-            <Chevron />
           </Link>
           {localReview && <p className="notice">Local preview: no email has been subscribed.</p>}
         </section>
@@ -98,7 +96,6 @@ export function NewsletterForm({ onSuccess }: { onSuccess: () => void }) {
         />
         <button className="btn btn-newsletter" type="submit" disabled={busy}>
           <span>{busy ? "Subscribing…" : "Subscribe"}</span>
-          <Chevron />
         </button>
       </div>
       <p className="consent" id={consentId}>

@@ -7,7 +7,7 @@ const person = { "@id": "https://gustavonline.com/#person" };
 const publisher = { "@id": origin + "/#organization" };
 const site = { "@id": origin + "/#website" };
 
-const shareVersion = "20261218";
+const shareVersion = "20261222";
 
 export function pageMetadata(key: PageKey) {
   const page = pageSeo[key];

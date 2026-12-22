@@ -77,9 +77,50 @@ main.stories-main {
   border-radius: 6px;
 }
 
-.story-gallery-note {
+.stories-page .story-bullets {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.stories-page .story-bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.stories-page .story-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  opacity: 0.72;
+}
+
+.stories-page .story-bullets strong {
+  color: var(--text);
+  font-weight: 560;
+}
+
+.stories-page .inline-mail {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 540;
+}
+
+.stories-page .story-gallery-note {
   margin-top: 12px;
-  font: 400 12px/1.5 var(--mono);
+  font: 400 12.5px/1.5 var(--mono);
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -249,11 +290,11 @@ main.stories-main {
   }
 
   .stories-opening {
-    padding: 40px 0 56px;
+    padding: 48px 0 56px;
   }
 
   .story-chapter + .story-chapter {
-    margin-top: 112px;
+    margin-top: 96px;
   }
 
   /* Chapter 1 mobile: Lead -> Copy -> Two 8:5 details */

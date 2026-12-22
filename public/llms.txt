@@ -1,6 +1,6 @@
 # onlinesourdough
 
-> Not the bread kind. An online starter for how my business actually works. Helping founders and small teams turn valuable data and context into real work.
+> Not the bread kind. My girlfriend bakes real sourdough. I stole her method so businesses can own their data and context, and make technology and AI work for them.
 
 ## Start here
 

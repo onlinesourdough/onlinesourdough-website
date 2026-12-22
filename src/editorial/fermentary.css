@@ -613,8 +613,20 @@ main.fermentary > section {
   max-width: 630px;
   margin: auto;
 }
+.fermentary .pace-preview-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: color 160ms ease;
+}
+.fermentary .pace-preview-link:hover .period {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .fermentary #join {
-  padding-block: clamp(36px, 4vw, 60px);
+  padding-top: clamp(16px, 2.2vw, 30px);
+  padding-bottom: clamp(72px, 8vw, 108px);
   text-align: center;
 }
 .fermentary #join p {
@@ -779,7 +791,8 @@ main.fermentary > section {
 }
 @media (max-width: 450px) {
   main.fermentary {
-    width: calc(100% - 36px);
+    width: calc(100% - 40px);
+    gap: 92px;
   }
   .fermentary .contact-actions,
   .fermentary .contact-social {

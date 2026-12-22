@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Chevron, SocialNav } from "../bakery/BakeryIcons";
+import { SocialNav } from "../bakery/BakeryIcons";
 import { Architecture } from "./Architecture";
 import { FermentaryVideo } from "../features/landing/components/FermentaryVideo";
 import { resourcesOrigin as library } from "../family/preview";
@@ -40,16 +40,16 @@ const fermentaryLeadSlides = [
 const fermentaryStoryBlurbs = [
   {
     label: "My own desk",
-    text: "I run my own business from one shared starter in Denmark: custom internal software, three websites, published guides, and workflows handling daily operations and bookkeeping while I stay in control of every decision.",
+    text: "I run my business on an online sourdough starter from my desk in Denmark: custom internal software, three websites, published guides and automated bookkeeping, while I stay in control of every decision.",
   },
   {
     label: "Paid community",
-    text: "For a Danish paid community, we mapped how the business runs, built custom member-analysis software together, and handed over the full setup, code and documentation.",
-    highlight: "He makes the changes himself now.",
+    text: "For a Danish paid community, we started with zero coding background or technical know-how. We built the data and software base together and handed everything over. Today he builds, codes and maintains both the frontend and backend with his own online sourdough starter and agentic systems.",
+    highlight: "He runs and ships it himself now.",
   },
   {
     label: "Filming next",
-    text: "Next, I am sitting down 1:1 with an app founder to build a Founder Starter, custom software and repeatable workflows from scratch, with a camera in the room so you can follow the whole build.",
+    text: "Next, I am sitting down 1:1 with an app founder to build his own online sourdough starter, custom software and repeatable workflows from scratch, with a camera in the room so you can follow the whole build.",
   },
 ];
 
@@ -58,18 +58,18 @@ const fermentaryLightboxItems = [fermentaryDeskPhoto];
 const steps = [
   [
     "01",
-    "Show me around",
-    "We spend the first hour going through your business. What takes up your week? What do you keep explaining? We pick one place to start.",
+    "Onboarding & show me around",
+    "We walk through how your business runs today, get your onboarding templates and Business Operating Model set up, and pick the first workflow to build before our next session.",
   ],
   [
     "02",
     "Build it together",
-    "In our working sessions, we sit down together and build directly in your own setup. You can see how everything works and change it yourself.",
+    "We sit down 1:1 and build directly inside your own setup, connecting your data, context and agents on real work so you see how everything works and can change it yourself.",
   ],
   [
     "03",
-    "Try it on your own",
-    "Use what we built during the week. Bring back what worked, what broke and what you ended up doing by hand anyway.",
+    "Test and keep it useful",
+    "Use what we built during the week, try your own builds on real work and bring back what broke or felt clumsy so we tighten and expand it together in the next session.",
   ],
 ];
 
@@ -77,112 +77,91 @@ const stackGroups = [
   {
     id: "collaboration",
     heading: "Working together",
-    note: "Only the number of 90-minute sessions changes with your plan",
+    note: "Only how often we meet changes with your plan",
     items: [
       {
         num: "01",
-        title: "60-minute onboarding & business map",
+        title: "Onboarding & show me around",
         description:
-          "Map how your business runs, locate your data and context and agree on a shared roadmap.",
+          "Walk through your business, get set up with onboarding templates, locate your data and context and agree on what we build first.",
         badge: "When we start",
       },
       {
         num: "02",
-        title: "90-minute 1:1 working sessions",
+        title: "1:1 build sessions",
         description:
-          "Hands-on architecture, agentic workflows and live building directly in your own setup.",
+          "We sit down together and actually build inside your own setup: workflows, custom software and agents working on real business tasks.",
         badge: "1, 2 or 4 / month",
       },
       {
         num: "03",
-        title: "Direct 1:1 communication",
+        title: "Notes and screen recordings",
         description:
-          "Notes or screen recordings between sessions, with a personal reply within one working day.",
+          "Send notes and screen recordings in your private 1:1 channel between sessions to unblock work or review ideas, with a reply within one working day.",
       },
       {
         num: "04",
         title: "Shared Fermentary learning room",
         description:
-          "Exchange setups, agent patterns and real lessons openly with the other founders in the room.",
+          "See how other founders organize their setups, share what works and borrow real patterns while your own business data stays private.",
       },
     ],
   },
   {
-    id: "foundation",
+    id: "core-setup",
     heading: "What we build & install together",
     note: "The same architecture and setup on every plan",
     items: [
       {
         num: "05",
-        title: "Your Founder Starter",
-        description:
-          "We write down how you work, how you make decisions and what you usually have to explain to someone new.",
-      },
-      {
-        num: "06",
         title: "Your Business Operating Model",
         description:
-          "One clear three-layer blueprint connecting people, software and AI agents across your company.",
+          "Set up your Business Home in your own workspace (or Levain) with the three most important layers connecting people, software and AI agents.",
         href: library + "/the-method/",
       },
       {
-        num: "07",
-        title: "OSM Plugin installation & updates",
+        num: "06",
+        title: "OSM MCP & plugin",
         description:
-          "Setup, Prime, Log and Dreaming routines installed in your stack, plus every future OSM release.",
+          "Plug-and-play installation of the onlinesourdough MCP server and OSM plugin (Prime, Log, Council, Interview and Dreaming), maintained and updated for you.",
         href: library + "/guide/osm-setup-guide/",
       },
       {
-        num: "08",
-        title: "OSM MCP server setup",
+        num: "07",
+        title: "Your own onlinesourdough starter",
         description:
-          "Live context across Claude Code, Codex, Cursor and custom agents via open MCP standards.",
+          "Capture your voice, rules, memory buckets and know-how inside your Business Home so you never start from zero again.",
+      },
+      {
+        num: "08",
+        title: "Agentic systems & custom workflows",
+        description:
+          "Turn recurring work and deliverables into repeatable agentic workflows with clear human approval gates.",
       },
       {
         num: "09",
-        title: "Agentic systems & custom workflows",
+        title: "Custom software & internal apps",
         description:
-          "Turn recurring deliverables into repeatable agent workflows with clear human approval gates.",
+          "Build the focused software, dashboards or apps your business actually needs instead of duct-taping ten subscriptions together.",
       },
       {
         num: "10",
         title: "Full documentation & handover notes",
         description:
-          "Every architectural decision, schema and workflow documented so your team owns it completely.",
+          "Every decision, structure and workflow documented cleanly so you and your team own and run every piece completely.",
       },
     ],
   },
   {
     id: "access",
     heading: "Access & early releases",
-    note: "Included regardless of how many sessions you pick",
+    note: "Included regardless of how often we meet",
     items: [
       {
         num: "11",
-        title: "Full access to Starters",
-        description:
-          "Every guide, setup and template at starters.onlinesourdough.com during our work and 30 days after.",
-        href: library + "/",
-      },
-      {
-        num: "12",
-        title: "Partner perks & hosting guidance",
-        description:
-          "Cost reviews, security guardrails and partner credits on software and compute where available.",
-      },
-      {
-        num: "13",
-        title: "Levain workspace",
-        description:
-          "A shared workspace uniting Collaboration, Agent and Context layers for teams, clients and agents.",
-        badge: "Under development",
-        upcoming: true,
-      },
-      {
-        num: "14",
         title: "Personal fine-tuned models",
         description:
-          "Private models tuned on examples you approve, hosted on dedicated hardware for recurring roles.",
+          "Private local models tuned on examples you approve, hosted on dedicated hardware for recurring roles without buying expensive gear.",
         badge: "Early access",
         upcoming: true,
         subitems: [
@@ -192,25 +171,46 @@ const stackGroups = [
           "Custom workflows",
         ],
       },
+      {
+        num: "12",
+        title: "Full access to Starters",
+        description:
+          "Every guide, setup and template in the Starters library at starters.onlinesourdough.com during our work together and 30 days after.",
+        href: library + "/",
+      },
+      {
+        num: "13",
+        title: "Levain shared workspace",
+        description:
+          "Early access to Levain, the open AI-native shared workspace being built to replace over 27 usual business subscriptions and connect your personal models.",
+        badge: "Under development",
+        upcoming: true,
+      },
+      {
+        num: "14",
+        title: "Partner perks & hosting guidance",
+        description:
+          "Cost reviews, security guardrails and partner credits on software and compute where available.",
+      },
     ],
   },
 ];
 
 const tierDetails = {
   "1-per-month": {
-    firstMonth: "60-min onboarding + 1 × 90-min session (2.5 hrs)",
-    monthly: "1 × 90-min 1:1 session, direct channel & shared room",
-    included: "Full setup, OSM, Starters & early access",
+    firstMonth: "Onboarding, Business Operating Model setup & 1 build session",
+    monthly: "1 × 1:1 build session, direct channel & shared room",
+    included: "Full setup, OSM MCP, Starters & early access",
   },
   "2-per-month": {
-    firstMonth: "60-min onboarding + 2 × 90-min sessions (4 hrs)",
-    monthly: "2 × 90-min 1:1 sessions, direct channel & shared room",
-    included: "Full setup, OSM, Starters & early access",
+    firstMonth: "Onboarding, Business Operating Model setup & 2 build sessions",
+    monthly: "2 × 1:1 build sessions, direct channel & shared room",
+    included: "Full setup, OSM MCP, Starters & early access",
   },
   "4-per-month": {
-    firstMonth: "60-min onboarding + 4 × 90-min sessions (7 hrs)",
-    monthly: "4 × 90-min 1:1 sessions, direct channel & shared room",
-    included: "Full setup, OSM, Starters & early access",
+    firstMonth: "Onboarding, Business Operating Model setup & 4 build sessions",
+    monthly: "4 × 1:1 build sessions, direct channel & shared room",
+    included: "Full setup, OSM MCP, Starters & early access",
   },
 };
 
@@ -239,22 +239,22 @@ function WorkingTogether() {
           className="examples-list"
           aria-label="Examples from the direct channel and shared room"
         >
-          <dt>Unblock an agent or workflow fast</dt>
+          <dt>Unblock yourself or your agents fast</dt>
           <dd>
-            Hit an issue with an MCP connection, a broken skill or an agent
-            misreading a business rule? Drop a short screen recording and get a
-            concrete fix or architecture tweak within one working day.
+            Stuck on a workflow, an agent acting strange or a setup question?
+            Drop a note or a short screen recording and get a clear next step
+            within one working day so you keep moving.
           </dd>
-          <dt>Review architecture decisions before rollout</dt>
+          <dt>Review ideas before you roll them out</dt>
           <dd>
-            Share a schema change, a new memory bucket or an updated permission
-            boundary before rolling it out. Get direct feedback on structure and
-            how to keep context clean.
+            Share a change to how you organize your work, a new workflow or an
+            idea you want to test. Get honest 1:1 feedback before you spend days
+            building the wrong thing.
           </dd>
-          <dt>Learn from the shared Fermentary room</dt>
+          <dt>Learn from each other in the shared room</dt>
           <dd>
-            See how other founders structure their Context Layer, wire up
-            agentic systems and handle edge cases. Share what you build and pick
+            See how other founders organize their business, what they are
+            building and what actually worked for them. Share your wins and pick
             up working patterns without starting from zero.
           </dd>
         </dl>
@@ -268,16 +268,17 @@ function ArchitectureAndStack() {
     <>
       <section className="model-section" id="model">
         <div className="section-lead">
-          <span className="period">The three layers</span>
+          <span className="period">The three most important layers</span>
           <h2>
-            Your Business <em>Operating Model</em>
+            Business <em>Operating Model</em>
           </h2>
           <p>
-            A Business Operating Model connects how your company creates value
-            to the data and technology behind it: people, value streams,
-            capabilities, governance, data and connected systems. Built in your
-            own setup so every person, piece of software and AI agent works from
-            the same truth.
+            A Business Operating Model is a business architecture term that
+            explains how your company creates value and connects your people,
+            processes, data and technology in one place. It is already valuable
+            when working with software, and it becomes essential in the AI
+            future we are heading into, where AI agents need one shared,
+            reliable picture of how your business actually works.
           </p>
         </div>
         <figure className="own-setup">
@@ -303,92 +304,102 @@ function ArchitectureAndStack() {
               , grounded in TOGAF Business Architecture.
             </p>
             <a className="text-link" href={library + "/architecture/"}>
-              See my own architecture <Chevron />
+              See my own architecture
             </a>
           </div>
         </figure>
       </section>
       <section className="pair" id="osm">
         <div>
-          <span className="period">Installed in your stack</span>
+          <span className="period">Plug and play</span>
           <h2>
-            OSM Plugin &amp; <em>MCP server</em>
+            OSM MCP &amp; <em>plugin</em>
           </h2>
           <p>
-            You do not start from an empty folder. We install OSM, the working
-            routines behind The Onlinesourdough Method, directly into the
-            software and agent workflows you already use.
+            We are not hacking together a homemade Jarvis Iron Man markdown
+            folder and trying to keep it synced in GitHub. You plug straight
+            into the onlinesourdough MCP server and OSM plugin, built with the
+            routines needed to actually avoid context rot in your data and
+            context system.
           </p>
           <p>
-            Your setup stays open and standards-based, and every future update
-            to the OSM Plugin, skills and MCP server is part of our work
-            together.
+            Everyone gets up and running fast. It is plug and play, open and
+            standards-based, and I maintain and update it continuously so you do
+            not have to think about the plumbing.
           </p>
           <a className="text-link" href={library + "/guide/osm-setup-guide/"}>
-            Read the OSM setup guide <Chevron />
+            Read the OSM setup guide
           </a>
         </div>
         <div>
           <dl
             className="examples-list"
-            aria-label="OSM Plugin and MCP capabilities"
+            aria-label="OSM MCP and plugin capabilities"
           >
             <dt>Prime &amp; Log in daily work</dt>
             <dd>
               Agents load the right business context at the start of a task
-              (Prime) and record decisions and changes at real checkpoints
+              (Prime) and checkpoint real decisions and updates along the way
               (Log), so you stop repeating yourself in every new chat.
             </dd>
-            <dt>Live MCP connection across your setup</dt>
+            <dt>Council, Interview &amp; human writing</dt>
             <dd>
-              The OSM MCP server connects your Business Operating Model to
-              Claude Code, Codex, Cursor and custom agents with clear read and
-              write boundaries instead of fragile copy-paste glue.
+              Built-in skills for asking another model for a second opinion
+              (Council), thinking a plan through before building (Interview),
+              and drafting prose that actually sounds like you without AI slop.
             </dd>
             <dt>Dreaming &amp; ongoing updates</dt>
             <dd>
-              Scheduled memory reviews tidy stale notes and stop context rot so
-              your starter stays sharp as your business evolves.
+              Scheduled memory reviews (Dreaming) tidy stale notes and stop
+              context rot, while every new OSM MCP and plugin release rolls out
+              to your setup automatically.
             </dd>
           </dl>
         </div>
       </section>
       <section className="process" id="early-access">
         <div className="section-lead">
-          <span className="period">What’s coming next</span>
+          <span className="period">
+            What I am working on right now and coming next when working with me
+          </span>
           <h2>
-            Levain &amp; <em>personal models</em>
+            Personal models &amp; <em>Levain</em>
           </h2>
           <p>
-            Fermentary members get early access to what I am building next,
-            plugged straight into the starter we build together.
+            Fermentary members get early access to what I am building next:
+            local personal models and a shared workspace called Levain (the
+            French word for sourdough, yes, I committed to the bit), plugged
+            straight into your starter.
           </p>
         </div>
         <ol>
           <li>
-            <span className="period">01 · Under development</span>
-            <h3>Levain workspace</h3>
+            <span className="period">01 · Early access</span>
+            <h3>Local personal models</h3>
             <p>
-              A shared workspace uniting your Collaboration, Agent and Context
-              layers in one place for your team, clients and agents.
+              Stop renting your intelligence. Run personal fine-tuned models
+              trained on your business and approved examples without buying
+              expensive hardware or becoming technical, keeping sensitive data
+              private and lowering ongoing costs.
             </p>
           </li>
           <li>
-            <span className="period">02 · Early access</span>
-            <h3>Personal fine-tuned models</h3>
+            <span className="period">02 · Under development</span>
+            <h3>Levain shared workspace</h3>
             <p>
-              Stop renting your intelligence. Run a personal model trained on
-              your business and approved examples, without buying expensive
-              hardware or becoming technical, keeping sensitive data private and
-              lowering ongoing costs.
+              Early access to Levain, an open, AI-native shared workspace
+              bringing team chat, docs, email, tasks, CRM and shared AI memory
+              into one place, replacing over 27 usual business subscriptions and
+              expenses.
             </p>
           </li>
           <li>
-            <span className="period">03 · Built on your starter</span>
-            <h3>Ready as new capabilities arrive</h3>
+            <span className="period">03 · Connected to your starter</span>
+            <h3>Everything connected as it arrives</h3>
             <p>
-              Both connect directly to your Business Operating Model, so nothing
-              has to be rebuilt as technology changes.
+              Your personal models and Levain plug directly into your Business
+              Operating Model, so you will be able to use your own models across
+              one shared workspace without rebuilding as technology changes.
             </p>
           </li>
         </ol>
@@ -432,7 +443,7 @@ function ArchitectureAndStack() {
                           <h3>
                             {href ? (
                               <a href={href}>
-                                {title} <Chevron />
+                                {title}
                               </a>
                             ) : (
                               title
@@ -469,7 +480,7 @@ function ArchitectureAndStack() {
         </div>
         <div className="value-stack-foot">
           <a className="text-link" href={library + "/"}>
-            Browse Starters <Chevron />
+            Browse Starters
           </a>
         </div>
       </section>
@@ -487,11 +498,11 @@ function PricingSection() {
     <section id="investment">
       <div className="section-lead">
         <h2>
-          What does it <em>cost?</em>
+          What is the <em>investment?</em>
         </h2>
         <p>
-          We build together on every plan. Select how often we meet below. Each
-          session lasts {offer.practicalTerms[0].detail}
+          We build together on every plan. Pick the rhythm that fits your
+          business right now.
         </p>
       </div>
       <ul className="prices" role="list">
@@ -524,17 +535,17 @@ function PricingSection() {
           <p>{detail.firstMonth}</p>
         </div>
         <div>
-          <span className="period">Each month after</span>
+          <span className="period">Every month</span>
           <p>{detail.monthly}</p>
         </div>
-        <div>
-          <span className="period">Included</span>
+        <a className="pace-preview-link" href="#included">
+          <span className="period">Always included</span>
           <p>{detail.included}</p>
-        </div>
+        </a>
       </div>
       <div className="investment-cta">
         <a className="btn" href="#join">
-          Get started with {selectedTier.label} <Chevron />
+          Get started with {selectedTier.label}
         </a>
       </div>
       <p className="terms">
@@ -561,8 +572,8 @@ function Contact() {
     <section id="join" className="narrow">
       <h2>How to get started</h2>
       <p>
-        Send me an email, message me on X or LinkedIn, and tell me about your
-        business.
+        You do not need a finished plan. Send me an email or message me on X or
+        LinkedIn, and tell me what feels messy in your business right now.
       </p>
       <div className="contact-actions">
         <CopyEmail address={offer.contactEmail} />
@@ -686,7 +697,7 @@ function FermentaryStoriesSection() {
           ))}
         </div>
         <a className="btn" href="/stories/">
-          Read the stories <Chevron />
+          Read the stories
         </a>
       </div>
 
@@ -714,10 +725,10 @@ export function FermentaryPage() {
         </p>
         <div className="actions">
           <a className="btn" href="#join">
-            Work with me <Chevron />
+            Work with me
           </a>
           <a href="#investment">
-            See pricing <Chevron />
+            See pricing
           </a>
         </div>
         <nav className="topics" aria-label="Explore the collaboration">
@@ -737,8 +748,9 @@ export function FermentaryPage() {
             How we <em>work</em>
           </h2>
           <p>
-            Start month to month around a real priority, and continue only while
-            it pays off.
+            We start with your business as it actually runs today, build
+            directly in your own setup and continue month to month only for as
+            long as it is useful.
           </p>
         </div>
         <ol>

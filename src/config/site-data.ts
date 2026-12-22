@@ -42,7 +42,7 @@ export type StudioOffer = {
 const homeHero = {
   title: "My business runs on a sourdough starter.",
   description:
-    "Not the bread kind. An online starter for how my business actually works. Helping founders and small teams turn valuable data and context into real work.",
+    "Not the bread kind. My girlfriend bakes real sourdough. I stole her method so businesses can own their data and context, and make technology and AI work for them.",
 };
 
 export const siteData = {
@@ -204,7 +204,7 @@ export const pageSeo = {
   newsletter: {
     path: "/newsletter/",
     title: "Notes from Gustav | onlinesourdough newsletter",
-    description: "Short letters from my desk on running a small business, how technology is changing the way we work, and what I am building and learning along the way.",
+    description: "Short letters from my desk on running a business, how technology is changing the way we work, and what I am building and learning along the way.",
     ...newsletterCard,
   },
   thanks: {

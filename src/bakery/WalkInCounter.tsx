@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { siteData } from "../config/site-data";
 import { size, hi, codex as spot } from "./scene-layout.mjs";
 import { animateBakery } from "./animateBakery";
-import { Chevron } from "./BakeryIcons";
 
 type PetSet = { ground: number; frames: Int8Array[] };
 type PetData = Record<string, PetSet>;
@@ -100,37 +99,45 @@ function codexAt(t: number) {
 
 const BAYS = [
   {
+    num: "01",
     title: "Videos",
-    mode: "Follow along",
-    description: "See how I build and run my small business, step by step.",
-    cta: "Visit channel",
-    compact: "Channel",
+    mode: "Watch me figure it out",
+    description: "See what I am building, what works and what went wrong.",
+    cta: "Watch on YouTube",
+    compact: "YouTube",
     href: "https://www.youtube.com/@gustavonline",
+    primary: false,
   },
   {
+    num: "02",
     title: siteData.offers[1].title,
     mode: "Do it yourself",
-    description: siteData.offers[1].description,
-    cta: "Browse guides",
-    compact: "Browse guides",
+    description: "Build your own starter, step by step. Free guides and setups.",
+    cta: "Start free",
+    compact: "Start free",
     href: siteData.offers[1].href,
+    primary: false,
   },
   {
+    num: "03",
     title: "The Fermentary",
-    mode: "Done with you",
-    description: "Work 1:1 with me on your starter, your architecture and your business.",
+    mode: "Build it with me",
+    description: "Bring one messy workflow. We work through it together, 1:1.",
     cta: "Work with me",
     compact: "Work with me",
     href: "/fermentary/",
+    primary: true,
   },
   {
+    num: "04",
     title: "Complete Bakes",
-    mode: "Done for you",
-    description: "I build your starter and architecture for you, from scope to rollout.",
+    mode: "Have me build it",
+    description: "Tell me what you need. A badly drawn sketch is a perfectly good brief.",
     cta: "Describe a project",
     compact: "Start a project",
     href: siteData.offers[3].href,
     id: "complete-bakes",
+    primary: false,
   },
 ] as const;
 
@@ -250,10 +257,13 @@ export function WalkInCounter({
       </figure>
     );
 
+  const isSunday =
+    typeof window !== "undefined" && new Date().getDay() === 0;
+
   return (
     <section className="counter wrap" id="menu" aria-labelledby="menu-h">
       <h2 className="vh" id="menu-h">
-        Four ways to get started
+        How we can work together
       </h2>
       <div className="stage" ref={stageRef}>
         <div className="storefront" aria-hidden="true">
@@ -273,7 +283,7 @@ export function WalkInCounter({
             }}
           >
             <strong className="wide-sign" style={{ fontWeight: "inherit" }}>
-              Welcome
+              {isSunday ? "Outside" : "Welcome"}
             </strong>
             <span
               className="mobile-sign"
@@ -283,8 +293,8 @@ export function WalkInCounter({
               <br />
               <b>or with me</b>
             </span>
-            <span>← On your own</span>
-            <span>With me →</span>
+            <span>{isSunday ? "Screen-free Sunday" : "← On your own"}</span>
+            <span>{isSunday ? "Have a look around" : "With me →"}</span>
           </p>
         </div>
         <ul className="bays">
@@ -308,18 +318,28 @@ export function WalkInCounter({
                       "%",
                   }}
                 />
+                <span className="ticket-num" aria-hidden="true">
+                  NO. {bay.num}
+                </span>
                 <span className="menu-mode">{bay.mode}</span>
                 <h3>{bay.title}</h3>
                 <p>{bay.description}</p>
-                <span className="menu-action">
+                <span
+                  className={
+                    bay.primary ? "menu-action is-primary" : "menu-action"
+                  }
+                >
                   <span className="wide-action">{bay.cta}</span>
                   <span className="short-action">{bay.compact}</span>
-                  <Chevron />
                 </span>
               </>
             );
             return (
-              <li key={bay.href} id={"id" in bay ? bay.id : undefined}>
+              <li
+                key={bay.href}
+                id={"id" in bay ? bay.id : undefined}
+                className={bay.primary ? "is-featured-bay" : undefined}
+              >
                 <a className="offer" href={bay.href}>
                   {inner}
                 </a>

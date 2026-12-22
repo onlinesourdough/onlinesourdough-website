@@ -101,17 +101,17 @@ const full = await readFile(new URL("llms-full.txt", distUrl), "utf8");
 for (const text of [
   "My business runs on a sourdough starter.",
   "Not the bread kind.",
-  "An online starter for how my business actually works.",
+  "My girlfriend bakes real sourdough.",
   "Starters",
-  "Exactly what a sourdough starter is",
+  "Exactly what is a sourdough starter?",
 ]) {
   assertIncludes(prerender.get("index.html"), text);
   assertIncludes(full, text);
 }
 for (const text of [
-  "Included with every plan", "Early access", "Under development", "OSM Plugin", "OSM MCP server setup", "Starters", "Questions before you start",
+  "Included with every plan", "Early access", "Under development", "OSM MCP & plugin", "Starters", "Questions before you start",
   ...offer.tiers.flatMap(tier => [tier.label, tier.summary, tier.usd, tier.dkk]),
-  ...offer.practicalTerms.map(term => term.detail),
+  ...offer.practicalTerms.slice(1).map(term => term.detail),
   ...offer.faqs.flatMap(faq => [faq.question, faq.answer]),
 ]) {
   assertIncludes(prerender.get("fermentary/index.html"), text);
@@ -166,7 +166,7 @@ const routes = [
 for (const [path, card, privatePage] of routes) {
   const html = await readFile(new URL(path + "index.html", distUrl), "utf8");
   const url = "https://onlinesourdough.com/" + (path === "fermentary/details/" ? "fermentary/brochure/" : path);
-  const image = "https://onlinesourdough.com/assets/share/" + card + ".png?v=20261218";
+  const image = "https://onlinesourdough.com/assets/share/" + card + ".png?v=20261222";
   if (!privatePage) publicUrls.add(url);
   const meta = (key) => {
     const tags = [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)];

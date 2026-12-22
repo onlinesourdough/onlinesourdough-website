@@ -46,9 +46,6 @@ function ShellInner({ children }: { children: ReactNode }) {
         )}
 
         <nav aria-label="Main">
-          <a href={resourcesOrigin + "/"} data-nav="menu">
-            Starters
-          </a>
           <a
             href="/fermentary/"
             data-nav="fermentary"
@@ -61,6 +58,9 @@ function ShellInner({ children }: { children: ReactNode }) {
           </a>
           <a href="/#newsletter" data-nav="newsletter">
             Newsletter
+          </a>
+          <a href={resourcesOrigin + "/"} data-nav="menu">
+            Starters
           </a>
         </nav>
 
@@ -103,6 +103,7 @@ function ShellInner({ children }: { children: ReactNode }) {
           <div>
             <h3>Work with me</h3>
             <a href="/fermentary/">The Fermentary</a>
+            <a href="/stories/">Founder stories</a>
             <a href="/fermentary/#investment">Pricing and terms</a>
             <a href="https://gustavanderson.notion.site/4336d2e17f5681cca91efe05ff16540b?pvs=105">
               Complete Bakes
