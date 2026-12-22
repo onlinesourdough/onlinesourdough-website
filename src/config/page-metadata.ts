@@ -7,7 +7,7 @@ const person = { "@id": "https://gustavonline.com/#person" };
 const publisher = { "@id": origin + "/#organization" };
 const site = { "@id": origin + "/#website" };
 
-const shareVersion = "20261222";
+const shareVersion = "20261222b";
 
 export function pageMetadata(key: PageKey) {
   const page = pageSeo[key];
@@ -23,6 +23,7 @@ export function pageMetadata(key: PageKey) {
     "theme-color": siteData.seo.themeColor,
     "twitter:card": "summary_large_image",
     "twitter:site": "@gustavonline",
+    "twitter:creator": "@gustavonline",
     "twitter:title": title,
     "twitter:description": description,
     "twitter:image": image,
@@ -30,6 +31,7 @@ export function pageMetadata(key: PageKey) {
   };
   const properties = {
     "og:type": "website",
+    "og:locale": "en_US",
     "og:site_name": siteData.brand,
     "og:url": url,
     "og:title": title,
@@ -43,8 +45,10 @@ export function pageMetadata(key: PageKey) {
   const graph = [
     {
       "@type": "Person", ...person, name: "Gustav Anderson",
-      alternateName: ["Gustav", "gustavonline"], url: "https://gustavonline.com/",
+      alternateName: ["Gustav", "gustavonline", "online sourdough dad"], url: "https://gustavonline.com/",
+      image: "https://gustavonline.com/assets/gustav-portrait.jpg",
       email: offer.contactEmail, jobTitle: "Founder",
+      knowsAbout: ["Business Operating Model", "Data and Context Architecture", "The Onlinesourdough Method", "AI Agents"],
       sameAs: ["https://www.youtube.com/@gustavonline", "https://www.linkedin.com/in/gustavandersonn/", "https://x.com/gustavonline", "https://github.com/gustavonline"],
       worksFor: [publisher],
     },

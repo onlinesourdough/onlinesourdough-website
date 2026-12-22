@@ -50,7 +50,7 @@ describe("Prerendered site and machine-readable content", () => {
     const byType = type => graph.find(node => node["@type"] === type);
     expect(byType("Person")).toMatchObject({
       "@id": "https://gustavonline.com/#person", name: "Gustav Anderson",
-      alternateName: ["Gustav", "gustavonline"],
+      alternateName: ["Gustav", "gustavonline", "online sourdough dad"],
     });
     expect(byType("Service").offers).toEqual(offer.tiers.map(tier => ({
       "@type": "Offer", name: tier.label, url: "https://onlinesourdough.com/fermentary/#investment",

@@ -12,6 +12,7 @@ export function contextFiles(pages, library) {
 ## Start here
 
 - [onlinesourdough homepage](${home.url})
+- [Founder stories](${home.url}stories/) – What Gustav has been building in his own business and with other founders in Denmark.
 - [Starters](${library}/) and [The Onlinesourdough Method](${library}/the-method/)
 - [The Fermentary](${fermentary.url}) – ${fermentary.names.description}
 - [Monday newsletter](${home.url}#newsletter)

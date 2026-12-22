@@ -63,11 +63,10 @@ async function writePage(path, html) {
   await writeFile(new URL("index.html", directory), html);
 }
 
-const sitemapEntries = pages.filter(page => !page.noindex).map(page => `  <url><loc>${page.url}</loc></url>`);
-await writeFile(
-  new URL("sitemap.xml", distUrl),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join("\n")}\n</urlset>\n`,
-);
+const sitemapEntries = pages.filter(page => !page.noindex).map(page => `  <url><loc>${page.url}</loc><lastmod>2026-12-22</lastmod></url>`);
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join("\n")}\n</urlset>\n`;
+await writeFile(new URL("sitemap.xml", distUrl), sitemapXml);
+if (!isReview) await writeFile(new URL("../public/sitemap.xml", import.meta.url), sitemapXml);
 await writeFile(notFoundPath, notFoundHtml(indexHtml));
 await writeFile(noJekyllPath, "");
 
