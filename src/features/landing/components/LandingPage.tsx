@@ -233,7 +233,7 @@ export function LandingPage() {
                 src="/assets/bakery/notebook.png"
                 alt=""
                 width="68"
-                height="48"
+                height="52"
                 loading="lazy"
               />
               <h3>The letter comes first</h3>

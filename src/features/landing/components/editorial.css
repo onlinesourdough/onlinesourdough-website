@@ -1085,6 +1085,10 @@
   text-align: left;
 }
 .revision.editorial .home-stories-signup .field {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  min-width: 0;
   height: 44px;
   padding: 3px;
   gap: 0;
@@ -1098,20 +1102,35 @@
   backdrop-filter: blur(14px) saturate(1.4);
 }
 .revision.editorial .home-stories-signup .field input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
   font-size: 14px;
   padding: 0 8px 0 15px;
   color: #2b1b12;
   background: transparent;
+}
+@media (max-width: 479.98px) {
+  .revision.editorial .home-stories-signup .field input {
+    font-size: 16px;
+    padding: 0 6px 0 14px;
+  }
+  .revision.editorial .home-stories-signup .field .btn {
+    padding-inline: 14px;
+  }
 }
 .revision.editorial .home-stories-signup .field input::placeholder {
   color: #6f5847;
   opacity: 1;
 }
 .revision.editorial .home-stories-signup .field .btn {
-  flex: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
   height: 100%;
   margin: 0;
-  padding: 0 15px 0 18px;
+  padding: 0 16px;
   gap: 8px;
   border: 1px solid rgba(43, 27, 18, 0.16);
   border-radius: var(--r-pill);

@@ -12,12 +12,11 @@ describe("The bakery homepage", () => {
     expect(hero.match(/class="line( active)?"/g)).toHaveLength(1);
     expect(hero).toContain('class="hero-portrait" href="#about"');
     expect(hero).toContain('src="/assets/gustav-natural-480.webp"');
-    expect(hero).toContain('href="#about">Show me</a>');
-    expect(hero).toContain('href="/fermentary/">Work with me</a>');
+    expect(hero).toContain('href="#about">Read my story</a>');
+    expect(hero).toContain('href="/fermentary/">Work with me 1:1</a>');
     expect(hero).toContain(
-      "Not the bread kind. An online starter for how my business actually works. Scroll down and I’ll show you.",
+      "Not the bread kind. My girlfriend bakes real sourdough. I stole her method so businesses can own their data and context, and make technology and AI work for them.",
     );
-    expect(hero).not.toMatch(/\bAI\b/);
     expect([...hero.matchAll(/class="line(?: active)?">(.+?) <span class="finish">(.+?) <em>(.+?)<\/em>/g)]
       .map(match => match.slice(1))).toEqual([
       ["My business runs on", "a", "sourdough starter."],
@@ -26,20 +25,16 @@ describe("The bakery homepage", () => {
     expect(about).not.toContain("/assets/gustav-portrait.jpg");
     expect(about).toContain("/assets/letters/office-display.webp");
     const method = page.split('id="method"')[1].split("</section>")[0];
-    expect(method).toContain("Exactly what a <em>sourdough starter</em> is");
+    expect(method).toContain("Exactly what is a <em>sourdough starter?</em>");
     expect(method).toContain("flour and water");
     expect(method).toContain("Data and context.");
     expect(method).toContain("/assets/letters/sourdough-pots.webp");
     expect(method).toContain("/assets/letters/sourdough-loaf.jpg");
-    expect(method).toContain("This is why I started asking questions.");
-    expect(method.split("</p>").at(-1)).toContain("https://starters.onlinesourdough.com/the-method/");
-    expect(method.split("</p>").at(-2)).toContain(
-      "Together, we turn your data and context into valuable work by rethinking how people, software, and AI agents transform your business.",
-    );
+    expect(method).toContain("https://starters.onlinesourdough.com/the-method/");
     expect(hero.split('class="actions"')[1]).not.toContain("<svg");
   });
   it("targets the heading above the counter with four choices", () => {
-    expect(page).toContain('<h2 id="start">Four ways to get ');
+    expect(page).toContain('<h2 id="start">How we can <em>work together</em></h2>');
     expect(page.indexOf('id="start"')).toBeLessThan(
       page.indexOf('class="room"'),
     );
@@ -53,9 +48,9 @@ describe("The bakery homepage", () => {
       "about",
       "method",
       "inside",
-      "stories",
       "build",
       "start",
+      "stories",
       "letter",
       "reading-title",
       "newsletter",
@@ -66,13 +61,9 @@ describe("The bakery homepage", () => {
     expect(page).toContain("Read the stories");
     expect(page).toContain("One plan for me and Loom");
     expect(page).toContain("Owning my personal models");
-    expect(page).toContain("Minecraft on Twitch");
-    expect(page).toContain("setting up our Wi-Fi router");
-    expect(page).toContain("Apple products from the US");
     expect(page).toContain("300 DKK");
     expect(page).toContain("raw facts your business creates every day");
     expect(page).toContain("meaning, relationships and rules");
-    expect(page).toContain("your business stays adaptable");
     expect(page).toContain("Turn know-how into a new offer");
     expect(page).toContain("Build a leaner business");
     expect(page).toContain("Systematize recurring deliverables");
@@ -85,7 +76,7 @@ describe("The bakery homepage", () => {
     expect(page).not.toContain("Notion");
     expect(page).toContain("https://gustavonline.com/newsletter/");
     expect(page.match(/<h1 /g)).toHaveLength(1);
-    expect(page.match(/type="email"/g)).toHaveLength(2);
+    expect(page.match(/type="email"/g)).toHaveLength(1);
     expect(page).not.toMatch(/draft\.html|localhost:|preview only/i);
     for (const [, id] of page.matchAll(/href="#([^"]+)"/g))
       expect(page).toContain('id="' + id + '"');

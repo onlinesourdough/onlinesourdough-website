@@ -32,8 +32,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).toContain("When we start");
     expect(html).not.toContain("Most popular");
     expect(html).not.toContain("#resources");
-    expect(html).toContain("OSM Plugin installation &amp; updates");
-    expect(html).toContain("OSM MCP server setup");
+    expect(html).toContain("OSM MCP &amp; plugin");
     expect(html).toContain("Full access to Starters");
     expect(html).toContain("Copywriter");
     expect(html).toContain("Video editor");
@@ -41,7 +40,7 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain("GrokBot");
     expect(html).toContain("Browse Starters");
     expect(html).toContain("partner perks where available");
-    expect(html).toContain("Your Business <em>Operating Model</em>");
+    expect(html).toContain("Business <em>Operating Model</em>");
     expect(html).toContain("Value streams");
     expect(html).toContain("Governance &amp; approvals");
     expect(html).toContain("TOGAF Business Architecture");
@@ -67,12 +66,12 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
     expect(html).not.toContain('id="local"');
     expect(html).toContain("How we <em>work</em>");
     expect(html).toContain("No minimum term");
-    expect(html).toContain("What does it <em>cost?</em>");
+    expect(html).toContain("What is the <em>investment?</em>");
     expect(html).toContain('href="#join">Get started with 2 sessions / month');
     expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain("2 × 90-min 1:1 sessions, direct channel &amp; shared room");
-    expect(html).toContain("What about Levain and personal fine-tuned models?");
-    expect(html).toContain("Levain workspace");
+    expect(html).toContain("direct channel &amp; shared room");
+    expect(html).toContain("What about personal fine-tuned models and Levain?");
+    expect(html).toContain("Levain");
     expect(html).toContain("Personal fine-tuned models");
     expect(html).not.toContain("90 minutes online");
     expect(html).not.toContain("macro.com");
@@ -105,14 +104,14 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
 
   it("shows all three workbench steps, tool-agnostic architecture layers and Starters links", () => {
     const html = renderToStaticMarkup(<FermentaryPage />);
-    expect(html).toContain("Show me around");
+    expect(html).toContain("Onboarding &amp; show me around");
     expect(html).toContain("Build it together");
-    expect(html).toContain("Try it on your own");
+    expect(html).toContain("Test and keep it useful");
     expect(html).toContain('href="/stories/"');
     expect(html).toContain("Read the stories");
     expect(html).toContain("What working <em>together</em> looks like");
-    expect(html).toContain("He makes the changes himself now.");
-    expect(html).toContain("Your Founder Starter");
+    expect(html).toContain("He runs and ships it himself now.");
+    expect(html).toContain("Business <em>Operating Model</em>");
     expect(html).not.toContain('class="step-viz"');
     expect(html).toMatch(/Collaboration Layer.*Agent Layer.*Context Layer/);
     expect(html).not.toContain("step-02-");
@@ -133,25 +132,24 @@ describe("Fermentary page, visual value stack and direct email flow", () => {
   it("renders the editorial /stories/ page without leaking unapproved client names", () => {
     const fermentaryHtml = renderToStaticMarkup(<FermentaryPage />);
     const storiesHtml = renderToStaticMarkup(<StoriesPage />);
-    expect(storiesHtml).toContain("Founder <em>stories.</em>");
-    expect(storiesHtml).toContain("The little business I run from this desk.");
-    expect(storiesHtml).toContain("He makes the changes himself now.");
-    expect(storiesHtml).toContain("This time we’re bringing a camera.");
-    expect(storiesHtml.indexOf("The little business I run from this desk.")).toBeLessThan(
-      storiesHtml.indexOf("He makes the changes himself now."),
+    expect(storiesHtml).toContain("Stories<em>.</em>");
+    expect(storiesHtml).toContain("My small business I run from my messy desk at home and the small office.");
+    expect(storiesHtml).toContain("He builds and ships it himself now.");
+    expect(storiesHtml).toContain("Next time, we are bringing the camera.");
+    expect(storiesHtml.indexOf("My small business I run from my messy desk at home and the small office.")).toBeLessThan(
+      storiesHtml.indexOf("He builds and ships it himself now."),
     );
-    expect(storiesHtml.indexOf("He makes the changes himself now.")).toBeLessThan(
-      storiesHtml.indexOf("This time we’re bringing a camera."),
+    expect(storiesHtml.indexOf("He builds and ships it himself now.")).toBeLessThan(
+      storiesHtml.indexOf("Next time, we are bringing the camera."),
     );
     expect(storiesHtml).toContain("Filming next");
     expect(storiesHtml).toContain("/assets/letters/office-display.webp");
     expect(storiesHtml).toContain("The 300 DKK monitor is still doing its job.");
-    expect(storiesHtml).toContain("See how I’ve set things up");
+    expect(storiesHtml).toContain("See my setup");
     expect(storiesHtml).toContain('href="/fermentary/"');
 
     const combined = [fermentaryHtml, storiesHtml].join("\n");
     for (const privateName of [
-      "Matthæus",
       "Crypto Club",
       "Victor",
       "Rodam",

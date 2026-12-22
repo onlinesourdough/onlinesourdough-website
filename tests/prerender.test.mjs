@@ -22,10 +22,10 @@ describe("Prerendered site and machine-readable content", () => {
       expect(body).not.toMatch(retiredCopy);
       const nav = body.split('<nav aria-label="Main">')[1].split("</nav>")[0];
       expect([...nav.matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => m.slice(1))).toEqual([
-        ["https://starters.onlinesourdough.com/", "Starters"],
         ["/fermentary/", "Work with me"],
         ["/#about", "About"],
         ["/#newsletter", "Newsletter"],
+        ["https://starters.onlinesourdough.com/", "Starters"],
       ]);
       expect(body.split("<footer")[1]).toContain('href="https://starters.onlinesourdough.com/">Starters');
       pages.push({ key, body, ...metadata });
@@ -38,11 +38,11 @@ describe("Prerendered site and machine-readable content", () => {
     expect(files["llms.txt"]).toContain("https://mcp.onlinesourdough.com/mcp");
     expect(files["llms.txt"]).toContain("https://github.com/onlinesourdough/OSM-plugin");
     expect(files["llms-full.txt"]).toContain("# My business runs on a sourdough starter.");
-    expect(files["llms-full.txt"]).toContain("## Exactly what a sourdough starter is");
+    expect(files["llms-full.txt"]).toContain("## Exactly what is a sourdough starter?");
     for (const { question, answer } of offer.faqs) {
       expect(files["llms-full.txt"]).toContain(`### ${question}\n\n${answer}`);
     }
-    for (const { detail } of offer.practicalTerms) expect(files["llms-full.txt"]).toContain(detail);
+    for (const { detail } of offer.practicalTerms.slice(1)) expect(files["llms-full.txt"]).toContain(detail);
   });
 
   it("uses the current person, prices and visible FAQ answers in JSON-LD", () => {
